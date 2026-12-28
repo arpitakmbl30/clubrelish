@@ -367,7 +367,7 @@ document.querySelectorAll('a[href$="-story.html"],a[href="video1.html"],a[href="
   const src=await loadVideo(a.getAttribute('href'));
   if(!src){location.href=a.getAttribute('href');return;}
   const v=document.createElement('video'); v.controls=true; v.playsInline=true; v.preload='auto'; v.src=src;
-  v.style.cssText='width:100%;height:280px;object-fit:cover;border-radius:16px;margin:10px 0;background:#000';
+  v.style.cssText='width:100%;height:auto;max-height:80vh;object-fit:contain;border-radius:16px;margin:10px 0;background:#000';
   const img=card.querySelector('img[alt="Video preview"]');
   if(img) (img.closest('a')||img).replaceWith(v); else a.before(v);
   card.querySelectorAll('a.btn').forEach(b=>b.style.display='none');
