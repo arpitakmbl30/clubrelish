@@ -56,7 +56,34 @@
     <div class="stats"><div class="stat"><b>4.9★</b>Google rating</div><div class="stat"><b>111</b>reviews</div><div class="stat"><b>Mon–Sat</b>morning &amp; evening</div><div class="stat"><b>Online + Onsite</b>by appointment</div></div><div class="actions"><a class="btn" href="https://wa.me/919049659747?text=Hi%20Arpita%2C%20I%20want%20to%20book%20a%20session%20at%20RELISH">💬 WhatsApp to book</a><a class="btn alt" href="https://www.instagram.com/fit_treat_with_arpita">Instagram</a></div>
   </div></div>
 
-  <div class="marquee"><div>💪 STRENGTH &nbsp;•&nbsp; 🔥 WEIGHT LOSS &nbsp;•&nbsp; 🌿 MOBILITY &nbsp;•&nbsp; 👭 GROUP WORKOUTS &nbsp;•&nbsp; 📱 ONLINE CLASSES &nbsp;•&nbsp; 💪 STRENGTH &nbsp;•&nbsp; 🔥 WEIGHT LOSS &nbsp;•&nbsp; 🌿 MOBILITY &nbsp;•&nbsp; 👭 GROUP WORKOUTS &nbsp;•&nbsp; 📱 ONLINE CLASSES &nbsp;•&nbsp;</div></div><section id="sessions"><div class="wrap">
+  
+  <section id="booking"><div class="wrap">
+    <h2>Book Your Session 📝 — Apna Session Book Karein</h2>
+    <p class="sub">Form bharein aur submit karein — aapki details Arpita ko WhatsApp par milengi.</p>
+    <form id="bookform" style="background:#fff;border:1px solid #eadfc9;border-radius:28px;padding:30px;margin-top:28px;box-shadow:0 18px 40px rgba(60,45,20,.1)">
+      <style>#bookform label{display:block;font-weight:800;margin:20px 0 8px}#bookform input,#bookform select,#bookform textarea{width:100%;padding:14px 16px;border:1px solid #ddd2bd;border-radius:14px;font:inherit;background:#fffdf7}#bookform .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){#bookform .row{grid-template-columns:1fr}}#bookform button{margin-top:26px;width:100%;border:0;cursor:pointer;background:#25d366;color:#fff;font-weight:900;font-size:18px;padding:16px;border-radius:999px}</style>
+      <label>1. Aapka main health / fitness goal kya hai? *</label>
+      <select id="goal" required><option value="">Select karein</option><option>Mujhe weight loss karna hai</option><option>Mujhe weight gain karna hai</option><option>Mujhe apni eating habits improve karni hain</option><option>Mujhe overall fitness aur lifestyle improve karna hai</option><option>Mujhe weight manage karke healthy aur consistent rehna hai</option></select>
+      <label>2. Kya aapne pehle kabhi Herbalife nutrition products use kiye hain ya Herbalife programme follow kiya hai? *</label>
+      <select id="herbalife" required><option value="">Select karein</option><option>Yes, main abhi Herbalife products use kar raha/rahi hoon</option><option>Yes, use kiye the lekin 6 months se kam time pehle band kiye</option><option>Yes, use kiye the lekin 6 months ya zyada time ho gaya</option><option>No, kabhi use nahi kiye aur programme bhi follow nahi kiya</option></select>
+      <label>3. Kya aap Herbalife mein registered hain? *</label>
+      <select id="registered" required><option value="">Select karein</option><option>Yes, main abhi Herbalife mein registered hoon</option><option>No, main kabhi Herbalife mein registered nahi raha/rahi</option></select>
+      <h3 style="margin-top:34px">Personal Details</h3>
+      <div class="row"><div><label>Name *</label><input id="name" required></div><div><label>Email *</label><input id="email" type="email" required></div></div>
+      <div class="row"><div><label>Phone Number *</label><input id="phone" type="tel" required></div><div><label>WhatsApp Number *</label><input id="whatsapp" type="tel" required></div></div>
+      <label style="font-weight:650"><input type="checkbox" id="same" style="width:auto"> WhatsApp number same as phone number</label>
+      <label>City *</label><input id="city" required>
+      <h3 style="margin-top:34px">Health Details</h3>
+      <div class="row"><div><label>Current Weight (kg) *</label><input id="weight" type="number" step="0.1" required></div><div><label>Height (cm) *</label><input id="height" type="number" required></div></div>
+      <div class="row"><div><label>Age *</label><input id="age" type="number" required></div><div><label>Any health issues? *</label><input id="health" required placeholder="Nahi hai to "No" likhein"></div></div>
+      <button type="submit">💬 Submit on WhatsApp</button>
+    </form>
+  </div></section>
+  <script>
+  document.getElementById('same').addEventListener('change',e=>{if(e.target.checked)document.getElementById('whatsapp').value=document.getElementById('phone').value});
+  document.getElementById('bookform').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const msg=`Hi Arpita, mujhe RELISH mein session book karna hai.%0A%0AGoal: ${encodeURIComponent(v('goal'))}%0AHerbalife products: ${encodeURIComponent(v('herbalife'))}%0AHerbalife registered: ${encodeURIComponent(v('registered'))}%0A%0AName: ${encodeURIComponent(v('name'))}%0AEmail: ${encodeURIComponent(v('email'))}%0APhone: ${encodeURIComponent(v('phone'))}%0AWhatsApp: ${encodeURIComponent(v('whatsapp'))}%0ACity: ${encodeURIComponent(v('city'))}%0A%0AWeight: ${encodeURIComponent(v('weight'))} kg%0AHeight: ${encodeURIComponent(v('height'))} cm%0AAge: ${encodeURIComponent(v('age'))}%0AHealth issues: ${encodeURIComponent(v('health'))}`;window.open('https://wa.me/919049659747?text='+msg,'_blank')});
+  </script>
+<div class="marquee"><div>💪 STRENGTH &nbsp;•&nbsp; 🔥 WEIGHT LOSS &nbsp;•&nbsp; 🌿 MOBILITY &nbsp;•&nbsp; 👭 GROUP WORKOUTS &nbsp;•&nbsp; 📱 ONLINE CLASSES &nbsp;•&nbsp; 💪 STRENGTH &nbsp;•&nbsp; 🔥 WEIGHT LOSS &nbsp;•&nbsp; 🌿 MOBILITY &nbsp;•&nbsp; 👭 GROUP WORKOUTS &nbsp;•&nbsp; 📱 ONLINE CLASSES &nbsp;•&nbsp;</div></div><section id="sessions"><div class="wrap">
     <h2>Workouts for every level</h2>
     <p class="sub">Whether you are starting again or ready to level up, every session focuses on good form, steady progress, and a supportive group energy.</p>
     <div class="grid">
@@ -123,32 +150,6 @@
   </div></div></section>
 
 
-  <section id="booking"><div class="wrap">
-    <h2>Book your session 📝</h2>
-    <p class="sub">Fill this form and submit — your details will come to Arpita on WhatsApp.</p>
-    <form id="bookform" style="background:#fff;border:1px solid #eadfc9;border-radius:28px;padding:30px;margin-top:28px;box-shadow:0 18px 40px rgba(60,45,20,.1)">
-      <style>#bookform label{display:block;font-weight:800;margin:20px 0 8px}#bookform input,#bookform select,#bookform textarea{width:100%;padding:14px 16px;border:1px solid #ddd2bd;border-radius:14px;font:inherit;background:#fffdf7}#bookform .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){#bookform .row{grid-template-columns:1fr}}#bookform button{margin-top:26px;width:100%;border:0;cursor:pointer;background:#25d366;color:#fff;font-weight:900;font-size:18px;padding:16px;border-radius:999px}</style>
-      <label>1. Tumcha main health / fitness goal kay ahe? *</label>
-      <select id="goal" required><option value="">Select kara</option><option>Mala weight loss karaycha ahe</option><option>Mala weight gain karaycha ahe</option><option>Mala eating habits improve karaychya ahet</option><option>Mala overall fitness ani lifestyle improve karaycha ahe</option><option>Mala weight manage karun healthy ani consistent rahaycha ahe</option></select>
-      <label>2. Tumhi aadhi kadhi Herbalife nutrition products vaprale ahet ka, kinva Herbalife sobat nutrition programme follow kela ahe ka? *</label>
-      <select id="herbalife" required><option value="">Select kara</option><option>Yes, mi aata Herbalife products vaparte/vaparto</option><option>Yes, vaprale hote pan 6 months peksha kami velapurvi band kele</option><option>Yes, vaprale hote pan 6 months kinva jast vel zala</option><option>No, kadhich vaprale nahit ani programme pan follow kela nahi</option></select>
-      <label>3. Tumhi Herbalife madhe registered aahat ka? *</label>
-      <select id="registered" required><option value="">Select kara</option><option>Yes, mi aata Herbalife madhe registered ahe</option><option>No, mi kadhich Herbalife madhe registered navhte/navhto</option></select>
-      <h3 style="margin-top:34px">Personal Details</h3>
-      <div class="row"><div><label>Name *</label><input id="name" required></div><div><label>Email *</label><input id="email" type="email" required></div></div>
-      <div class="row"><div><label>Phone Number *</label><input id="phone" type="tel" required></div><div><label>WhatsApp Number *</label><input id="whatsapp" type="tel" required></div></div>
-      <label style="font-weight:650"><input type="checkbox" id="same" style="width:auto"> WhatsApp number same as phone number</label>
-      <label>City *</label><input id="city" required>
-      <h3 style="margin-top:34px">Health Details</h3>
-      <div class="row"><div><label>Current Weight (kg) *</label><input id="weight" type="number" step="0.1" required></div><div><label>Height (cm) *</label><input id="height" type="number" required></div></div>
-      <div class="row"><div><label>Age *</label><input id="age" type="number" required></div><div><label>Any health issues? *</label><input id="health" required placeholder="Nasel tar 'No' liha"></div></div>
-      <button type="submit">💬 Submit on WhatsApp</button>
-    </form>
-  </div></section>
-  <script>
-  document.getElementById('same').addEventListener('change',e=>{if(e.target.checked)document.getElementById('whatsapp').value=document.getElementById('phone').value});
-  document.getElementById('bookform').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const msg=`Hi Arpita, mala RELISH madhe session book karaycha ahe.%0A%0AGoal: ${encodeURIComponent(v('goal'))}%0AHerbalife products: ${encodeURIComponent(v('herbalife'))}%0AHerbalife registered: ${encodeURIComponent(v('registered'))}%0A%0AName: ${encodeURIComponent(v('name'))}%0AEmail: ${encodeURIComponent(v('email'))}%0APhone: ${encodeURIComponent(v('phone'))}%0AWhatsApp: ${encodeURIComponent(v('whatsapp'))}%0ACity: ${encodeURIComponent(v('city'))}%0A%0AWeight: ${encodeURIComponent(v('weight'))} kg%0AHeight: ${encodeURIComponent(v('height'))} cm%0AAge: ${encodeURIComponent(v('age'))}%0AHealth issues: ${encodeURIComponent(v('health'))}`;window.open('https://wa.me/919049659747?text='+msg,'_blank')});
-  </script>
 
   <section id="join"><div class="wrap">
     <p class="quote">“Your strongest, healthiest routine can start with one session.”</p>
