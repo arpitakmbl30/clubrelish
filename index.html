@@ -80,7 +80,7 @@ h1,h2{background:linear-gradient(90deg,#f6e2a0,#d4af37,#fff2c2);-webkit-backgrou
 .card{box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)!important}
 .btn{box-shadow:0 10px 30px rgba(212,175,55,.35)!important}
 </style>
-<style>@keyframes ytZoom{0%{transform:scale(.88) translateY(14px);opacity:0;filter:blur(6px)}60%{transform:scale(1.02) translateY(0);opacity:1;filter:blur(0)}100%{transform:scale(1)}}@keyframes ytPop{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(.82)}100%{transform:translate(-50%,-50%) scale(1.25);opacity:0}}@keyframes ytSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}.yt-spinner{position:absolute;top:50%;left:50%;width:56px;height:56px;border:5px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;transform:translate(-50%,-50%);animation:ytSpin .7s linear infinite;pointer-events:none}</style></head>
+<style>@keyframes ytZoom{0%{transform:scale(.94);opacity:.4;filter:brightness(.7)}100%{transform:scale(1);opacity:1;filter:brightness(1)}}@keyframes ytPop{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(.82)}100%{transform:translate(-50%,-50%) scale(1.25);opacity:0}}@keyframes ytSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}.yt-spinner{position:absolute;top:50%;left:50%;width:56px;height:56px;border:5px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;transform:translate(-50%,-50%);animation:ytSpin .7s linear infinite;pointer-events:none}</style></head>
 <body>
 <div style="background:linear-gradient(90deg,#d4af37,#f3d27a);color:#0b2e24;text-align:center;padding:12px;font-weight:700"><a href="#bmi" style="color:#0b2e24;text-decoration:none">⚖️ Free BMI Check — Apna BMI abhi check karein →</a></div><header><div class="wrap"><nav><div class="logo">Fit Treat with Arpita</div><div class="links"><a href="#sessions">Sessions</a><a href="#gallery">Photos</a><a href="#videos">Videos</a><a href="#about">About</a><a href="#booking">Book</a><a href="#join">Join</a></div></nav></div></header>
 <main>
@@ -367,7 +367,7 @@ document.querySelectorAll('a[href$="-story.html"],a[href="video1.html"],a[href="
   const src=await loadVideo(a.getAttribute('href'));
   if(!src){location.href=a.getAttribute('href');return;}
   const v=document.createElement('video'); v.controls=true; v.playsInline=true; v.preload='auto'; v.src=src;
-  v.style.cssText='width:100%;height:auto;max-height:80vh;object-fit:contain;border-radius:16px;margin:10px 0;background:#000;animation:ytZoom .6s cubic-bezier(.22,1,.36,1);will-change:transform,opacity';
+  v.style.cssText='width:100%;height:auto;max-height:80vh;object-fit:contain;border-radius:20px;margin:10px 0;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.65);animation:ytZoom .8s cubic-bezier(.16,1,.3,1);will-change:transform,opacity';
   const img=card.querySelector('img[alt="Video preview"]');
   if(img) (img.closest('a')||img).replaceWith(v); else a.before(v);
   card.querySelectorAll('a.btn').forEach(b=>b.style.display='none');
