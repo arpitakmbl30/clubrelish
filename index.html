@@ -120,7 +120,7 @@
       <select id="herbalife" required><option value="">Select karein</option><option>Yes, main abhi Herbalife products use kar raha/rahi hoon</option><option>Yes, use kiye the lekin 6 months se kam time pehle band kiye</option><option>Yes, use kiye the lekin 6 months ya zyada time ho gaya</option><option>No, kabhi use nahi kiye aur programme bhi follow nahi kiya</option></select>
       <label>3. Kya aap Herbalife mein registered hain? *</label>
       <select id="registered" required><option value="">Select karein</option><option>Yes, main abhi Herbalife mein registered hoon</option><option>No, main kabhi Herbalife mein registered nahi raha/rahi</option></select>
-      <h3 style="margin-top:34px">Personal Details</h3>
+      <label>Preferred Time / Aapko kaunsa time suit karega? *</label><select id="time" required><option value="">Select karein</option><option>Morning 7–11 AM</option><option>Evening 4–8 PM</option><option>Online class</option></select><h3 style="margin-top:34px">Personal Details</h3>
       <div class="row"><div><label>Name *</label><input id="name" required></div><div><label>Email *</label><input id="email" type="email" required></div></div>
       <div class="row"><div><label>Phone Number *</label><input id="phone" type="tel" required></div><div><label>WhatsApp Number *</label><input id="whatsapp" type="tel" required></div></div>
       <label style="font-weight:650"><input type="checkbox" id="same" style="width:auto"> WhatsApp number same as phone number</label>
@@ -133,7 +133,7 @@
   </div></section>
   <script>
   document.getElementById('same').addEventListener('change',e=>{if(e.target.checked)document.getElementById('whatsapp').value=document.getElementById('phone').value});
-  document.getElementById('bookform').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const msg=`Hi Arpita, mujhe RELISH mein session book karna hai.%0A%0AGoal: ${encodeURIComponent(v('goal'))}%0AHerbalife products: ${encodeURIComponent(v('herbalife'))}%0AHerbalife registered: ${encodeURIComponent(v('registered'))}%0A%0AName: ${encodeURIComponent(v('name'))}%0AEmail: ${encodeURIComponent(v('email'))}%0APhone: ${encodeURIComponent(v('phone'))}%0AWhatsApp: ${encodeURIComponent(v('whatsapp'))}%0ACity: ${encodeURIComponent(v('city'))}%0A%0AWeight: ${encodeURIComponent(v('weight'))} kg%0AHeight: ${encodeURIComponent(v('height'))} cm%0AAge: ${encodeURIComponent(v('age'))}%0AHealth issues: ${encodeURIComponent(v('health'))}`;window.open('https://wa.me/919049659747?text='+msg,'_blank')});
+  document.getElementById('bookform').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;const msg=`Hi Arpita, mujhe RELISH mein session book karna hai.%0A%0AGoal: ${encodeURIComponent(v('goal'))}%0APreferred time: ${encodeURIComponent(v('time'))}%0AHerbalife products: ${encodeURIComponent(v('herbalife'))}%0AHerbalife registered: ${encodeURIComponent(v('registered'))}%0A%0AName: ${encodeURIComponent(v('name'))}%0AEmail: ${encodeURIComponent(v('email'))}%0APhone: ${encodeURIComponent(v('phone'))}%0AWhatsApp: ${encodeURIComponent(v('whatsapp'))}%0ACity: ${encodeURIComponent(v('city'))}%0A%0AWeight: ${encodeURIComponent(v('weight'))} kg%0AHeight: ${encodeURIComponent(v('height'))} cm%0AAge: ${encodeURIComponent(v('age'))}%0AHealth issues: ${encodeURIComponent(v('health'))}`;window.open('https://wa.me/919049659747?text='+msg,'_blank')});
   </script>
 <div class="marquee"><div>💪 STRENGTH &nbsp;•&nbsp; 🔥 WEIGHT LOSS &nbsp;•&nbsp; 🌿 MOBILITY &nbsp;•&nbsp; 👭 GROUP WORKOUTS &nbsp;•&nbsp; 📱 ONLINE CLASSES &nbsp;•&nbsp; 💪 STRENGTH &nbsp;•&nbsp; 🔥 WEIGHT LOSS &nbsp;•&nbsp; 🌿 MOBILITY &nbsp;•&nbsp; 👭 GROUP WORKOUTS &nbsp;•&nbsp; 📱 ONLINE CLASSES &nbsp;•&nbsp;</div></div><section id="sessions"><div class="wrap">
     <h2>Workouts for every level</h2>
@@ -230,6 +230,27 @@
       <article class="card"><h3>Join kaise karoon?</h3><p>Upar form bharein ya WhatsApp button dabayein — Arpita khud reply karengi.</p></article>
     </div>
   </div></section>
+
+
+  <section id="bmi"><div class="wrap">
+    <h2>Apna BMI Check Karein ⚖️</h2>
+    <p class="sub">Height aur weight daalein — result turant milega. Personal guidance ke liye result WhatsApp par bhejein.</p>
+    <div class="card" style="max-width:560px;margin-top:26px">
+      <label style="font-weight:800">Height (cm)</label><input id="bmi-h" type="number" style="width:100%;padding:14px;margin:8px 0 16px;border-radius:12px;border:1px solid #3a453d;background:#0f1512;color:#fff">
+      <label style="font-weight:800">Weight (kg)</label><input id="bmi-w" type="number" style="width:100%;padding:14px;margin:8px 0 16px;border-radius:12px;border:1px solid #3a453d;background:#0f1512;color:#fff">
+      <button onclick="calcBMI()" style="width:100%;padding:15px;border:0;border-radius:999px;background:#d4af37;font-weight:900;cursor:pointer">BMI Calculate Karein</button>
+      <p id="bmi-result" style="font-size:20px;font-weight:800;margin:18px 0 0"></p>
+      <p id="bmi-cta"></p>
+    </div>
+  </div></section>
+  <script>
+  function calcBMI(){const h=+document.getElementById('bmi-h').value/100,w=+document.getElementById('bmi-w').value;if(!h||!w)return;const bmi=(w/(h*h)).toFixed(1);let cat=bmi<18.5?'Underweight':bmi<25?'Healthy range':bmi<30?'Overweight':'Obese range';document.getElementById('bmi-result').textContent='Aapka BMI: '+bmi+' ('+cat+')';document.getElementById('bmi-cta').innerHTML='<a class="btn" style="background:#25d366;color:#fff" href="https://wa.me/919049659747?text='+encodeURIComponent('Hi Arpita, mera BMI '+bmi+' hai. Mujhe guidance chahiye.')+'">💬 Result WhatsApp par bhejein</a>'}
+  </script>
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:49;display:flex;background:#0b100e;border-top:1px solid rgba(212,175,55,.4)">
+    <a href="tel:+919049659747" style="flex:1;text-align:center;padding:14px;color:#fff;text-decoration:none;font-weight:900">📞 Call</a>
+    <a href="#booking" style="flex:1;text-align:center;padding:14px;background:#d4af37;color:#111;text-decoration:none;font-weight:900">Book Session</a>
+  </div>
+  <div style="height:52px"></div>
 
   <section id="join"><div class="wrap">
     <p class="quote">“Your strongest, healthiest routine can start with one session.”</p>
