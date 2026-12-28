@@ -355,7 +355,7 @@ async function loadVideo(href){
 }
 // preload in background so one tap plays
 window.addEventListener('load',()=>{setTimeout(()=>{
- document.querySelectorAll('a[href$="-story.html"],a[href="video1.html"],a[href="video2.html"]').forEach(a=>loadVideo(a.getAttribute('href')).catch(()=>{}));
+ (async()=>{const seen=new Set();for(const a of document.querySelectorAll('a[href$="-story.html"],a[href="video1.html"],a[href="video2.html"]')){const h=a.getAttribute('href');if(seen.has(h))continue;seen.add(h);try{await loadVideo(h)}catch(_){}}})();
 },800)});
 document.querySelectorAll('a[href$="-story.html"],a[href="video1.html"],a[href="video2.html"]').forEach(a=>{
  a.addEventListener('click',async e=>{
@@ -369,7 +369,7 @@ document.querySelectorAll('a[href$="-story.html"],a[href="video1.html"],a[href="
   if(img) (img.closest('a')||img).replaceWith(v); else a.before(v);
   card.querySelectorAll('a.btn').forEach(b=>b.style.display='none');
   v.style.height='auto'; v.scrollIntoView({behavior:'smooth',block:'center'});
-  v.play().catch(()=>{});
+  document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()}); v.play().catch(()=>{});
  });
 });
 </script></body>
