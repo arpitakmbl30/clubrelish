@@ -369,6 +369,8 @@ document.querySelectorAll('a[href$="-story.html"],a[href="video1.html"],a[href="
   if(img) (img.closest('a')||img).replaceWith(v); else a.before(v);
   card.querySelectorAll('a.btn').forEach(b=>b.style.display='none');
   v.play().catch(()=>{});
+  if(v.requestFullscreen)v.requestFullscreen().catch(()=>{});
+  else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
  });
 });
 </script></body>
