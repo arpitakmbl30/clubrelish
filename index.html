@@ -80,7 +80,7 @@ h1,h2{background:linear-gradient(90deg,#f6e2a0,#d4af37,#fff2c2);-webkit-backgrou
 .card{box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)!important}
 .btn{box-shadow:0 10px 30px rgba(212,175,55,.35)!important}
 </style>
-</head>
+<style>@keyframes ytPop{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(.82)}100%{transform:translate(-50%,-50%) scale(1.25);opacity:0}}@keyframes ytSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}.yt-spinner{position:absolute;top:50%;left:50%;width:56px;height:56px;border:5px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;transform:translate(-50%,-50%);animation:ytSpin .7s linear infinite;pointer-events:none}</style></head>
 <body>
 <div style="background:linear-gradient(90deg,#d4af37,#f3d27a);color:#0b2e24;text-align:center;padding:12px;font-weight:700"><a href="#bmi" style="color:#0b2e24;text-decoration:none">⚖️ Free BMI Check — Apna BMI abhi check karein →</a></div><header><div class="wrap"><nav><div class="logo">Fit Treat with Arpita</div><div class="links"><a href="#sessions">Sessions</a><a href="#gallery">Photos</a><a href="#videos">Videos</a><a href="#about">About</a><a href="#booking">Book</a><a href="#join">Join</a></div></nav></div></header>
 <main>
@@ -361,6 +361,9 @@ document.querySelectorAll('a[href$="-story.html"],a[href="video1.html"],a[href="
  a.addEventListener('click',async e=>{
   e.preventDefault();
   const card=a.closest('article,section'); if(!card||card.dataset.loading)return; card.dataset.loading=1;
+  const playBtn=card.querySelector('span[style*="linear-gradient"]'); if(playBtn)playBtn.style.animation='ytPop .35s ease forwards';
+  const wrap=card.querySelector('img[alt="Video preview"]')?.parentElement;
+  let spin=null; if(wrap){spin=document.createElement('span');spin.className='yt-spinner';wrap.appendChild(spin);}
   const src=await loadVideo(a.getAttribute('href'));
   if(!src){location.href=a.getAttribute('href');return;}
   const v=document.createElement('video'); v.controls=true; v.playsInline=true; v.preload='auto'; v.src=src;
