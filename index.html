@@ -371,7 +371,7 @@ document.querySelectorAll('a[href$="-story.html"],a[href="video1.html"],a[href="
   const img=card.querySelector('img[alt="Video preview"]');
   if(img) (img.closest('a')||img).replaceWith(v); else a.before(v);
   card.querySelectorAll('a.btn').forEach(b=>b.style.display='none');
-  v.style.height='auto'; v.scrollIntoView({behavior:'smooth',block:'center'});
+  
   document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()}); v.play().catch(()=>{});
  });
 });
