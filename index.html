@@ -114,6 +114,39 @@ body{overflow-x:clip}
 .vm-hint{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(11,18,14,.78);color:#F4F1E8;border:1px solid rgba(212,175,55,.45);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .5s;white-space:nowrap}
 @media (hover:none),(max-width:768px){.vm-arrow{display:none}}
 #bmi{scroll-margin-top:90px}.bmi-glow{box-shadow:0 0 0 2px #D4AF37,0 0 28px rgba(212,175,55,.45)!important;transition:box-shadow .6s}
+
+/* BMI report modal */
+#panel-bmi input,#panel-bmi select{font-size:16px}
+.bmi-ftin{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bmi-unit-toggle{background:none;border:0;padding:6px 0;color:#E8C96A;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bmi-error{color:#E8C96A;font-weight:600;min-height:1.4em;margin:10px 0 0}
+.bmi-check-btn{width:100%;justify-content:center;margin-top:18px;cursor:pointer;font:inherit}
+.bmi-report-overlay{position:fixed;inset:0;z-index:9998;background:rgba(4,8,6,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .3s ease;overflow-y:auto}
+.bmi-report-overlay.open{opacity:1}
+.bmi-report-card{position:relative;width:100%;max-width:640px;max-height:calc(100dvh - 32px);overflow-y:auto;background:#121C16;border:1px solid rgba(212,175,55,.35);border-radius:24px;padding:32px 28px;box-shadow:0 40px 100px rgba(0,0,0,.65);transform:scale(.96) translateY(8px);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.bmi-report-overlay.open .bmi-report-card{transform:scale(1) translateY(0)}
+.bmi-report-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(212,175,55,.35);background:rgba(11,18,14,.7);color:#F4F1E8;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bmi-report-close svg{width:18px;height:18px}
+.bmi-score{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 6px}
+.bmi-score-num{font-family:'Playfair Display',Georgia,serif;font-size:4.2rem;line-height:1;color:#D4AF37}
+.bmi-badge{display:inline-block;padding:7px 16px;border-radius:999px;border:1px solid #D4AF37;color:#E8C96A;font-weight:800;font-size:.92rem;background:rgba(212,175,55,.08)}
+.bmi-scale{height:12px;border-radius:99px;background:linear-gradient(90deg,#5aa9e6,#176B4D 35%,#D4AF37 65%,#c0392b);position:relative;margin:22px 0 8px}
+.bmi-scale i{position:absolute;top:-6px;width:5px;height:24px;background:#fff;border-radius:3px;box-shadow:0 1px 6px rgba(0,0,0,.6);transform:translateX(-50%);transition:left .5s cubic-bezier(.16,1,.3,1)}
+.bmi-scale-labels{display:flex;justify-content:space-between;color:#A8B0A5;font-size:.78rem;font-weight:600}
+.bmi-guide-toggle{display:inline-flex;gap:4px;padding:4px;border:1px solid rgba(212,175,55,.35);border-radius:999px;margin:16px 0 4px;background:#0B120E}
+.bmi-guide-toggle button{border:0;background:transparent;color:#A8B0A5;font:inherit;font-weight:800;font-size:.9rem;padding:8px 18px;border-radius:999px;cursor:pointer}
+.bmi-guide-toggle button[aria-pressed="true"]{background:#D4AF37;color:#0B120E}
+.bmi-risk-list{list-style:none;padding:0;margin:14px 0;display:grid;gap:12px}
+.bmi-risk-list li{display:flex;gap:10px;color:#F4F1E8;align-items:flex-start}
+.bmi-risk-list svg{width:20px;height:20px;color:#D4AF37;flex:none;margin-top:3px}
+.bmi-goodnews{margin:18px 0;padding:16px 18px;border:1px solid rgba(212,175,55,.45);border-radius:16px;background:linear-gradient(135deg,rgba(23,107,77,.25),rgba(212,175,55,.10))}
+.bmi-report-ctas{display:grid;gap:12px;margin-top:20px}
+.bmi-report-ctas .btn{justify-content:center;text-align:center}
+.bmi-report-share{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid rgba(212,175,55,.18)}
+.bmi-report-share .btn{padding:10px 18px;font-size:.9rem}
+.bmi-disclaimer{color:#A8B0A5;font-size:.8rem;margin:16px 0 0}
+@media(max-width:560px){.bmi-report-card{padding:26px 20px}.bmi-score-num{font-size:3.4rem}.bmi-ftin{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.bmi-report-overlay,.bmi-report-card,.bmi-scale i{transition:none}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#top" aria-label="Fit Treat with Arpita home"><span class="emblem">F</span>FIT TREAT WITH ARPITA</a>
 <nav class="links" aria-label="Main"><a href="#programs">Programs</a><a href="#results">Results</a><a href="#plans">Plans</a><a href="#bmi">BMI Check</a><a href="#visit">Visit</a></nav>
@@ -197,18 +230,16 @@ body{overflow-x:clip}
 <button type="button" role="tab" id="tab-bmi" aria-controls="panel-bmi" aria-selected="true">BMI</button>
 <button type="button" role="tab" id="tab-protein" aria-controls="panel-protein" aria-selected="false" tabindex="-1">Protein</button>
 <button type="button" role="tab" id="tab-water" aria-controls="panel-water" aria-selected="false" tabindex="-1">Water</button></div>
-<article class="card" role="tabpanel" id="panel-bmi" aria-labelledby="tab-bmi"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0Zm14 0 2-6 2 6a3.5 3.5 0 0 1-4 0ZM8 21h8"/></svg> BMI Calculator</h3><div class="row"><div><label for="ch">Height (cm)</label><input id="ch" type="number" inputmode="decimal" placeholder="160"></div>
-<div><label for="cw">Weight (kg)</label><input id="cw" type="number" inputmode="decimal" placeholder="70"></div></div>
-<div class="range"><i id="marker"></i></div><div class="bmi-out" id="bmiOut">—</div><p id="bmiTxt">Enter your height and weight for an instant result.</p>
-<a class="btn gold" id="bmiWa" href="https://wa.me/919049659747?text=Hi%20Arpita%2C%20I%20would%20like%20to%20book%20a%20Free%20Body%20Scan" data-track="whatsapp_bmi_lead" aria-label="Send BMI report on WhatsApp">Send BMI Report &amp; Get Free Tip</a><a class="quiet" href="tel:+919049659747" data-track="call_click">Or call directly: 090496 59747</a><div id="bmiRisk" style="margin-top:20px;padding:18px;border:1px solid rgba(212,175,55,.25);border-radius:16px;background:#0B120E">
-<h4 style="margin:0 0 10px">What Your BMI Means (WHO &amp; Indian Guidance)</h4>
-<div role="group" aria-label="BMI guideline" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-<button type="button" class="btn gold" id="guideWho" aria-pressed="true" style="padding:7px 14px;font-size:.85rem">WHO Global</button>
-<button type="button" class="btn outline" id="guideIndian" aria-pressed="false" style="padding:7px 14px;font-size:.85rem">Asian-Indian</button></div>
-<p class="quiet" style="margin:0 0 10px">Asian-Indian guidance uses lower cutoffs: Normal 18.5–22.9, Overweight 23–24.9, Obese ≥ 25.</p>
-<div id="bmiRiskBody"><p class="quiet">Enter your height and weight above to see what your BMI means.</p></div>
-<a class="btn outline" href="#booking" data-track="bmi_risk_book_scan" style="margin-top:12px">Start Safely — Book Free Body Scan</a>
-<p class="quiet" style="font-size:.8rem;margin-top:10px">Educational screening based on WHO &amp; Indian guidelines only — BMI cannot distinguish muscle from fat and is not a medical diagnosis. Please consult a doctor for personal advice.</p></div><div style="margin-top:20px;padding:18px;border:1px solid rgba(212,175,55,.25);border-radius:16px;background:#121C16">
+<article class="card" role="tabpanel" id="panel-bmi" aria-labelledby="tab-bmi"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0Zm14 0 2-6 2 6a3.5 3.5 0 0 1-4 0ZM8 21h8"/></svg> BMI Calculator</h3>
+<p class="quiet" style="margin-top:8px">Enter your height and weight for your personal WHO &amp; Indian health risk report.</p>
+<div id="bmiFtIn"><div class="bmi-ftin"><div><label for="cf">Height — Feet</label><select id="cf"><option value="">Select</option><option value="4">4 ft</option><option value="5">5 ft</option><option value="6">6 ft</option><option value="7">7 ft</option></select></div>
+<div><label for="ci">Inches</label><select id="ci"><option value="">Select</option><option value="0">0 in</option><option value="1">1 in</option><option value="2">2 in</option><option value="3">3 in</option><option value="4">4 in</option><option value="5">5 in</option><option value="6">6 in</option><option value="7">7 in</option><option value="8">8 in</option><option value="9">9 in</option><option value="10">10 in</option><option value="11">11 in</option></select></div></div></div>
+<div id="bmiCm" hidden><label for="ch">Height (cm)</label><input id="ch" type="number" inputmode="decimal" placeholder="165" min="100" max="230"></div>
+<button type="button" class="bmi-unit-toggle" id="bmiUnitToggle" aria-pressed="false">Switch to cm</button>
+<div><label for="cw">Weight (kg)</label><input id="cw" type="number" inputmode="decimal" placeholder="72" min="25" max="300"></div>
+<p class="bmi-error" id="bmiError" role="alert" aria-live="polite"></p>
+<button type="button" class="btn gold bmi-check-btn" id="bmiCheck">Check My BMI &amp; Health Risk →</button>
+<div style="margin-top:20px;padding:18px;border:1px solid rgba(212,175,55,.25);border-radius:16px;background:#121C16">
 <h4 style="margin:0 0 6px">Share This Free Health Check with Family &amp; Friends</h4>
 <p class="quiet" style="margin:0 0 12px">Curious where they stand? Send this 10-second WHO &amp; Indian BMI check.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -402,42 +433,11 @@ let msg='Hi Arpita, I want to book a FREE Body Scan.\nName: '+name+'\nPhone: '+p
 if(h)msg+='\nHeight: '+h+' cm';if(w)msg+='\nWeight: '+w+' kg';if(b)msg+='\nBMI: '+b.toFixed(1);
 if(note)msg+='\nNote: '+note;
 location.href='https://wa.me/919049659747?text='+encodeURIComponent(msg);};
-// bmi calculator
-function updCalc(){const b=bmiCalc(document.getElementById('ch').value,document.getElementById('cw').value);
-const out=document.getElementById('bmiOut'),txt=document.getElementById('bmiTxt'),mk=document.getElementById('marker');
-if(!b){out.textContent='—';return;}out.textContent=b.toFixed(1);
-txt.textContent=bmiCat(b)+'. Book a free body scan for your full body composition.';
-mk.style.left=Math.min(98,Math.max(2,(b<18.5?2+(b-14)/4.5*23:b<25?25+(b-18.5)/6.5*25:b<30?50+(b-25)/5*25:75+(b-30)/10*23)))+'%';}
-['ch','cw'].forEach(id=>document.getElementById(id).addEventListener('input',updCalc));
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 
-// BMI risk panel + hero CTA
-(function(){let guide='who';
-const icon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="flex-shrink:0;margin-top:3px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>';
-function cat(b){if(b<18.5)return['Underweight',['Possible nutrient deficiencies and low energy.','Reduced muscle and bone strength over time.','A balanced protein and calorie plan, plus a general checkup, can help.']];
-const nMax=guide==='who'?24.9:22.9,oMax=guide==='who'?29.9:24.9;
-if(b<=nMax)return['Normal',['Lower weight-related health risk.','Focus on strength, daily movement and balanced meals.','Keep waist healthy: under 80 cm for women and under 90 cm for men (Indian guidance).']];
-if(b<=oMax)return['Overweight',['Gradually higher risk of blood pressure rise.','Higher chance of blood sugar rise / Type 2 diabetes and fatigue.','Extra load on knees and back.']];
-if(guide==='indian')return['Obese',['Higher long-term risk of Type 2 diabetes, hypertension and heart strain.','Knee and joint pain, fatty liver, and poor sleep / sleep apnea are more common.','Steady, supervised lifestyle coaching alongside medical advice can help.']];
-if(b<35)return['Obese Class I',['Higher long-term risk of Type 2 diabetes, hypertension and heart strain.','Knee and joint pain, fatty liver, and poor sleep / sleep apnea are more common.','Steady, supervised lifestyle coaching alongside medical advice can help.']];
-if(b<40)return['Obese Class II',['Significantly elevated cardiometabolic risk.','Greater joint strain and breathing / sleep risks.','Please consult a doctor alongside steady, supervised lifestyle coaching.']];
-return['Obese Class III',['Significantly elevated cardiometabolic risk.','Greater joint strain and breathing / sleep risks.','Please consult a doctor alongside steady, supervised lifestyle coaching.']];}
-function upd(){const b=bmiCalc(document.getElementById('ch').value,document.getElementById('cw').value),el=document.getElementById('bmiRiskBody');if(!el)return;
-if(!b){el.innerHTML='<p class="quiet">Enter your height and weight above to see what your BMI means.</p>';return;}
-const c=cat(b);let h='<p style="margin:0 0 8px"><b>Your BMI '+b.toFixed(1)+' — '+c[0]+'</b> <span class="quiet">('+(guide==='who'?'WHO Global':'Asian-Indian')+')</span></p><ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px">'+c[1].map(x=>'<li style="display:flex;gap:8px">'+icon+'<span>'+x+'</span></li>').join('')+'</ul>';
-if(b>=(guide==='who'?25:23))h+='<div style="margin-top:12px;padding:12px;border:1px solid rgba(212,175,55,.4);border-radius:12px;background:rgba(212,175,55,.08)">Good news: Research shows losing just <b>5%–10%</b> of your current body weight meaningfully reduces blood sugar, blood pressure, and joint strain.</div>';
-el.innerHTML=h;}
-function setGuide(g){guide=g;const w=document.getElementById('guideWho'),i=document.getElementById('guideIndian');
-w.className='btn '+(g==='who'?'gold':'outline');i.className='btn '+(g==='indian'?'gold':'outline');
-w.setAttribute('aria-pressed',g==='who');i.setAttribute('aria-pressed',g==='indian');upd();}
-document.getElementById('guideWho').addEventListener('click',()=>setGuide('who'));
-document.getElementById('guideIndian').addEventListener('click',()=>setGuide('indian'));
-['ch','cw'].forEach(id=>document.getElementById(id).addEventListener('input',upd));upd();
-const hero=document.getElementById('heroBmi');if(hero)hero.addEventListener('click',()=>{const t=document.getElementById('tab-bmi');if(t)t.click();});
-})();
 
 // CRO tracking + lead bridges
 window.dataLayer=window.dataLayer||[];
@@ -445,18 +445,13 @@ function trackLead(eventName,label){try{window.dataLayer.push({event:eventName,e
 let croClicked=false;
 document.addEventListener('click',e=>{const el=e.target.closest('[data-track],a[href^="tel:"],a[href*="wa.me"],#next');if(el)croClicked=true;
 const t=e.target.closest('[data-track]');if(t&&!(t.id==='next'&&state.step<3))trackLead(t.dataset.track,t.textContent.trim().slice(0,80));},true);
-// BMI WhatsApp bridge
-function updBmiWa(){const h=document.getElementById('ch').value,w=document.getElementById('cw').value,b=bmiCalc(h,w),a=document.getElementById('bmiWa');if(!a)return;
-if(b){const msg="Hi Arpita, my BMI is "+b.toFixed(1)+" ("+bmiCat(b)+") [Height: "+h+" cm, Weight: "+w+" kg]. I'd like to book a Free Body Scan and get a quick tip for my goal!";
-a.href='https://wa.me/919049659747?text='+encodeURIComponent(msg);}}
-['ch','cw'].forEach(id=>document.getElementById(id).addEventListener('input',updBmiWa));updBmiWa();
 // floating greeting tooltip once per session
 setTimeout(()=>{try{if(sessionStorage.getItem('waTip'))return;sessionStorage.setItem('waTip','1');}catch(e){}
 const tip=document.createElement('div');tip.className='wa-tip';tip.setAttribute('role','status');
 tip.innerHTML='Want a Free Body Scan? Chat with Arpita<button type="button" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
 tip.querySelector('button').onclick=()=>tip.remove();document.body.appendChild(tip);},4000);
 // offer popup once per session
-function showOffer(){if(document.querySelector('[role="dialog"][aria-label="Video player"]'))return;try{if(sessionStorage.getItem('offerShown')||croClicked)return;sessionStorage.setItem('offerShown','1');}catch(e){if(croClicked)return;}
+function showOffer(){if(document.querySelector('[role="dialog"][aria-label="Video player"]')||document.querySelector('[role="dialog"][aria-label="Personal BMI and health risk report"]'))return;try{if(sessionStorage.getItem('offerShown')||croClicked)return;sessionStorage.setItem('offerShown','1');}catch(e){if(croClicked)return;}
 const o=document.createElement('div');o.className='offer';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Free Body Scan offer');
 o.innerHTML='<div class="offer-card"><button type="button" class="offer-close" aria-label="Close offer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><p class="eyebrow" style="justify-content:center">Tidke Nagar, Nashik · Online Coaching</p><h2 style="font-size:2rem">Claim Your Free Body Scan &amp; First Trial Session</h2><p>No guesswork, no crash diets — get a 10-minute body composition check and a clear plan tailored to your routine.</p><div class="offer-btns"><a class="btn gold" data-track="whatsapp_offer_modal" href="https://wa.me/919049659747?text=Hi%20Arpita,%20I%20would%20like%20to%20claim%20my%20Free%20Body%20Scan%20%26%20Trial%20Session.">Book on WhatsApp</a><a class="btn outline" data-track="call_click" href="tel:+919049659747">Call 090496 59747</a></div></div>';
 const shut=()=>{o.remove();document.removeEventListener('keydown',escO);};
@@ -520,6 +515,137 @@ const WELCOME_VIDEO_URL = "";
    var card=document.getElementById('panel-bmi');
    if(card){card.classList.add('bmi-glow');setTimeout(function(){card.classList.remove('bmi-glow');},2600);}
  }
+})();
+</script>
+
+<script>
+(function(){
+var hero=document.getElementById('heroBmi');
+if(hero)hero.addEventListener('click',function(){var t=document.getElementById('tab-bmi');if(t)t.click();});
+var mode='ftin';
+var cf=document.getElementById('cf'),ci=document.getElementById('ci'),ch=document.getElementById('ch'),cw=document.getElementById('cw'),
+    ftBox=document.getElementById('bmiFtIn'),cmBox=document.getElementById('bmiCm'),
+    toggle=document.getElementById('bmiUnitToggle'),err=document.getElementById('bmiError'),check=document.getElementById('bmiCheck');
+if(!cf||!check)return;
+function heightCm(){
+  if(mode==='cm'){var v=parseFloat(ch.value);return isNaN(v)?null:v;}
+  if(cf.value===''||ci.value==='')return null;
+  return (parseInt(cf.value,10)*12+parseInt(ci.value,10))*2.54;
+}
+function ftIn(){
+  var cm=heightCm();if(!cm)return null;
+  var totalIn=Math.round(cm/2.54);return {ft:Math.floor(totalIn/12),inch:totalIn%12,cm:cm};
+}
+toggle.addEventListener('click',function(){
+  err.textContent='';
+  if(mode==='ftin'){
+    var cm=heightCm();if(cm)ch.value=Math.round(cm);
+    mode='cm';ftBox.hidden=true;cmBox.hidden=false;
+    toggle.textContent='Switch to ft/in';toggle.setAttribute('aria-pressed','true');ch.focus();
+  }else{
+    var v=parseFloat(ch.value);
+    if(!isNaN(v)&&v>0){var t=Math.round(v/2.54),f=Math.floor(t/12),i=t%12;
+      if(f>=4&&f<=7){cf.value=String(f);ci.value=String(i);}}
+    mode='ftin';cmBox.hidden=true;ftBox.hidden=false;
+    toggle.textContent='Switch to cm';toggle.setAttribute('aria-pressed','false');cf.focus();
+  }
+});
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>';
+function category(b,guide){
+  if(b<18.5)return{name:'Underweight',bullets:['Possible nutrient gaps and low energy.','Reduced muscle and bone strength over time.','A balanced protein and calorie plan, plus a general checkup, can help you build up safely.']};
+  var nMax=guide==='who'?25:23,oMax=guide==='who'?30:25;
+  if(b<nMax)return{name:'Normal',bullets:['Lower weight-related health risk — a great place to be.','Focus on strength, daily movement and balanced meals to stay here.','Keep your waist size healthy: under 80 cm for women and under 90 cm for men (Indian guidance).']};
+  if(b<oMax)return{name:'Overweight',bullets:['Gradually elevated risk of high blood pressure.','Higher chance of Type 2 diabetes / blood sugar imbalance, and everyday fatigue.','Extra load on your knees and back over time.','Small, steady habit changes now can bring this down comfortably.']};
+  if(b<35)return{name:'Obese Class I',bullets:['Higher long-term risk of Type 2 diabetes and hypertension.','More strain on the heart, knees and joints.','Fatty liver and poor sleep / sleep apnea become more common.','Guided, supervised lifestyle coaching can steadily reverse this trend.']};
+  if(b<40)return{name:'Obese Class II',bullets:['Significantly elevated cardiometabolic risk, including diabetes and heart strain.','Greater joint strain, especially knees and back.','Breathing and sleep risks, including sleep apnea, rise.','We recommend a medical checkup alongside guided lifestyle coaching.']};
+  return{name:'Obese Class III',bullets:['Significantly elevated cardiometabolic risk, including diabetes and heart strain.','Greater joint strain and reduced mobility over time.','Breathing and sleep risks, including sleep apnea, are higher.','We recommend a medical checkup alongside guided, supervised lifestyle coaching.']};
+}
+function markerPct(b,guide){
+  var pts=guide==='who'?[[14,2],[18.5,25],[25,50],[30,75],[40,98]]:[[14,2],[18.5,25],[23,50],[25,75],[40,98]];
+  if(b<=pts[0][0])return 2;if(b>=pts[pts.length-1][0])return 98;
+  for(var i=1;i<pts.length;i++){if(b<=pts[i][0]){var a=pts[i-1],c=pts[i];return a[1]+(b-a[0])/(c[0]-a[0])*(c[1]-a[1]);}}
+  return 98;
+}
+function openReport(bmi,fi,weight){
+  var guide='who';
+  var overlay=document.createElement('div');
+  overlay.className='bmi-report-overlay';
+  overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
+  overlay.setAttribute('aria-label','Personal BMI and health risk report');
+  var heightLabel=fi.ft+"'"+fi.inch+'"';
+  overlay.innerHTML=
+   '<div class="bmi-report-card">'
+  +'<button type="button" class="bmi-report-close" aria-label="Close health report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
+  +'<p class="eyebrow">Personal Health Report · WHO &amp; Indian Guidance</p>'
+  +'<p class="quiet" style="margin-top:10px">Height <b style="color:#F4F1E8">'+heightLabel+'</b> &nbsp;·&nbsp; Weight <b style="color:#F4F1E8">'+weight+' kg</b></p>'
+  +'<div class="bmi-score"><span class="bmi-score-num">'+bmi.toFixed(1)+'</span><span><span class="bmi-badge" id="bmiBadge"></span><span class="quiet" style="margin-top:6px">Your Body Mass Index (BMI)</span></span></div>'
+  +'<div class="bmi-scale"><i id="bmiNeedle"></i></div>'
+  +'<div class="bmi-scale-labels"><span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span></div>'
+  +'<div class="bmi-guide-toggle" role="group" aria-label="BMI guideline">'
+  +'<button type="button" id="bmiGuideWho" aria-pressed="true">WHO Global</button>'
+  +'<button type="button" id="bmiGuideIndian" aria-pressed="false">Asian-Indian</button></div>'
+  +'<p class="quiet" id="bmiGuideNote" style="margin-top:8px"></p>'
+  +'<h3 style="margin-top:20px">What This Means for Your Health</h3>'
+  +'<ul class="bmi-risk-list" id="bmiBullets"></ul>'
+  +'<div class="bmi-goodnews" id="bmiGoodNews" hidden><b>Good News:</b> Research shows losing just <b>5%–10%</b> of your current body weight can meaningfully lower blood sugar, blood pressure, and joint strain.</div>'
+  +'<div class="bmi-report-ctas">'
+  +'<a class="btn gold" id="bmiReportWa" data-track="whatsapp_bmi_lead" target="_blank" rel="noopener" href="#">Book Free Body Scan on WhatsApp</a>'
+  +'<a class="btn outline" data-track="call_click" href="tel:+919049659747">Call Arpita: 090496 59747</a></div>'
+  +'<div class="bmi-report-share">'
+  +'<a class="btn outline" data-track="bmi_tool_share_whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Have you checked your real Indian BMI & health risk lately? Takes 10 seconds on this free tool (WHO + Asian-Indian guidelines): https://arpitakmbl30.github.io/clubrelish/index.html#bmi')+'">Share This Free Tool on WhatsApp</a>'
+  +'<button type="button" class="btn outline" id="bmiReportCopy" data-track="bmi_tool_copy_link">Copy Link</button></div>'
+  +'<p class="bmi-disclaimer">Screening information only based on WHO &amp; Indian guidelines — BMI cannot distinguish muscle from fat and is not a medical diagnosis. Consult a doctor for personal medical advice.</p>'
+  +'</div>';
+  document.body.appendChild(overlay);
+  document.body.style.overflow='hidden';
+  requestAnimationFrame(function(){overlay.classList.add('open');});
+  var prevFocus=document.activeElement;
+  function render(){
+    var cat=category(bmi,guide);
+    overlay.querySelector('#bmiBadge').textContent=cat.name;
+    overlay.querySelector('#bmiNeedle').style.left=markerPct(bmi,guide)+'%';
+    overlay.querySelector('#bmiGuideNote').textContent=guide==='who'
+      ?'WHO Global cutoffs: Normal 18.5–24.9, Overweight 25.0–29.9, Obese ≥ 30. Asian-Indian guidance uses lower cutoffs — tap Asian-Indian to compare.'
+      :'Asian-Indian cutoffs are lower: Normal 18.5–22.9, Overweight 23–24.9, Obese ≥ 25.';
+    overlay.querySelector('#bmiBullets').innerHTML=cat.bullets.map(function(x){return '<li>'+ICON+'<span>'+x+'</span></li>';}).join('');
+    overlay.querySelector('#bmiGoodNews').hidden=!(bmi>=(guide==='who'?25:23));
+    overlay.querySelector('#bmiGuideWho').setAttribute('aria-pressed',guide==='who');
+    overlay.querySelector('#bmiGuideIndian').setAttribute('aria-pressed',guide==='indian');
+    var msg='Hi Arpita, I checked my BMI on your website and would like to book a Free Body Scan.\n'
+      +'Height: '+fi.ft+' ft '+fi.inch+' in\nWeight: '+weight+' kg\nBMI: '+bmi.toFixed(1)
+      +'\nGuideline: '+(guide==='who'?'WHO Global':'Asian-Indian')+'\nCategory: '+cat.name;
+    overlay.querySelector('#bmiReportWa').href='https://wa.me/919049659747?text='+encodeURIComponent(msg);
+  }
+  overlay.querySelector('#bmiGuideWho').addEventListener('click',function(){guide='who';render();});
+  overlay.querySelector('#bmiGuideIndian').addEventListener('click',function(){guide='indian';render();});
+  var copyBtn=overlay.querySelector('#bmiReportCopy');
+  copyBtn.addEventListener('click',function(){
+    function done(){copyBtn.textContent='Copied!';setTimeout(function(){copyBtn.textContent='Copy Link';},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('https://arpitakmbl30.github.io/clubrelish/index.html#bmi').then(done).catch(done);}else{done();}
+  });
+  function shut(){
+    overlay.classList.remove('open');
+    document.removeEventListener('keydown',onKey);
+    document.body.style.overflow='';
+    setTimeout(function(){overlay.remove();if(prevFocus&&prevFocus.focus)prevFocus.focus();},300);
+  }
+  function onKey(e){if(e.key==='Escape')shut();}
+  overlay.querySelector('.bmi-report-close').addEventListener('click',shut);
+  overlay.addEventListener('click',function(e){if(e.target===overlay)shut();});
+  document.addEventListener('keydown',onKey);
+  render();
+  overlay.querySelector('.bmi-report-close').focus();
+}
+check.addEventListener('click',function(){
+  err.textContent='';
+  var cm=heightCm(),weight=parseFloat(cw.value);
+  if(!cm){err.textContent=mode==='cm'?'Please enter your height in cm.':'Please select your height in feet and inches.';(mode==='cm'?ch:cf).focus();return;}
+  if(cm<100||cm>230){err.textContent='That height looks unusual — please check it once.';(mode==='cm'?ch:cf).focus();return;}
+  if(isNaN(weight)||weight<=0){err.textContent='Please enter your weight in kg.';cw.focus();return;}
+  if(weight<25||weight>300){err.textContent='That weight looks unusual — please check it once.';cw.focus();return;}
+  var bmi=weight/Math.pow(cm/100,2);
+  openReport(bmi,ftIn(),weight);
+});
 })();
 </script>
 </body></html>
