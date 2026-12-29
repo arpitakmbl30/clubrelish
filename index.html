@@ -113,6 +113,7 @@ body{overflow-x:clip}
 .vm-arrow.next{right:max(14px,calc(50% - min(46vw,210px) - 62px))}
 .vm-hint{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(11,18,14,.78);color:#F4F1E8;border:1px solid rgba(212,175,55,.45);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .5s;white-space:nowrap}
 @media (hover:none),(max-width:768px){.vm-arrow{display:none}}
+#bmi{scroll-margin-top:90px}.bmi-glow{box-shadow:0 0 0 2px #D4AF37,0 0 28px rgba(212,175,55,.45)!important;transition:box-shadow .6s}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#top" aria-label="Fit Treat with Arpita home"><span class="emblem">F</span>FIT TREAT WITH ARPITA</a>
 <nav class="links" aria-label="Main"><a href="#programs">Programs</a><a href="#results">Results</a><a href="#plans">Plans</a><a href="#bmi">BMI Check</a><a href="#visit">Visit</a></nav>
@@ -207,7 +208,14 @@ body{overflow-x:clip}
 <p class="quiet" style="margin:0 0 10px">Asian-Indian guidance uses lower cutoffs: Normal 18.5–22.9, Overweight 23–24.9, Obese ≥ 25.</p>
 <div id="bmiRiskBody"><p class="quiet">Enter your height and weight above to see what your BMI means.</p></div>
 <a class="btn outline" href="#booking" data-track="bmi_risk_book_scan" style="margin-top:12px">Start Safely — Book Free Body Scan</a>
-<p class="quiet" style="font-size:.8rem;margin-top:10px">Screening information only based on WHO &amp; Indian guidelines — BMI cannot distinguish muscle from fat and is not a medical diagnosis. Please consult a doctor for personal medical advice.</p></div></article>
+<p class="quiet" style="font-size:.8rem;margin-top:10px">Educational screening based on WHO &amp; Indian guidelines only — BMI cannot distinguish muscle from fat and is not a medical diagnosis. Please consult a doctor for personal advice.</p></div><div style="margin-top:20px;padding:18px;border:1px solid rgba(212,175,55,.25);border-radius:16px;background:#121C16">
+<h4 style="margin:0 0 6px">Share This Free Health Check with Family &amp; Friends</h4>
+<p class="quiet" style="margin:0 0 12px">Curious where they stand? Send this 10-second WHO &amp; Indian BMI check.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a class="btn gold" data-track="bmi_tool_share_whatsapp" href="https://wa.me/?text=Have%20you%20checked%20your%20real%20Indian%20BMI%20%26%20health%20risk%20lately%3F%20Takes%2010%20seconds%20on%20this%20free%20tool%20%28WHO%20%2B%20Asian-Indian%20guidelines%29%3A%20https%3A//arpitakmbl30.github.io/clubrelish/index.html%23bmi" target="_blank" rel="noopener">Share Tool on WhatsApp</a>
+<button type="button" class="btn outline" id="bmiCopy" data-track="bmi_tool_copy_link">Copy Tool Link</button>
+<button type="button" class="btn outline" id="bmiShareMore" data-track="bmi_tool_share_more" hidden>More Options</button>
+</div></div></article>
 <article class="card" role="tabpanel" id="panel-protein" aria-labelledby="tab-protein" hidden><h3>Daily Protein Calculator</h3>
 <div class="row"><div><label for="pw">Weight (kg)</label><input id="pw" type="number" inputmode="decimal" placeholder="70"></div>
 <div><label for="pgoal">Your goal</label><select id="pgoal"><option>Weight Loss</option><option>Tone &amp; Strength</option><option>General Fitness</option></select></div></div>
@@ -420,7 +428,7 @@ return['Obese Class III',['Significantly elevated cardiometabolic risk.','Greate
 function upd(){const b=bmiCalc(document.getElementById('ch').value,document.getElementById('cw').value),el=document.getElementById('bmiRiskBody');if(!el)return;
 if(!b){el.innerHTML='<p class="quiet">Enter your height and weight above to see what your BMI means.</p>';return;}
 const c=cat(b);let h='<p style="margin:0 0 8px"><b>Your BMI '+b.toFixed(1)+' — '+c[0]+'</b> <span class="quiet">('+(guide==='who'?'WHO Global':'Asian-Indian')+')</span></p><ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px">'+c[1].map(x=>'<li style="display:flex;gap:8px">'+icon+'<span>'+x+'</span></li>').join('')+'</ul>';
-if(b>=(guide==='who'?25:23))h+='<div style="margin-top:12px;padding:12px;border:1px solid rgba(212,175,55,.4);border-radius:12px;background:rgba(212,175,55,.08)">Encouraging news: Research shows losing just <b>5%–10%</b> of your current body weight can meaningfully lower blood sugar, blood pressure, and joint strain.</div>';
+if(b>=(guide==='who'?25:23))h+='<div style="margin-top:12px;padding:12px;border:1px solid rgba(212,175,55,.4);border-radius:12px;background:rgba(212,175,55,.08)">Good news: Research shows losing just <b>5%–10%</b> of your current body weight meaningfully reduces blood sugar, blood pressure, and joint strain.</div>';
 el.innerHTML=h;}
 function setGuide(g){guide=g;const w=document.getElementById('guideWho'),i=document.getElementById('guideIndian');
 w.className='btn '+(g==='who'?'gold':'outline');i.className='btn '+(g==='indian'?'gold':'outline');
@@ -496,4 +504,22 @@ const WELCOME_VIDEO_URL = "";
  document.addEventListener('keydown',esc);o.append(v,close);document.body.appendChild(o);};
  card.appendChild(btn);}
 })();
-</script></body></html>
+</script>
+<script>
+(function(){
+ var url='https://arpitakmbl30.github.io/clubrelish/index.html#bmi';
+ var copy=document.getElementById('bmiCopy');
+ if(copy)copy.addEventListener('click',function(){
+   function done(){var o=copy.textContent;copy.textContent='Copied!';setTimeout(function(){copy.textContent=o;},2000);}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(done);}else{done();}
+ });
+ var more=document.getElementById('bmiShareMore');
+ if(more&&navigator.share){more.hidden=false;more.addEventListener('click',function(){navigator.share({title:'Free BMI & Health Risk Check — Fit Treat with Arpita',text:'Have you checked your real Indian BMI & health risk lately? Takes 10 seconds on this free tool (WHO + Asian-Indian guidelines):',url:url}).catch(function(){});});}
+ if(window.location.hash==='#bmi'){
+   var tab=document.getElementById('tab-bmi'); if(tab)tab.click();
+   var card=document.getElementById('panel-bmi');
+   if(card){card.classList.add('bmi-glow');setTimeout(function(){card.classList.remove('bmi-glow');},2600);}
+ }
+})();
+</script>
+</body></html>
