@@ -147,6 +147,28 @@ body{overflow-x:clip}
 .bmi-disclaimer{color:#A8B0A5;font-size:.8rem;margin:16px 0 0}
 @media(max-width:560px){.bmi-report-card{padding:26px 20px}.bmi-score-num{font-size:3.4rem}.bmi-ftin{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.bmi-report-overlay,.bmi-report-card,.bmi-scale i{transition:none}}
+
+/* Mobile Wellness Tools hub (#bmi) */
+#bmi .bmi-layout{grid-template-columns:1fr 1fr}
+#bmi input,#bmi select{box-sizing:border-box;max-width:100%}
+.bmi-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.bmi-card-head h3{margin:0}
+.bmi-card-head .bmi-unit-toggle{margin-left:auto;text-align:right;flex:none;padding-top:2px}
+@media(max-width:900px){
+ #bmi .wrap{width:100%;max-width:none;padding:0 14px;box-sizing:border-box}
+ #bmi .bmi-layout{grid-template-columns:1fr;width:100%;gap:18px}
+ #bmi .bmi-tools,#bmi .bmi-blog{width:100%;min-width:0;box-sizing:border-box}
+ #bmi .card{padding:22px 18px;border-radius:20px;border:1px solid rgba(212,175,55,.25);box-shadow:0 0 24px rgba(212,175,55,.08);box-sizing:border-box}
+ #bmi .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;background:#0B120E;border:1px solid rgba(212,175,55,.18);border-radius:14px;margin:0 0 14px;box-sizing:border-box}
+ #bmi .tabs button{min-width:0;min-height:44px;padding:10px 6px;font-size:15px;font-weight:600;white-space:nowrap;border-radius:10px}
+ #panel-bmi label{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#E8C96A}
+ #panel-bmi .bmi-ftin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ #panel-bmi #cf,#panel-bmi #ci,#panel-bmi #ch{width:100%;min-height:52px;font-size:17px;padding:12px 14px;border-radius:12px}
+ #panel-bmi .bmi-weight{width:100%}
+ #panel-bmi #cw{width:100%;min-height:52px;font-size:18px;padding:12px 14px;border-radius:12px}
+ #panel-bmi .bmi-check-btn{width:100%;min-height:54px;font-size:16.5px;font-weight:700;border-radius:14px;margin-top:16px;justify-content:center}
+ .bmi-report-card{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#top" aria-label="Fit Treat with Arpita home"><span class="emblem">F</span>FIT TREAT WITH ARPITA</a>
 <nav class="links" aria-label="Main"><a href="#programs">Programs</a><a href="#results">Results</a><a href="#plans">Plans</a><a href="#bmi">BMI Check</a><a href="#visit">Visit</a></nav>
@@ -225,18 +247,17 @@ body{overflow-x:clip}
 </div></div></section>
 
 <section id="bmi"><div class="wrap"><p class="eyebrow">Free Wellness Tools</p><h2>Know your starting point</h2><p class="lead">Free tools from our Tidke Nagar, Nashik studio — built around simple Maharashtrian &amp; Indian home-food nutrition.</p>
-<div class="grid3" style="grid-template-columns:1fr 1fr">
-<div><div class="tabs" role="tablist" aria-label="Free wellness tools">
+<div class="grid3 bmi-layout">
+<div class="bmi-tools"><div class="tabs" role="tablist" aria-label="Free wellness tools">
 <button type="button" role="tab" id="tab-bmi" aria-controls="panel-bmi" aria-selected="true">BMI</button>
 <button type="button" role="tab" id="tab-protein" aria-controls="panel-protein" aria-selected="false" tabindex="-1">Protein</button>
 <button type="button" role="tab" id="tab-water" aria-controls="panel-water" aria-selected="false" tabindex="-1">Water</button></div>
-<article class="card" role="tabpanel" id="panel-bmi" aria-labelledby="tab-bmi"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0Zm14 0 2-6 2 6a3.5 3.5 0 0 1-4 0ZM8 21h8"/></svg> BMI Calculator</h3>
+<article class="card" role="tabpanel" id="panel-bmi" aria-labelledby="tab-bmi"><div class="bmi-card-head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0Zm14 0 2-6 2 6a3.5 3.5 0 0 1-4 0ZM8 21h8"/></svg> BMI Calculator</h3><button type="button" class="bmi-unit-toggle" id="bmiUnitToggle" aria-pressed="false">Switch to cm</button></div>
 <p class="quiet" style="margin-top:8px">Enter your height and weight for your personal WHO &amp; Indian health risk report.</p>
 <div id="bmiFtIn"><div class="bmi-ftin"><div><label for="cf">Height — Feet</label><select id="cf"><option value="">Select</option><option value="4">4 ft</option><option value="5">5 ft</option><option value="6">6 ft</option><option value="7">7 ft</option></select></div>
 <div><label for="ci">Inches</label><select id="ci"><option value="">Select</option><option value="0">0 in</option><option value="1">1 in</option><option value="2">2 in</option><option value="3">3 in</option><option value="4">4 in</option><option value="5">5 in</option><option value="6">6 in</option><option value="7">7 in</option><option value="8">8 in</option><option value="9">9 in</option><option value="10">10 in</option><option value="11">11 in</option></select></div></div></div>
 <div id="bmiCm" hidden><label for="ch">Height (cm)</label><input id="ch" type="number" inputmode="decimal" placeholder="165" min="100" max="230"></div>
-<button type="button" class="bmi-unit-toggle" id="bmiUnitToggle" aria-pressed="false">Switch to cm</button>
-<div><label for="cw">Weight (kg)</label><input id="cw" type="number" inputmode="decimal" placeholder="72" min="25" max="300"></div>
+<div class="bmi-weight"><label for="cw">Weight (kg)</label><input id="cw" type="number" inputmode="decimal" placeholder="72" min="25" max="300"></div>
 <p class="bmi-error" id="bmiError" role="alert" aria-live="polite"></p>
 <button type="button" class="btn gold bmi-check-btn" id="bmiCheck">Check My BMI &amp; Health Risk →</button>
 <div style="margin-top:20px;padding:18px;border:1px solid rgba(212,175,55,.25);border-radius:16px;background:#121C16">
@@ -258,7 +279,7 @@ body{overflow-x:clip}
 <div><label for="wdur">Workout duration</label><select id="wdur"><option>30 min</option><option selected>45–60 min</option><option>60+ min</option></select></div></div>
 <div class="tool-out" id="waterOut">Enter your weight</div><p id="waterTxt">Tip: sip water through the day — do not wait until you feel very thirsty.</p>
 <a class="btn outline" href="#booking">Book Free Body Scan</a></article></div>
-<article class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> From the Blog</h3><p>Simple Maharashtrian &amp; Indian home-food nutrition, from Tidke Nagar, Nashik.</p>
+<article class="card bmi-blog"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> From the Blog</h3><p>Simple Maharashtrian &amp; Indian home-food nutrition, from Tidke Nagar, Nashik.</p>
 <p><a href="blog.html" style="color:#E8C96A;font-weight:700">How much roti should you eat for weight loss?</a></p>
 <p><a href="blog.html" style="color:#E8C96A;font-weight:700">How much protein do you really need?</a></p>
 <p><a href="blog.html" style="color:#E8C96A;font-weight:700">Why does weight loss stop — and what to do?</a></p>
