@@ -176,6 +176,28 @@ body{overflow-x:clip}
  #panel-bmi .bmi-check-btn{width:100%;min-height:54px;font-size:16.5px;font-weight:700;border-radius:14px;margin-top:16px;justify-content:center}
  .bmi-report-card{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 }
+
+/* Belly Fat tab (Tab 4) */
+#bmi .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:5px;background:#0B120E;border:1px solid rgba(212,175,55,.18);border-radius:14px;box-sizing:border-box}
+#bmi .tabs button{min-width:0;min-height:44px;padding:10px 6px;font-size:15px;font-weight:600;white-space:nowrap;border-radius:10px}
+@media(max-width:900px){#bmi .tabs{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:420px){#bmi .tabs{grid-template-columns:repeat(2,1fr);gap:6px}}
+#panel-belly label{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#E8C96A}
+#panel-belly .bmi-ftin{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#panel-belly select,#panel-belly input{width:100%;min-height:52px;font-size:17px;padding:12px 14px;border-radius:12px;box-sizing:border-box;max-width:100%}
+#panel-belly .belly-waist input{font-size:18px}
+#panel-belly .bmi-check-btn{width:100%;min-height:54px;font-size:16.5px;font-weight:700;border-radius:14px;margin-top:16px;justify-content:center}
+.belly-gender{display:inline-flex;gap:4px;padding:4px;border:1px solid rgba(212,175,55,.35);border-radius:999px;margin:6px 0 14px;background:#0B120E}
+.belly-gender button{border:0;background:transparent;color:#A8B0A5;font:inherit;font-weight:800;font-size:.95rem;padding:9px 22px;border-radius:999px;cursor:pointer;min-height:44px}
+.belly-gender button[aria-pressed="true"]{background:#D4AF37;color:#0B120E}
+.belly-field-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.belly-field-head .bmi-unit-toggle{margin-left:auto;text-align:right;flex:none}
+.tool-disclaimer{color:#A8B0A5;font-size:.8rem;margin:14px 0 0}
+.belly-scale{background:linear-gradient(90deg,#176B4D 0 33.333%,#D4AF37 33.333% 66.666%,#c0392b 66.666% 100%)}
+.belly-scale-labels,.belly-scale-cuts{display:grid;grid-template-columns:repeat(3,1fr);color:#A8B0A5;font-size:.78rem;font-weight:600;text-align:center}
+.belly-scale-cuts{font-size:.72rem;font-weight:500;margin-top:2px;color:#8b958a}
+.belly-waist-card{margin:18px 0;padding:16px 18px;border:1px solid rgba(212,175,55,.3);border-radius:16px;background:#0B120E}
+.belly-waist-card h4{margin:0 0 8px}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#top" aria-label="Fit Treat with Arpita home"><span class="emblem">F</span>FIT TREAT WITH ARPITA</a>
 <nav class="links" aria-label="Main"><a href="#programs">Programs</a><a href="#results">Results</a><a href="#plans">Plans</a><a href="#bmi">BMI Check</a><a href="#visit">Visit</a></nav>
@@ -257,6 +279,7 @@ body{overflow-x:clip}
 <div class="grid3 bmi-layout">
 <div class="bmi-tools"><div class="tabs" role="tablist" aria-label="Free wellness tools">
 <button type="button" role="tab" id="tab-bmi" aria-controls="panel-bmi" aria-selected="true">BMI</button>
+<button type="button" role="tab" id="tab-belly" aria-controls="panel-belly" aria-selected="false" tabindex="-1">Belly Fat</button>
 <button type="button" role="tab" id="tab-protein" aria-controls="panel-protein" aria-selected="false" tabindex="-1">Protein</button>
 <button type="button" role="tab" id="tab-water" aria-controls="panel-water" aria-selected="false" tabindex="-1">Water</button></div>
 <article class="card" role="tabpanel" id="panel-bmi" aria-labelledby="tab-bmi"><div class="bmi-card-head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0Zm14 0 2-6 2 6a3.5 3.5 0 0 1-4 0ZM8 21h8"/></svg> BMI Calculator</h3><button type="button" class="bmi-unit-toggle" id="bmiUnitToggle" aria-pressed="false">Switch to cm</button></div>
@@ -275,17 +298,29 @@ body{overflow-x:clip}
 <button type="button" class="btn outline" id="bmiCopy" data-track="bmi_tool_copy_link">Copy Tool Link</button>
 <button type="button" class="btn outline" id="bmiShareMore" data-track="bmi_tool_share_more" hidden>More Options</button>
 </div></div></article>
+<article class="card" role="tabpanel" id="panel-belly" aria-labelledby="tab-belly" hidden><div class="bmi-card-head"><h3>Belly Fat Risk Check</h3></div>
+<p class="quiet" style="margin-top:8px">Waist-to-Height Ratio (WHtR) with Asian-Indian waist guidance. Keep your waist under half your height (&lt; 0.50).</p>
+<div><label id="bellyGenderLabel">Gender</label><br><div class="belly-gender" role="group" aria-labelledby="bellyGenderLabel"><button type="button" id="bellyFemale" aria-pressed="true">Female</button><button type="button" id="bellyMale" aria-pressed="false">Male</button></div></div>
+<div class="belly-field-head"><span></span><button type="button" class="bmi-unit-toggle" id="bellyHeightToggle" aria-pressed="false">Switch to cm</button></div>
+<div id="bellyFtIn"><div class="bmi-ftin"><div><label for="bf">Height — Feet</label><select id="bf"><option value="">Select</option><option value="4">4 ft</option><option value="5">5 ft</option><option value="6">6 ft</option><option value="7">7 ft</option></select></div>
+<div><label for="bi">Inches</label><select id="bi"><option value="">Select</option><option value="0">0 in</option><option value="1">1 in</option><option value="2">2 in</option><option value="3">3 in</option><option value="4">4 in</option><option value="5">5 in</option><option value="6">6 in</option><option value="7">7 in</option><option value="8">8 in</option><option value="9">9 in</option><option value="10">10 in</option><option value="11">11 in</option></select></div></div></div>
+<div id="bellyCm" hidden><label for="bellyH">Height (cm)</label><input id="bellyH" type="number" inputmode="decimal" placeholder="165" min="100" max="230"></div>
+<div class="belly-field-head" style="margin-top:14px"><span></span><button type="button" class="bmi-unit-toggle" id="bellyWaistToggle" aria-pressed="false">Switch to cm</button></div>
+<div class="belly-waist"><label for="bellyW" id="bellyWaistLabel">Waist (inches)</label><input id="bellyW" type="number" inputmode="decimal" placeholder="32" min="15" max="80">
+<p class="quiet" style="margin-top:8px;font-size:.88rem">Measure gently around your waist just above the navel after exhaling normally.</p></div>
+<p class="bmi-error" id="bellyError" role="alert" aria-live="polite"></p>
+<button type="button" class="btn gold bmi-check-btn" id="bellyCheck">Check My Belly Fat Risk →</button></article>
 <article class="card" role="tabpanel" id="panel-protein" aria-labelledby="tab-protein" hidden><h3>Daily Protein Calculator</h3>
 <div class="row"><div><label for="pw">Weight (kg)</label><input id="pw" type="number" inputmode="decimal" placeholder="70"></div>
 <div><label for="pgoal">Your goal</label><select id="pgoal"><option>Weight Loss</option><option>Tone &amp; Strength</option><option>General Fitness</option></select></div></div>
 <div class="tool-out" id="proteinOut">Enter your weight</div><p id="proteinTxt">Your daily protein target will appear here.</p>
 <ul class="tool-list"><li>Paneer — easy high-protein add-on</li><li>Dal, sprouts &amp; usal — everyday Maharashtrian protein</li><li>Eggs, curd or soy — simple options for any meal</li></ul>
-<a class="btn gold" id="proteinWa" data-track="whatsapp_protein_lead" href="https://wa.me/919049659747?text=Hi%20Arpita%2C%20I%20would%20like%20a%20custom%20diet%20plan" aria-label="Get custom diet plan on WhatsApp">Get Custom Diet Plan on WhatsApp</a></article>
+<a class="btn gold" id="proteinWa" data-track="whatsapp_protein_lead" href="https://wa.me/919049659747?text=Hi%20Arpita%2C%20I%20would%20like%20a%20custom%20diet%20plan" aria-label="Get custom diet plan on WhatsApp">Get Custom Diet Plan on WhatsApp</a><p class="tool-disclaimer">General wellness estimate only. If you have kidney, heart, or any medical condition, please consult your doctor.</p></article>
 <article class="card" role="tabpanel" id="panel-water" aria-labelledby="tab-water" hidden><h3>Daily Water Intake Calculator</h3>
 <div class="row"><div><label for="ww">Weight (kg)</label><input id="ww" type="number" inputmode="decimal" placeholder="70"></div>
 <div><label for="wdur">Workout duration</label><select id="wdur"><option>30 min</option><option selected>45–60 min</option><option>60+ min</option></select></div></div>
 <div class="tool-out" id="waterOut">Enter your weight</div><p id="waterTxt">Tip: sip water through the day — do not wait until you feel very thirsty.</p>
-<a class="btn outline" href="#booking">Book Free Body Scan</a></article></div>
+<a class="btn outline" href="#booking">Book Free Body Scan</a><p class="tool-disclaimer">General wellness estimate only. If you have kidney, heart, or any medical condition, please consult your doctor.</p></article></div>
 <article class="card bmi-blog"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> From the Blog</h3><p>Simple Maharashtrian &amp; Indian home-food nutrition, from Tidke Nagar, Nashik.</p>
 <p><a href="blog.html" style="color:#E8C96A;font-weight:700">How much roti should you eat for weight loss?</a></p>
 <p><a href="blog.html" style="color:#E8C96A;font-weight:700">How much protein do you really need?</a></p>
@@ -489,7 +524,7 @@ const tip=document.createElement('div');tip.className='wa-tip';tip.setAttribute(
 tip.innerHTML='Want a Free Body Scan? Chat with Arpita<button type="button" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
 tip.querySelector('button').onclick=()=>tip.remove();document.body.appendChild(tip);},4000);
 // offer popup once per session
-function showOffer(){if(document.querySelector('[role="dialog"][aria-label="Video player"]')||document.querySelector('[role="dialog"][aria-label="Personal BMI and health risk report"]'))return;try{if(sessionStorage.getItem('offerShown')||croClicked)return;sessionStorage.setItem('offerShown','1');}catch(e){if(croClicked)return;}
+function showOffer(){if(document.querySelector('[role="dialog"][aria-label="Video player"]')||document.querySelector('[role="dialog"][aria-label="Personal BMI and health risk report"]')||document.querySelector('[role="dialog"][aria-label="Belly fat risk report"]'))return;try{if(sessionStorage.getItem('offerShown')||croClicked)return;sessionStorage.setItem('offerShown','1');}catch(e){if(croClicked)return;}
 const o=document.createElement('div');o.className='offer';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Free Body Scan offer');
 o.innerHTML='<div class="offer-card"><button type="button" class="offer-close" aria-label="Close offer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><p class="eyebrow" style="justify-content:center">Tidke Nagar, Nashik · Online Coaching</p><h2 style="font-size:2rem">Claim Your Free Body Scan &amp; First Trial Session</h2><p>No guesswork, no crash diets — get a 10-minute body composition check and a clear plan tailored to your routine.</p><div class="offer-btns"><a class="btn gold" data-track="whatsapp_offer_modal" href="https://wa.me/919049659747?text=Hi%20Arpita,%20I%20would%20like%20to%20claim%20my%20Free%20Body%20Scan%20%26%20Trial%20Session.">Book on WhatsApp</a><a class="btn outline" data-track="call_click" href="tel:+919049659747">Call 090496 59747</a></div></div>';
 const shut=()=>{o.remove();document.removeEventListener('keydown',escO);};
@@ -694,6 +729,108 @@ check.addEventListener('click',function(){
   var bmi=weight/Math.pow(cm/100,2);
   openReport(bmi,ftIn(),weight);
 });
+})();
+</script>
+
+<script>
+(function(){
+ var gender='Female',hMode='ftin',wMode='in';
+ var bf=document.getElementById('bf'),bi=document.getElementById('bi'),bh=document.getElementById('bellyH'),bw=document.getElementById('bellyW'),
+     ftBox=document.getElementById('bellyFtIn'),cmBox=document.getElementById('bellyCm'),
+     hToggle=document.getElementById('bellyHeightToggle'),wToggle=document.getElementById('bellyWaistToggle'),
+     wLabel=document.getElementById('bellyWaistLabel'),err=document.getElementById('bellyError'),check=document.getElementById('bellyCheck'),
+     female=document.getElementById('bellyFemale'),male=document.getElementById('bellyMale');
+ if(!bf||!check)return;
+ function setGender(g){gender=g;female.setAttribute('aria-pressed',g==='Female');male.setAttribute('aria-pressed',g==='Male');}
+ female.addEventListener('click',function(){setGender('Female');});
+ male.addEventListener('click',function(){setGender('Male');});
+ function heightCm(){
+   if(hMode==='cm'){var v=parseFloat(bh.value);return isNaN(v)?null:v;}
+   if(bf.value===''||bi.value==='')return null;
+   return (parseInt(bf.value,10)*12+parseInt(bi.value,10))*2.54;
+ }
+ function syncFromBmi(){
+   var cf=document.getElementById('cf'),ci=document.getElementById('ci'),ch=document.getElementById('ch');
+   if(cf&&ci&&cf.value!==''&&ci.value!==''){bf.value=cf.value;bi.value=ci.value;bh.value=Math.round((parseInt(cf.value,10)*12+parseInt(ci.value,10))*2.54);}
+   else if(ch&&ch.value){var v=parseFloat(ch.value);if(!isNaN(v)&&v>0){bh.value=Math.round(v);var t=Math.round(v/2.54),f=Math.floor(t/12);if(f>=4&&f<=7){bf.value=String(f);bi.value=String(t%12);}}}
+ }
+ var bellyTab=document.getElementById('tab-belly');
+ if(bellyTab)bellyTab.addEventListener('click',syncFromBmi);
+ hToggle.addEventListener('click',function(){
+   err.textContent='';
+   if(hMode==='ftin'){var cm=heightCm();if(cm)bh.value=Math.round(cm);hMode='cm';ftBox.hidden=true;cmBox.hidden=false;hToggle.textContent='Switch to ft/in';hToggle.setAttribute('aria-pressed','true');bh.focus();}
+   else{var v=parseFloat(bh.value);if(!isNaN(v)&&v>0){var t=Math.round(v/2.54),f=Math.floor(t/12);if(f>=4&&f<=7){bf.value=String(f);bi.value=String(t%12);}}hMode='ftin';cmBox.hidden=true;ftBox.hidden=false;hToggle.textContent='Switch to cm';hToggle.setAttribute('aria-pressed','false');bf.focus();}
+ });
+ wToggle.addEventListener('click',function(){
+   err.textContent='';var v=parseFloat(bw.value);
+   if(wMode==='in'){if(!isNaN(v)&&v>0)bw.value=(v*2.54).toFixed(1);wMode='cm';wLabel.textContent='Waist (cm)';bw.placeholder='81';bw.min='38';bw.max='203';wToggle.textContent='Switch to inches';wToggle.setAttribute('aria-pressed','true');}
+   else{if(!isNaN(v)&&v>0)bw.value=(v/2.54).toFixed(1);wMode='in';wLabel.textContent='Waist (inches)';bw.placeholder='32';bw.min='15';bw.max='80';wToggle.textContent='Switch to cm';wToggle.setAttribute('aria-pressed','false');}
+   bw.focus();
+ });
+ var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>';
+ function markerPct(r){
+   var pts=[[0.35,2],[0.50,33.333],[0.60,66.666],[0.75,98]];
+   if(r<=pts[0][0])return 2;if(r>=pts[3][0])return 98;
+   for(var i=1;i<pts.length;i++){if(r<=pts[i][0]){var a=pts[i-1],c=pts[i];return a[1]+(r-a[0])/(c[0]-a[0])*(c[1]-a[1]);}}
+   return 98;
+ }
+ function openReport(ratio,hCm,wCm){
+   var totalIn=Math.round(hCm/2.54),ft=Math.floor(totalIn/12),inch=totalIn%12;
+   var waistIn=wCm/2.54;
+   var cat=ratio<0.50?{name:'Healthy Belly Zone',bullets:['Lower visceral fat risk — a great place to be.','Maintain strength, protein and daily movement to stay here.','Keep your waist under half your height (< 0.50).']}
+     :ratio<0.60?{name:'Increased Risk',bullets:['Extra abdominal fat around vital organs can raise long-term risk.','Higher chance of blood sugar / Type 2 diabetes and blood pressure rise.','Everyday fatigue becomes more common.','Steady home-food nutrition and strength training can bring this down.']}
+     :{name:'High Risk',bullets:['Significantly higher cardiometabolic risk.','Blood sugar, blood pressure and heart strain need attention.','A steady guided nutrition, walking and strength routine is strongly recommended.','Please also get a doctor checkup for personal medical advice.']};
+   var limit=gender==='Female'?80:90,limitIn=gender==='Female'?'31.5':'35.4';
+   var waistStatus=wCm<limit?'Healthy':'Elevated Risk';
+   var overlay=document.createElement('div');
+   overlay.className='bmi-report-overlay';
+   overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
+   overlay.setAttribute('aria-label','Belly fat risk report');
+   var share='https://wa.me/?text='+encodeURIComponent('Is your waist under half your height? Check your belly fat risk in 10 seconds with this free tool: https://arpitakmbl30.github.io/clubrelish/index.html#bmi');
+   var msg='Hi Arpita, I checked my belly fat risk on your website and would like to book a Free Body Scan.\nGender: '+gender+'\nHeight: '+ft+' ft '+inch+' in\nWaist: '+waistIn.toFixed(1)+' in ('+wCm.toFixed(1)+' cm)\nWaist-to-Height Ratio (WHtR): '+ratio.toFixed(2)+'\nRisk Category: '+cat.name;
+   overlay.innerHTML=
+    '<div class="bmi-report-card">'
+   +'<button type="button" class="bmi-report-close" aria-label="Close belly fat report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
+   +'<p class="eyebrow">Belly Fat Risk Report · Waist-to-Height Ratio</p>'
+   +'<p class="quiet" style="margin-top:10px">'+gender+' &nbsp;·&nbsp; Height <b style="color:#F4F1E8">'+ft+'\''+inch+'"</b> &nbsp;·&nbsp; Waist <b style="color:#F4F1E8">'+waistIn.toFixed(1)+' in ('+wCm.toFixed(1)+' cm)</b></p>'
+   +'<div class="bmi-score"><span class="bmi-score-num">'+ratio.toFixed(2)+'</span><span><span class="bmi-badge">'+cat.name+'</span><span class="quiet" style="margin-top:6px">Your Waist-to-Height Ratio (WHtR)</span></span></div>'
+   +'<p class="quiet">Keep your waist under half your height (&lt; 0.50)</p>'
+   +'<div class="bmi-scale belly-scale"><i style="left:'+markerPct(ratio)+'%"></i></div>'
+   +'<div class="belly-scale-labels"><span>Healthy Belly Zone</span><span>Increased Risk</span><span>High Risk</span></div>'
+   +'<div class="belly-scale-cuts"><span>&lt; 0.50</span><span>0.50 – 0.59</span><span>≥ 0.60</span></div>'
+   +'<h3 style="margin-top:20px">What This Means for Your Health</h3>'
+   +'<ul class="bmi-risk-list">'+cat.bullets.map(function(x){return '<li>'+ICON+'<span>'+x+'</span></li>';}).join('')+'</ul>'
+   +'<div class="belly-waist-card"><h4>Asian-Indian Waist Circumference Check</h4>'
+   +'<p class="quiet">'+gender+': &lt; '+limit+' cm (~'+limitIn+' in) Healthy &nbsp;|&nbsp; ≥ '+limit+' cm Elevated Risk</p>'
+   +'<p style="margin-top:8px">Your waist: <b>'+wCm.toFixed(1)+' cm</b> — <b style="color:#E8C96A">'+waistStatus+'</b></p></div>'
+   +(ratio>=0.50?'<div class="bmi-goodnews"><b>Good News:</b> Even a <b>2–4 inch</b> waist reduction through consistent home-food nutrition &amp; strength training significantly improves energy and metabolic health.</div>':'')
+   +'<div class="bmi-report-ctas">'
+   +'<a class="btn gold" data-track="whatsapp_belly_lead" target="_blank" rel="noopener" href="https://wa.me/919049659747?text='+encodeURIComponent(msg)+'">Book Free Body Scan on WhatsApp</a>'
+   +'<a class="btn outline" data-track="call_click" href="tel:+919049659747">Call Arpita: 090496 59747</a></div>'
+   +'<div class="bmi-report-share"><a class="btn outline" data-track="belly_tool_share_whatsapp" target="_blank" rel="noopener" href="'+share+'">Share Free Belly Check</a></div>'
+   +'<p class="bmi-disclaimer">Educational screening estimate only — not a medical diagnosis. Please consult a doctor for personal medical advice.</p>'
+   +'</div>';
+   document.body.appendChild(overlay);
+   document.body.style.overflow='hidden';
+   requestAnimationFrame(function(){overlay.classList.add('open');});
+   var prevFocus=document.activeElement;
+   function shut(){overlay.classList.remove('open');document.removeEventListener('keydown',onKey);document.body.style.overflow='';setTimeout(function(){overlay.remove();if(prevFocus&&prevFocus.focus)prevFocus.focus();},300);}
+   function onKey(e){if(e.key==='Escape')shut();}
+   overlay.querySelector('.bmi-report-close').addEventListener('click',shut);
+   overlay.addEventListener('click',function(e){if(e.target===overlay)shut();});
+   document.addEventListener('keydown',onKey);
+   overlay.querySelector('.bmi-report-close').focus();
+ }
+ check.addEventListener('click',function(){
+   err.textContent='';
+   var hCm=heightCm(),waist=parseFloat(bw.value);
+   if(!hCm){err.textContent=hMode==='cm'?'Please enter your height in cm.':'Please select your height in feet and inches.';(hMode==='cm'?bh:bf).focus();return;}
+   if(hCm<100||hCm>230){err.textContent='That height looks unusual — please check it once.';(hMode==='cm'?bh:bf).focus();return;}
+   if(isNaN(waist)||waist<=0){err.textContent='Please enter your waist size.';bw.focus();return;}
+   var wCm=wMode==='cm'?waist:waist*2.54;
+   if(wCm<38||wCm>203){err.textContent='That waist size looks unusual — please check it once.';bw.focus();return;}
+   openReport(wCm/hCm,hCm,wCm);
+ });
 })();
 </script>
 </body></html>
