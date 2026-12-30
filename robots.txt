@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /clubrelish/coach.html
+Sitemap: https://arpitakmbl30.github.io/clubrelish/sitemap.xml
