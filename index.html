@@ -1056,6 +1056,7 @@ css.textContent=`
 .cd-gold{background:linear-gradient(135deg,#D4AF37,#E8C96A);color:#141a10;border:1px solid #D4AF37}
 .cd-outline{background:transparent;border:1px solid rgba(212,175,55,.55);color:#D4AF37}
 .cd-subtle{background:rgba(255,255,255,.05);border:1px solid rgba(244,241,232,.16);color:#F4F1E8}
+.cd-charcount{color:#A8B0A5;font-size:13px;text-align:right;margin-top:8px}.cd-charcount.warn{color:#F59E0B;font-weight:700}
 .cd-wa-note{color:#A8B0A5;font-size:13px;text-align:center;margin-top:6px}
 .cd-plate{width:100%;height:auto;border-radius:14px;border:1px solid rgba(212,175,55,.25);display:block;margin-top:10px}
 .cd-check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;font-weight:600;cursor:pointer}
@@ -1102,8 +1103,6 @@ function openCoach(){
       <section class="cd-card"><h3>Student</h3>
         <label class="cd-lbl" for="cdName">Student Name</label>
         <input id="cdName" type="text" placeholder="e.g. Priya" autocomplete="off">
-        <label class="cd-lbl" for="cdPhone">Student Phone / WhatsApp</label>
-        <input id="cdPhone" type="tel" inputmode="numeric" placeholder="10-digit number" autocomplete="off">
         <label class="cd-lbl" for="cdWeight">Current Weight (kg)</label>
         <input id="cdWeight" type="number" inputmode="decimal" min="25" max="250" step="0.1" placeholder="e.g. 72">
         <label class="cd-lbl">Language</label>
@@ -1185,6 +1184,7 @@ function openCoach(){
       </section>
       <section class="cd-card"><h3>Message Preview</h3>
         <div class="cd-preview" id="cdPreview"></div>
+        <div class="cd-charcount" id="cdCharCount"></div>
         <button type="button" class="cd-act cd-gold" id="cdSharePlate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Send Photo + Plan (WhatsApp)</button>
         <button type="button" class="cd-act cd-outline" id="cdWa">Send on WhatsApp (Text Only)</button>
         <div class="cd-wa-note">(Text only — WhatsApp links cannot attach images)</div>
@@ -1244,9 +1244,6 @@ function openCoach(){
   function shakeText(v,shakeMate,mr){const p=v.split("+");let t=p[0]+" scoops Formula 1 + "+p[1]+" scoop"+(p[1]==="1"?"":"s")+" Protein Powder";
     if(shakeMate>0)t+=" + "+shakeMate+" spoon"+(!mr&&shakeMate!==1?"s":"")+" ShakeMate";return t;}
   function bfShake(){return state.bfOverride||shakeForWeight(parseFloat($('cdWeight').value));}
-  function normPhone(){let d=$('cdPhone').value.replace(/\D/g,"");
-    if(d.length===12&&d.startsWith("91"))d=d.slice(2);
-    if(d.length===11&&d.startsWith("0"))d=d.slice(1);return d;}
   function pillGroup(id,fn){$(id).addEventListener('click',e=>{
     const b=e.target.closest('.cd-pill');if(!b)return;fn(b);render();});}
   function makePills(id,items,set){const box=$(id);
@@ -1271,7 +1268,7 @@ function openCoach(){
     state.main.has(v)?state.main.delete(v):state.main.add(v);b.classList.toggle('on');});
   $('cdGhee').addEventListener('click',()=>{state.ghee=!state.ghee;
     $('cdGhee').classList.toggle('on',state.ghee);render();});
-  ['cdName','cdPhone','cdWeight','cdBhakri','cdCustomSabzi','cdNote'].forEach(id=>{
+  ['cdName','cdWeight','cdBhakri','cdCustomSabzi','cdNote'].forEach(id=>{
     $(id).addEventListener('input',render);$(id).addEventListener('change',render);});
 
   function buildPlanText(includePlateLink = true){
@@ -1281,19 +1278,22 @@ function openCoach(){
     L.push("*Fit Treat with Arpita — "+(mr?"Tumcha Diet Plan":"Your Diet Plan")+"*");
     if(w)L.push("Weight: "+w+" kg");
     L.push("");
-    L.push(mr?"*Sakalcha Breakfast Shake:*":"*Breakfast Shake:*");
+    L.push(mr?"*Sakalcha Breakfast:*":"*Breakfast:*");
     L.push(bf==="club"?"• Breakfast at Club (Fit Treat with Arpita, Tidke Nagar)"
       :bf?("• "+bf.replace("+"," + ")+" Shake ("+shakeText(bf,state.breakfastShakeMate,mr)+")")
             :(mr?"• Weight nusar shake coach sangtil":"• Shake as advised by your coach"));
     L.push("");
-    L.push(mr?"*Duparcha Jevan (Lunch):*":"*Lunch:*");
-    const salad=SALAD.filter(s=>state.salad.has(s));
-    if(salad.length)L.push("• Plate 1 Salad: "+salad.join(", "));
-    const main=["1 "+$('cdBhakri').value+(state.ghee?(mr?" (tupasah)":" (with ghee)"):""),(sabzi.startsWith("Any Seasonal")?sabzi:sabzi+" Sabzi")];
+    L.push(mr?"*Duparcha Jevan:*":"*Lunch:*");
+    const SALAD_SHORT=mr?["Gajar","Kakdi","Tomato","Beet","Mula/Kobi (seasonal)"]:["Carrot","Cucumber","Tomato","Beetroot","Radish/Cabbage (seasonal)"];
+    const salad=SALAD.map((s,i)=>state.salad.has(s)?SALAD_SHORT[i]:null).filter(Boolean);
+    if(salad.length)L.push("• Plate 1: "+salad.join(", "));
+    const sabziShort=sabzi.startsWith("Any Seasonal")?(mr?"Kuthlihi gharatli bhaji":"Any Seasonal Sabzi"):sabzi+" Sabzi";
+    const main=["1 "+$('cdBhakri').value.split(" (")[0]+(state.ghee?(mr?" (tupasah)":" (with ghee)"):""),sabziShort];
     if(state.main.has("dal"))main.push(mr?"1 vati liquid dal (Moong/Toor/Masoor/Mix)":"1 bowl liquid dal (Moong/Toor/Masoor/Mix)");
-    if(state.main.has("rice"))main.push(mr?"1 vati portion-control rice":"1 bowl portion-control rice");
-    L.push("• Main Plate: "+main.join(", "));
-    const sides=SIDES.filter(s=>state.sides.has(s));
+    if(state.main.has("rice"))main.push(mr?"1 vati portion rice":"1 bowl portion rice");
+    L.push("• Main: "+main.join(", "));
+    const SIDES_SHORT=mr?["Chatni","Loncha","Papad","Choti god vastu"]:["Chutney","Pickle","Papad","Small Sweet"];
+    const sides=SIDES.map((s,i)=>state.sides.has(s)?SIDES_SHORT[i]:null).filter(Boolean);
     if(sides.length)L.push("• "+(mr?"Sobat: ":"Sides: ")+sides.join(", "));
     L.push("");
     L.push(mr?"*Ratri Dinner:*":"*Dinner:*");
@@ -1306,18 +1306,14 @@ function openCoach(){
       const glasses=Math.round(liters/0.25);
       const mG=Math.round(glasses*0.35),aG=Math.round(glasses*0.40),eG=Math.max(1,glasses-mG-aG);
       L.push("");
-      L.push(mr?("*Pani Plan:* Divasbhar sumare "+liters.toFixed(1)+" litre (~"+glasses+" glass)")
-               :("*Water Plan:* About "+liters.toFixed(1)+" litres/day (~"+glasses+" glasses)"));
+      L.push(mr?("*Pani:* "+liters.toFixed(1)+" litre/divas (~"+glasses+" glass)")
+               :("*Water:* "+liters.toFixed(1)+" L/day (~"+glasses+" glasses)"));
       if(mr){
-        L.push("• Sakali: "+mG+" glass (uthlyavar ani breakfast aadhi)");
-        L.push("• Dupari: "+aG+" glass (jevan aadhi ani duparnantar)");
-        L.push("• Sandhyakali: "+eG+" glass (ratri 8 paryant halu halu)");
+        L.push("• Sakali "+mG+" · Dupari "+aG+" · Sandhyakali "+eG+" glass (ratri 8 paryant halu)");
         L.push("• दुपारच्या जेवणानंतर लगेच पाणी पिऊ नका — 30–45 मिनिटे थांबा!");
       }else{
-        L.push("• Morning: "+mG+" glasses (on waking & before breakfast)");
-        L.push("• Afternoon: "+aG+" glasses (before lunch & mid-afternoon)");
-        L.push("• Evening: "+eG+" glasses (sip slowly till 8 PM)");
-        L.push("• Do NOT drink water right after lunch — wait 30–45 minutes!");
+        L.push("• Morning "+mG+" · Afternoon "+aG+" · Evening "+eG+" glasses (sip till 8 PM)");
+        L.push("• No water right after lunch — wait 30–45 min!");
       }
     }
     const note=$('cdNote').value.trim();
@@ -1327,13 +1323,11 @@ function openCoach(){
       L.push("");
       L.push(mr?"*Daily Tips:*":"*Daily Tips:*");
       if(mr){
-        L.push("• Plate 1 salad aadhi kha, halu halu chava.");
-        L.push("• Jevanachi vel fix theva, bahercha talela/god snack talava.");
+        L.push("• Salad aadhi, halu chava. Jevan vel fix; talela/god snack talava.");
         L.push("• 7–8 taas zop + roj 30 min walk/workout.");
       }else{
-        L.push("• Eat Plate 1 salad first, chew slowly.");
-        L.push("• Try to fix meal times & avoid outside fried/sweet snacks.");
-        L.push("• Sleep 7–8 hrs + 30 min daily walk/workout.");
+        L.push("• Salad first, chew slowly. Fix meal times; avoid fried/sweet snacks.");
+        L.push("• Sleep 7–8 hrs + 30 min walk/workout daily.");
       }
     }
     L.push("");
@@ -1355,6 +1349,9 @@ function openCoach(){
     [...$('cdBfShakeMate').children].forEach(x=>x.classList.toggle('on',parseInt(x.dataset.v,10)===state.breakfastShakeMate));
     [...$('cdDnShakeMate').children].forEach(x=>x.classList.toggle('on',parseInt(x.dataset.v,10)===state.dinnerShakeMate));
     $('cdPreview').textContent=buildPlanText();
+    const ccLen=buildPlanText(false).length,cc=$('cdCharCount');
+    cc.textContent=ccLen+" / 1000 chars — Safe for WhatsApp photo caption";
+    cc.classList.toggle('warn',ccLen>=980);
   }
   $('cdPlateImg').src=PLATE_IMG;
   $('cdPlateLink').addEventListener('change',e=>{state.plateLink=e.target.checked;render();});
@@ -1411,15 +1408,11 @@ function openCoach(){
     msg.textContent='Photo saved & plan copied — drag into WhatsApp!';
     cdToast('Photo saved & plan copied — drag into WhatsApp!');
   });
-  function validPhone(){const p=normPhone();
-    if(p.length!==10){$('cdMsg').textContent="Phone number 10 digit cha taka, mag pathavta yeil.";
-      $('cdPhone').focus();return null;}
-    $('cdMsg').textContent="";return p;}
-  $('cdWa').addEventListener('click',()=>{const p=validPhone();if(!p)return;
-    window.open("https://wa.me/91"+p+"?text="+encodeURIComponent(buildPlanText()),"_blank");});
-  $('cdSms').addEventListener('click',()=>{const p=validPhone();if(!p)return;
-    const sep=/iPhone|iPad|iPod/i.test(navigator.userAgent)?"&":"?";
-    location.href="sms:+91"+p+sep+"body="+encodeURIComponent(buildPlanText());});
+  $('cdWa').addEventListener('click',()=>{
+    window.open("https://wa.me/?text="+encodeURIComponent(buildPlanText()),"_blank");});
+  $('cdSms').addEventListener('click',()=>{
+    const sep=/iPhone|iPad|iPod/i.test(navigator.userAgent)?"&body=":"?body=";
+    location.href="sms:"+sep+encodeURIComponent(buildPlanText());});
   $('cdCopy').addEventListener('click',async()=>{
     const t=buildPlanText(),btn=$('cdCopy');
     try{await navigator.clipboard.writeText(t);}
