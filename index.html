@@ -1046,6 +1046,7 @@ css.textContent=`
 .cd-modal input[type=text],.cd-modal input[type=tel],.cd-modal input[type=number],.cd-modal select,.cd-modal textarea{width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:1px solid rgba(244,241,232,.16);background:#0B120E;color:#F4F1E8;font-size:17px;font-family:inherit}
 .cd-modal textarea{min-height:52px;resize:vertical}
 .cd-pills{display:flex;flex-wrap:wrap;gap:8px}
+.cd-shakemate{margin-top:14px}.cd-shakemate[hidden]{display:none}.cd-shakemate .cd-lbl{margin-top:0}
 .cd-pill{min-height:46px;padding:10px 15px;border-radius:999px;border:1px solid rgba(244,241,232,.18);background:rgba(255,255,255,.04);color:#F4F1E8;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit}
 .cd-pill.on{background:linear-gradient(135deg,#D4AF37,#E8C96A);color:#141a10;border-color:#D4AF37;font-weight:800}
 .cd-shakebig{font-family:'Playfair Display',serif;font-size:30px;color:#D4AF37;line-height:1.15}
@@ -1077,7 +1078,7 @@ function openCoach(){
   if(document.querySelector('[aria-label="Coach Diet Plan Builder"][role="dialog"]'))return;
   const prevOverflow=document.body.style.overflow;
   const prevFocus=document.activeElement;
-  const state={lang:"mr",bfOverride:null,dinner:"3+3",ghee:true,sabzi:"Any Seasonal Sabzi (कुठलीही घरातली भाजी)",tips:true,plateLink:false,
+  const state={lang:"mr",bfOverride:null,dinner:"3+3",breakfastShakeMate:0,dinnerShakeMate:0,ghee:true,sabzi:"Any Seasonal Sabzi (कुठलीही घरातली भाजी)",tips:true,plateLink:false,
     salad:new Set(SALAD),main:new Set(["dal","rice"]),sides:new Set(SIDES)};
   const ov=document.createElement('div');
   ov.className='cd-overlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
@@ -1121,6 +1122,15 @@ function openCoach(){
           <button type="button" class="cd-pill" data-v="3+3">3+3</button>
           <button type="button" class="cd-pill" data-v="club">Breakfast at Club</button>
         </div>
+        <div class="cd-shakemate" id="cdBfShakeMateRow">
+          <label class="cd-lbl">ShakeMate (optional):</label>
+          <div class="cd-pills" id="cdBfShakeMate">
+            <button type="button" class="cd-pill on" data-v="0">None</button>
+            <button type="button" class="cd-pill" data-v="1">1 spoon</button>
+            <button type="button" class="cd-pill" data-v="2">2 spoons</button>
+            <button type="button" class="cd-pill" data-v="3">3 spoons</button>
+          </div>
+        </div>
       </section>
       <section class="cd-card"><h3>Lunch Builder</h3>
         <label class="cd-lbl">Plate 1 — Seasonal Salad</label>
@@ -1162,6 +1172,15 @@ function openCoach(){
           <button type="button" class="cd-pill" data-v="3+2">3+2</button>
           <button type="button" class="cd-pill on" data-v="3+3">3+3</button>
           <button type="button" class="cd-pill" data-v="light">Light Dinner</button>
+        </div>
+        <div class="cd-shakemate" id="cdDnShakeMateRow">
+          <label class="cd-lbl">ShakeMate (optional):</label>
+          <div class="cd-pills" id="cdDnShakeMate">
+            <button type="button" class="cd-pill on" data-v="0">None</button>
+            <button type="button" class="cd-pill" data-v="1">1 spoon</button>
+            <button type="button" class="cd-pill" data-v="2">2 spoons</button>
+            <button type="button" class="cd-pill" data-v="3">3 spoons</button>
+          </div>
         </div>
       </section>
       <section class="cd-card"><h3>Message Preview</h3>
@@ -1222,7 +1241,8 @@ function openCoach(){
 
   /* ---- Builder ---- */
   function shakeForWeight(w){if(!w||isNaN(w))return null;return w<=60?"3+1":(w<=80?"3+2":"3+3");}
-  function shakeText(v){const p=v.split("+");return p[0]+" scoops Formula 1 + "+p[1]+" scoop"+(p[1]==="1"?"":"s")+" Protein Powder";}
+  function shakeText(v,shakeMate,mr){const p=v.split("+");let t=p[0]+" scoops Formula 1 + "+p[1]+" scoop"+(p[1]==="1"?"":"s")+" Protein Powder";
+    if(shakeMate>0)t+=" + "+shakeMate+" spoon"+(!mr&&shakeMate!==1?"s":"")+" ShakeMate";return t;}
   function bfShake(){return state.bfOverride||shakeForWeight(parseFloat($('cdWeight').value));}
   function normPhone(){let d=$('cdPhone').value.replace(/\D/g,"");
     if(d.length===12&&d.startsWith("91"))d=d.slice(2);
@@ -1245,6 +1265,8 @@ function openCoach(){
   pillGroup('cdBfPills',b=>{state.bfOverride=b.dataset.v==='auto'?null:b.dataset.v;});
   pillGroup('cdDnPills',b=>{state.dinner=b.dataset.v;
     [...$('cdDnPills').children].forEach(x=>x.classList.toggle('on',x===b));});
+  pillGroup('cdBfShakeMate',b=>{state.breakfastShakeMate=parseInt(b.dataset.v,10)||0;});
+  pillGroup('cdDnShakeMate',b=>{state.dinnerShakeMate=parseInt(b.dataset.v,10)||0;});
   pillGroup('cdMain',b=>{const v=b.dataset.v;
     state.main.has(v)?state.main.delete(v):state.main.add(v);b.classList.toggle('on');});
   $('cdGhee').addEventListener('click',()=>{state.ghee=!state.ghee;
@@ -1261,7 +1283,7 @@ function openCoach(){
     L.push("");
     L.push(mr?"*Sakalcha Breakfast Shake:*":"*Breakfast Shake:*");
     L.push(bf==="club"?"• Breakfast at Club (Fit Treat with Arpita, Tidke Nagar)"
-      :bf?("• "+bf.replace("+"," + ")+" Shake ("+shakeText(bf)+")")
+      :bf?("• "+bf.replace("+"," + ")+" Shake ("+shakeText(bf,state.breakfastShakeMate,mr)+")")
             :(mr?"• Weight nusar shake coach sangtil":"• Shake as advised by your coach"));
     L.push("");
     L.push(mr?"*Duparcha Jevan (Lunch):*":"*Lunch:*");
@@ -1277,7 +1299,7 @@ function openCoach(){
     L.push(mr?"*Ratri Dinner:*":"*Dinner:*");
     L.push(state.dinner==="light"
       ?(mr?"• Light Dinner (coach sangtil tase)":"• Light Dinner (as advised by your coach)")
-      :("• "+state.dinner.replace("+"," + ")+" Shake ("+shakeText(state.dinner)+")"));
+      :("• "+state.dinner.replace("+"," + ")+" Shake ("+shakeText(state.dinner,state.dinnerShakeMate,mr)+")"));
     const wt=parseFloat(w);
     if(wt&&!isNaN(wt)){
       const liters=Math.max(2.0,Math.min(4.5,+(wt*0.035).toFixed(1)));
@@ -1322,12 +1344,16 @@ function openCoach(){
     const bf=bfShake();
     $('cdBfTitle').textContent=bf==="club"?"Breakfast at Club":bf?bf.replace("+"," + ")+" Shake":"Weight taka";
     $('cdBfSub').textContent=bf==="club"?"Breakfast at Club (Fit Treat with Arpita, Tidke Nagar)"
-      :bf?shakeText(bf)+(state.bfOverride?" (coach override)":" (weight nusar auto)")
+      :bf?shakeText(bf,state.breakfastShakeMate,state.lang==='mr')+(state.bfOverride?" (coach override)":" (weight nusar auto)")
       :"Weight nusar shake automatic yeil (60 kg paryant 3+1, 80 paryant 3+2, tyavar 3+3).";
     [...$('cdBfPills').children].forEach(x=>x.classList.toggle('on',
       state.bfOverride?x.dataset.v===state.bfOverride:x.dataset.v==='auto'));
     $('cdDnTitle').textContent=state.dinner==="light"?"Light Dinner":state.dinner.replace("+"," + ")+" Shake";
-    $('cdDnSub').textContent=state.dinner==="light"?"Halka jevan, coach chya sangnyanusar":shakeText(state.dinner);
+    $('cdDnSub').textContent=state.dinner==="light"?"Halka jevan, coach chya sangnyanusar":shakeText(state.dinner,state.dinnerShakeMate,state.lang==='mr');
+    $('cdBfShakeMateRow').hidden=(bf==="club");
+    $('cdDnShakeMateRow').hidden=(state.dinner==="light");
+    [...$('cdBfShakeMate').children].forEach(x=>x.classList.toggle('on',parseInt(x.dataset.v,10)===state.breakfastShakeMate));
+    [...$('cdDnShakeMate').children].forEach(x=>x.classList.toggle('on',parseInt(x.dataset.v,10)===state.dinnerShakeMate));
     $('cdPreview').textContent=buildPlanText();
   }
   $('cdPlateImg').src=PLATE_IMG;
