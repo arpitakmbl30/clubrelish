@@ -918,6 +918,9 @@ css.textContent=`
 .cd-check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;font-weight:600;cursor:pointer}
 .cd-check input{width:22px;height:22px;accent-color:#D4AF37;flex-shrink:0}
 .cd-msg{min-height:22px;text-align:center;color:#f0a35e;font-size:14px;margin-top:10px}
+.cd-act svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
+.cd-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:10000;background:linear-gradient(135deg,#D4AF37,#E8C96A);color:#141a10;font-weight:700;font-size:14.5px;line-height:1.4;text-align:center;padding:12px 18px;border-radius:999px;box-shadow:0 14px 36px rgba(0,0,0,.5);max-width:min(92vw,440px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.cd-toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:420px){.cd-modal{padding:18px 14px calc(18px + env(safe-area-inset-bottom))}.cd-pill{padding:10px 12px;font-size:14.5px}}
 `;
 document.head.appendChild(css);
@@ -1004,7 +1007,7 @@ function openCoach(){
       </section>
       <section class="cd-card"><h3>Sample Lunch Plate</h3>
         <img class="cd-plate" id="cdPlateImg" alt="Balanced lunch plate: salad plate, bhakri with ghee, sabzi, liquid dal, rice, chutney, pickle, papad and small sweet">
-        <button type="button" class="cd-act cd-outline" id="cdSharePlate">Share Plate Photo</button>
+        <button type="button" class="cd-act cd-outline" id="cdSharePlate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Send Photo + Plan (WhatsApp)</button>
         <label class="cd-check"><input type="checkbox" id="cdPlateLink" checked> Include Plate Photo Link in Message</label>
         <label class="cd-check"><input type="checkbox" id="cdTips" checked> Include Daily Tips</label>
         <div class="cd-msg" id="cdPlateMsg" role="alert"></div>
@@ -1187,23 +1190,57 @@ function openCoach(){
   $('cdPlateImg').src=PLATE_IMG;
   $('cdPlateLink').addEventListener('change',e=>{state.plateLink=e.target.checked;render();});
   $('cdTips').addEventListener('change',e=>{state.tips=e.target.checked;render();});
+  let cdToastTimer=null;
+  function cdToast(text){
+    let t=ov.querySelector('.cd-toast');
+    if(!t){t=document.createElement('div');t.className='cd-toast';t.setAttribute('role','status');ov.appendChild(t);}
+    t.textContent=text;t.classList.add('on');
+    if(cdToastTimer)clearTimeout(cdToastTimer);
+    cdToastTimer=setTimeout(()=>t.classList.remove('on'),3800);
+  }
+  async function cdCopyText(t){
+    try{await navigator.clipboard.writeText(t);return true;}
+    catch(e){
+      try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();return true;}
+      catch(e2){return false;}
+    }
+  }
   $('cdSharePlate').addEventListener('click',async()=>{
     const msg=$('cdPlateMsg');msg.textContent='';
+    const plan=planText();
+    /* 1) Copy the full plan first, so it can be pasted as the photo caption */
+    await cdCopyText(plan);
+    cdToast('Plan copied! Pick WhatsApp & paste in caption if needed.');
+    /* 2) Embedded plate photo (no assets/lunch-plate.png on GitHub Pages) -> File */
+    let file=null,blob=null;
     try{
-      const blob=await (await fetch(PLATE_IMG)).blob();
-      const file=new File([blob],'lunch-plate.jpg',{type:'image/jpeg'});
-      if(navigator.canShare&&navigator.canShare({files:[file]})){
-        await navigator.share({files:[file],title:'Sample Lunch Plate — Fit Treat with Arpita',
-          text:'Sample Lunch Plate: '+PLATE_URL});
+      blob=await (await fetch(PLATE_IMG)).blob();
+      const type=blob.type||'image/jpeg';
+      file=new File([blob],'balanced-lunch-plate.'+(type==='image/png'?'png':'jpg'),{type:type});
+    }catch(e){file=null;}
+    /* 3) Native file share (Android Chrome / iOS Safari): photo + plan caption */
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{
+        await navigator.share({files:[file],title:'Balanced Lunch Plate',text:plan});
         return;
+      }catch(e){
+        if(e&&e.name==='AbortError')return; /* user closed share sheet: silent */
+        /* fall through to download fallback */
       }
-      if(navigator.share){await navigator.share({title:'Sample Lunch Plate — Fit Treat with Arpita',url:PLATE_URL});return;}
-      throw new Error('no-share');
-    }catch(e){
-      if(e&&e.name==='AbortError')return;
-      try{await navigator.clipboard.writeText(PLATE_URL);msg.textContent='Plate link copied!';}
-      catch(e2){window.open(PLATE_URL,'_blank');}
     }
+    /* 4) Desktop / unsupported: download the photo, plan stays copied */
+    if(blob){
+      try{
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');a.href=url;
+        a.download=file?file.name:'balanced-lunch-plate.jpg';
+        document.body.appendChild(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),4000);
+      }catch(e){}
+    }
+    msg.textContent='Photo saved & plan copied — drag into WhatsApp!';
+    cdToast('Photo saved & plan copied — drag into WhatsApp!');
   });
   function validPhone(){const p=normPhone();
     if(p.length!==10){$('cdMsg').textContent="Phone number 10 digit cha taka, mag pathavta yeil.";
