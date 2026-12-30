@@ -1,1 +1,321 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Coach Tool Unavailable — Fit Treat with Arpita</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><style>body{margin:0;background:#0B120E;color:#F4F1E8;font-family:Arial,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:520px;background:#121C16;border:1px solid rgba(212,175,55,.35);border-radius:20px;padding:32px;text-align:center}h1{color:#D4AF37}p{color:#A8B0A5;line-height:1.6}a{color:#D4AF37}</style></head><body><main><h1>Coach tool unavailable</h1><p>This private coach tool is disabled on the public website because GitHub Pages cannot provide secure login authentication.</p><p><a href="index.html">Return to Fit Treat with Arpita</a></p></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Arpita's Coach Diet Plan Builder — Fit Treat with Arpita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B120E;--card:#121C16;--gold:#D4AF37;--gold2:#E8C96A;--ivory:#F4F1E8;--muted:#A8B0A5;--line:rgba(212,175,55,.18);--green:#25D366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 500px at 50% -10%,rgba(23,107,77,.35),transparent 60%),var(--bg);color:var(--ivory);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.5;overflow-x:clip;min-height:100dvh}
+h1,h2{font-family:'Playfair Display',serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px calc(28px + env(safe-area-inset-bottom))}
+/* PIN gate */
+#pinGate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 14px}
+.pin-card{width:100%;max-width:380px;background:var(--card);border:1px solid rgba(212,175,55,.3);border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.emblem{width:54px;height:54px;margin:0 auto 14px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:28px;color:var(--gold)}
+.pin-card h1{font-size:26px;line-height:1.2}
+.pin-card p{color:var(--muted);font-size:14px;margin:8px 0 20px}
+.dots{display:flex;gap:14px;justify-content:center;margin:6px 0 22px}
+.dots span{width:16px;height:16px;border-radius:50%;border:2px solid rgba(212,175,55,.55);transition:.15s}
+.dots span.on{background:var(--gold);border-color:var(--gold)}
+.dots.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.keypad button{min-height:58px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ivory);font-size:22px;font-weight:700}
+.keypad button:active{background:rgba(212,175,55,.2)}
+.pin-err{color:#f0a35e;font-size:14px;min-height:21px;margin-top:14px}
+/* App */
+#app{display:none}
+header{position:sticky;top:0;z-index:20;background:rgba(11,18,14,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hbar{max-width:640px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.hbar .emblem{width:38px;height:38px;font-size:20px;margin:0;flex-shrink:0}
+.hbar b{font-size:13px;letter-spacing:.1em;flex:1;line-height:1.3}
+#lockBtn{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid rgba(212,175,55,.45);background:transparent;color:var(--gold);font-weight:700;font-size:14px}
+.hero{padding:24px 4px 6px;text-align:center}
+.hero h1{font-size:clamp(28px,7vw,38px);background:linear-gradient(90deg,var(--gold),#f3df9a,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-top:16px}
+.card h2{font-size:21px;color:var(--gold);display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.card h2 svg{width:22px;height:22px;flex-shrink:0}
+label.lbl{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:14px 0 7px}
+label.lbl:first-of-type{margin-top:0}
+input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:1px solid rgba(244,241,232,.16);background:#0B120E;color:var(--ivory);font-size:17px}
+textarea{min-height:52px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(212,175,55,.55);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:46px;padding:10px 16px;border-radius:999px;border:1px solid rgba(244,241,232,.18);background:rgba(255,255,255,.04);color:var(--ivory);font-weight:600;font-size:15px}
+.pill.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#141a10;border-color:var(--gold);font-weight:800}
+.pill:active{transform:scale(.97)}
+.hint{color:var(--muted);font-size:13.5px;margin-top:9px}
+.shake-big{font-family:'Playfair Display',serif;font-size:32px;color:var(--gold);line-height:1.15}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 13px}
+#preview{white-space:pre-wrap;word-break:break-word;background:#0B120E;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15.5px;line-height:1.65}
+.act{width:100%;min-height:56px;border-radius:14px;font-size:16.5px;font-weight:800;margin-top:12px;border:1px solid transparent}
+.act:active{transform:scale(.99)}
+#waBtn{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#141a10}
+#smsBtn{background:transparent;border-color:rgba(212,175,55,.55);color:var(--gold)}
+#copyBtn{background:rgba(255,255,255,.05);border-color:rgba(244,241,232,.16);color:var(--ivory)}
+#msg{min-height:22px;text-align:center;color:#f0a35e;font-size:14px;margin-top:10px}
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:20px}
+@media(max-width:420px){.row2{grid-template-columns:1fr 1fr}.pill{padding:10px 13px;font-size:14.5px}}
+</style>
+</head>
+<body>
+
+<!-- ===== Coach PIN gate ===== -->
+<div id="pinGate">
+  <div class="pin-card">
+    <div class="emblem">F</div>
+    <h1>Coach Diet Plan Builder</h1>
+    <p>Fit Treat with Arpita · Coach PIN taka</p>
+    <div class="dots" id="dots" aria-label="PIN progress"><span></span><span></span><span></span><span></span></div>
+    <div class="keypad" id="keypad">
+      <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+      <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+      <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+      <button type="button" data-k="clear" aria-label="Clear">C</button><button type="button">0</button><button type="button" data-k="back" aria-label="Backspace">&#9003;</button>
+    </div>
+    <div class="pin-err" id="pinErr" role="alert"></div>
+  </div>
+</div>
+
+<!-- ===== Builder app ===== -->
+<div id="app">
+<header><div class="hbar">
+  <div class="emblem">F</div><b>FIT TREAT WITH ARPITA<br><span style="color:var(--muted);letter-spacing:.02em">Coach Diet Plan Builder</span></b>
+  <button id="lockBtn" type="button">Lock</button>
+</div></header>
+
+<div class="wrap">
+  <div class="hero"><h1>Diet Plan Builder</h1><p>Student chi mahiti taka — plan tayar, ek tap madhe WhatsApp var pathva.</p></div>
+
+  <section class="card">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Student</h2>
+    <label class="lbl" for="sName">Student Name</label>
+    <input id="sName" type="text" placeholder="e.g. Priya" autocomplete="off">
+    <label class="lbl" for="sPhone">Phone / WhatsApp Number</label>
+    <input id="sPhone" type="tel" inputmode="numeric" placeholder="10-digit number" autocomplete="off">
+    <div class="row2">
+      <div><label class="lbl" for="sWeight">Weight (kg)</label>
+      <input id="sWeight" type="number" inputmode="decimal" min="25" max="250" step="0.1" placeholder="e.g. 72"></div>
+      <div><label class="lbl">Plan Language</label>
+      <div class="pills" id="langPills">
+        <button type="button" class="pill on" data-v="mr">Marathi / Hinglish</button>
+        <button type="button" class="pill" data-v="en">English</button>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h12l-1.5 18h-9L6 3z"/><path d="M6.7 9h10.6"/></svg>Breakfast Shake</h2>
+    <div class="shake-big" id="bfTitle">Weight taka</div>
+    <div class="sub" id="bfSub">Weight nusar shake automatic yeil (60 kg paryant 3+1, 80 paryant 3+2, tyavar 3+3).</div>
+    <div class="pills" id="bfPills">
+      <button type="button" class="pill" data-v="auto">Auto</button>
+      <button type="button" class="pill" data-v="3+1">3+1</button>
+      <button type="button" class="pill" data-v="3+2">3+2</button>
+      <button type="button" class="pill" data-v="3+3">3+3</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 8c1-2 3-3 4-3s3 1 4 3"/></svg>Lunch Builder</h2>
+    <label class="lbl">Plate 1 — Salad</label>
+    <div class="pills" id="saladPills"></div>
+    <label class="lbl" for="bhakri">Bhakri</label>
+    <div class="row2">
+      <select id="bhakri">
+        <option value="Jowar Bhakri (ज्वारी)">1 Jowar Bhakri / ज्वारी</option>
+        <option value="Bajra Bhakri (बाजरी)">1 Bajra Bhakri / बाजरी</option>
+        <option value="Nachni Bhakri (नाचणी)">1 Nachni Bhakri / नाचणी</option>
+        <option value="Chapati">1 Chapati</option>
+      </select>
+      <div class="pills"><button type="button" class="pill on" id="gheePill">With Ghee (तुपासह)</button></div>
+    </div>
+    <label class="lbl">Sabzi / Bhaji</label>
+    <div class="pills" id="sabziPills"></div>
+    <label class="lbl" for="customSabzi">Custom Sabzi (optional)</label>
+    <input id="customSabzi" type="text" placeholder="e.g. Shevga Bhaji" autocomplete="off">
+    <label class="lbl">Main Plate</label>
+    <div class="pills" id="mainPills">
+      <button type="button" class="pill on" data-v="dal">1 Bowl Liquid Dal</button>
+      <button type="button" class="pill on" data-v="rice">1 Bowl Rice</button>
+    </div>
+    <label class="lbl">Side Add-ons</label>
+    <div class="pills" id="sidePills"></div>
+    <label class="lbl" for="note">Extra Note (optional)</label>
+    <textarea id="note" placeholder="e.g. 2 litre pani, 30 min walk"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg>Dinner Shake</h2>
+    <div class="shake-big" id="dnTitle">3 + 3 Shake</div>
+    <div class="sub" id="dnSub">3 scoops Formula 1 + 3 scoops Protein Powder</div>
+    <div class="pills" id="dnPills">
+      <button type="button" class="pill" data-v="3+1">3+1</button>
+      <button type="button" class="pill" data-v="3+2">3+2</button>
+      <button type="button" class="pill on" data-v="3+3">3+3</button>
+      <button type="button" class="pill" data-v="light">Light Dinner</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Message Preview</h2>
+    <div id="preview"></div>
+    <button class="act" id="waBtn" type="button">Send on WhatsApp</button>
+    <button class="act" id="smsBtn" type="button">Send via SMS / Text</button>
+    <button class="act" id="copyBtn" type="button">Copy Diet Plan</button>
+    <div id="msg" role="alert"></div>
+  </section>
+  <p class="foot">Private coach tool · Fit Treat with Arpita, Tidke Nagar, Nashik</p>
+</div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   COACH PIN — Arpita, ha PIN badlun tuza swatacha PIN taka:
+   ============================================================ */
+const COACH_PIN = "9211";
+/* NOTE: Static GitHub Pages varcha PIN fakt casual privacy sathi ahe.
+   Ithe sensitive medical records kinva khare passwords thevu naka. */
+
+const $=id=>document.getElementById(id);
+const state={lang:"mr",bfOverride:null,dinner:"3+3",ghee:true,sabzi:"Methi",
+  salad:new Set(["Carrot (गाजर)","Cucumber (काकडी)","Tomato (टोमॅटो)","Beetroot (बीट)","Onion/Lemon (कांदा/लिंबू)"]),
+  main:new Set(["dal","rice"]),
+  sides:new Set(["Chutney (चटणी)","Pickle (लोणचं)","Papad (पापड)","Small Sweet Item (छोटी गोड वस्तू)"])};
+const SALAD=["Carrot (गाजर)","Cucumber (काकडी)","Tomato (टोमॅटो)","Beetroot (बीट)","Onion/Lemon (कांदा/लिंबू)","Radish/Cabbage (seasonal)"];
+const SABZI=["Methi","Palak","Bhindi","Matki / Sprouts Usal","Mix Veg","Paneer Bhurji","Gavar / Beans","Moong Usal"];
+const SIDES=["Chutney (चटणी)","Pickle (लोणचं)","Papad (पापड)","Small Sweet Item (छोटी गोड वस्तू)"];
+
+/* ---------- PIN gate ---------- */
+let pin="";
+function showApp(){$("pinGate").style.display="none";$("app").style.display="block";render();}
+function drawDots(){[...$("dots").children].forEach((d,i)=>d.classList.toggle("on",i<pin.length));}
+$("keypad").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.k==="clear")pin="";
+  else if(b.dataset.k==="back")pin=pin.slice(0,-1);
+  else if(pin.length<4)pin+=b.textContent.trim();
+  $("pinErr").textContent="";drawDots();
+  if(pin.length===4){
+    if(pin===COACH_PIN){try{sessionStorage.setItem("coachUnlocked","1");}catch(_){} showApp();}
+    else{$("dots").classList.add("shake");$("pinErr").textContent="PIN chukla, parat try kara.";
+      setTimeout(()=>{pin="";drawDots();$("dots").classList.remove("shake");},380);}
+  }
+});
+$("lockBtn").addEventListener("click",()=>{try{sessionStorage.removeItem("coachUnlocked");}catch(_){}
+  pin="";drawDots();$("app").style.display="none";$("pinGate").style.display="flex";});
+
+/* ---------- Helpers ---------- */
+function shakeForWeight(w){if(!w||isNaN(w))return null;return w<=60?"3+1":(w<=80?"3+2":"3+3");}
+function shakeText(v){const p=v.split("+");return p[0]+" scoops Formula 1 + "+p[1]+" scoop"+(p[1]==="1"?"":"s")+" Protein Powder";}
+function bfShake(){return state.bfOverride||shakeForWeight(parseFloat($("sWeight").value));}
+function normPhone(){let d=$("sPhone").value.replace(/\D/g,"");
+  if(d.length===12&&d.startsWith("91"))d=d.slice(2);
+  if(d.length===11&&d.startsWith("0"))d=d.slice(1);return d;}
+function pillGroup(id,fn){$(id).addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;fn(b);render();});}
+function makePills(id,items,set){const box=$(id);items.forEach(t=>{const b=document.createElement("button");
+  b.type="button";b.className="pill"+(set.has(t)?" on":"");b.textContent=t;b.dataset.v=t;box.appendChild(b);});
+  pillGroup(id,b=>{const v=b.dataset.v;set.has(v)?set.delete(v):set.add(v);b.classList.toggle("on");});}
+
+/* ---------- Build chips ---------- */
+makePills("saladPills",SALAD,state.salad);
+makePills("sidePills",SIDES,state.sides);
+(function(){const box=$("sabziPills");SABZI.forEach(t=>{const b=document.createElement("button");
+  b.type="button";b.className="pill"+(t===state.sabzi?" on":"");b.textContent=t;b.dataset.v=t;box.appendChild(b);});
+  pillGroup("sabziPills",b=>{state.sabzi=b.dataset.v;
+    [...box.children].forEach(x=>x.classList.toggle("on",x===b));});})();
+pillGroup("langPills",b=>{state.lang=b.dataset.v;
+  [...$("langPills").children].forEach(x=>x.classList.toggle("on",x===b));});
+pillGroup("bfPills",b=>{state.bfOverride=b.dataset.v==="auto"?null:b.dataset.v;});
+pillGroup("dnPills",b=>{state.dinner=b.dataset.v;
+  [...$("dnPills").children].forEach(x=>x.classList.toggle("on",x===b));});
+pillGroup("mainPills",b=>{const v=b.dataset.v;
+  state.main.has(v)?state.main.delete(v):state.main.add(v);b.classList.toggle("on");});
+$("gheePill").addEventListener("click",()=>{state.ghee=!state.ghee;
+  $("gheePill").classList.toggle("on",state.ghee);render();});
+["sName","sPhone","sWeight","bhakri","customSabzi","note"].forEach(id=>{
+  $(id).addEventListener("input",render);$(id).addEventListener("change",render);});
+
+/* ---------- Plan text ---------- */
+function planText(){
+  const mr=state.lang==="mr",name=$("sName").value.trim(),w=$("sWeight").value.trim();
+  const bf=bfShake(),sabzi=$("customSabzi").value.trim()||state.sabzi;
+  const L=[];
+  L.push(mr?("Namaste"+(name?" "+name:"")+"!") : ("Hello"+(name?" "+name:"")+"!"));
+  L.push("*Fit Treat with Arpita — "+(mr?"Tumcha Diet Plan":"Your Diet Plan")+"*");
+  if(w)L.push((mr?"Weight: ":"Weight: ")+w+" kg");
+  L.push("");
+  L.push(mr?"*Sakalcha Breakfast Shake:*":"*Breakfast Shake:*");
+  L.push(bf?("• "+bf.replace("+"," + ")+" Shake ("+shakeText(bf)+")")
+          :(mr?"• Weight nusar shake coach sangtil":"• Shake as advised by your coach"));
+  L.push("");
+  L.push(mr?"*Duparcha Jevan (Lunch):*":"*Lunch:*");
+  const salad=SALAD.filter(s=>state.salad.has(s));
+  if(salad.length)L.push("• Plate 1 Salad: "+salad.join(", "));
+  const main=["1 "+$("bhakri").value+(state.ghee?(mr?" (tupasah)":" (with ghee)"):""),sabzi+" Sabzi"];
+  if(state.main.has("dal"))main.push(mr?"1 vati liquid dal (Moong/Toor/Masoor/Mix)":"1 bowl liquid dal (Moong/Toor/Masoor/Mix)");
+  if(state.main.has("rice"))main.push(mr?"1 vati portion-control rice":"1 bowl portion-control rice");
+  L.push("• "+(mr?"Main Plate: ":"Main Plate: ")+main.join(", "));
+  const sides=SIDES.filter(s=>state.sides.has(s));
+  if(sides.length)L.push("• "+(mr?"Sobat: ":"Sides: ")+sides.join(", "));
+  L.push("");
+  L.push(mr?"*Ratri Dinner:*":"*Dinner:*");
+  L.push(state.dinner==="light"
+    ?(mr?"• Light Dinner (coach sangtil tase)":"• Light Dinner (as advised by your coach)")
+    :("• "+state.dinner.replace("+"," + ")+" Shake ("+shakeText(state.dinner)+")"));
+  const note=$("note").value.trim();
+  if(note){L.push("");L.push((mr?"*Note:* ":"*Note:* ")+note);}
+  L.push("");
+  L.push(mr?"Consistent raha, result nakki yeil! — Arpita":"Stay consistent, results will follow! — Arpita");
+  L.push("_General coaching meal guide only. Consult your doctor for any medical condition._");
+  return L.join("\n");
+}
+
+/* ---------- Render ---------- */
+function render(){
+  const bf=bfShake();
+  $("bfTitle").textContent=bf?bf.replace("+"," + ")+" Shake":"Weight taka";
+  $("bfSub").textContent=bf?shakeText(bf)+(state.bfOverride?" (coach override)":" (weight nusar auto)")
+    :"Weight nusar shake automatic yeil (60 kg paryant 3+1, 80 paryant 3+2, tyavar 3+3).";
+  [...$("bfPills").children].forEach(x=>x.classList.toggle("on",
+    state.bfOverride?x.dataset.v===state.bfOverride:x.dataset.v==="auto"));
+  $("dnTitle").textContent=state.dinner==="light"?"Light Dinner":state.dinner.replace("+"," + ")+" Shake";
+  $("dnSub").textContent=state.dinner==="light"?"Halka jevan, coach chya sangnyanusar":shakeText(state.dinner);
+  $("preview").textContent=planText();
+}
+
+/* ---------- Send actions ---------- */
+function validPhone(){const p=normPhone();
+  if(p.length!==10){$("msg").textContent="Phone number 10 digit cha taka, mag pathavta yeil.";
+    $("sPhone").focus();return null;}
+  $("msg").textContent="";return p;}
+$("waBtn").addEventListener("click",()=>{const p=validPhone();if(!p)return;
+  window.open("https://wa.me/91"+p+"?text="+encodeURIComponent(planText()),"_blank");});
+$("smsBtn").addEventListener("click",()=>{const p=validPhone();if(!p)return;
+  const sep=/iPhone|iPad|iPod/i.test(navigator.userAgent)?"&":"?";
+  location.href="sms:+91"+p+sep+"body="+encodeURIComponent(planText());});
+$("copyBtn").addEventListener("click",async()=>{
+  const t=planText(),btn=$("copyBtn");
+  try{await navigator.clipboard.writeText(t);}
+  catch(_){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);
+    ta.select();document.execCommand("copy");ta.remove();}
+  btn.textContent="Copied!";setTimeout(()=>btn.textContent="Copy Diet Plan",2000);});
+
+/* ---------- Init ---------- */
+let unlocked=false;try{unlocked=sessionStorage.getItem("coachUnlocked")==="1";}catch(_){}
+if(unlocked)showApp();else drawDots();
+</script>
+</body>
+</html>
