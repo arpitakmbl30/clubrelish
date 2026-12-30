@@ -356,7 +356,7 @@ body{overflow-x:clip}
 <p><a class="btn outline" href="https://goo.gl/maps/j71tCTR6WdayxBDT7">Open in Google Maps</a></p></article></div>
 </div></section>
 </main>
-<footer><div class="wrap">© 2026 Fit Treat with Arpita · Tidke Nagar, Nashik</div></footer>
+<footer><div class="wrap">© 2026 Fit Treat with Arpita · Tidke Nagar, Nashik <span aria-hidden="true">·</span> <a id="coachDietLink" role="button" tabindex="0" aria-label="Coach Diet Plan Builder" style="color:#A8B0A5;text-decoration:none;cursor:pointer;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-1px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Coach · Diet Plan</a></div></footer>
 <a class="wa-float" data-track="whatsapp_floating_click" href="https://wa.me/919049659747?text=Hi%20Arpita%2C%20I%20want%20to%20book%20a%20free%20body%20scan" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.8-1.6a.6.6 0 0 0 0-.6c-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm0-21.6A11.8 11.8 0 0 0 2 18L.6 23.4 6.1 22A11.8 11.8 0 1 0 12 .2Z"/></svg></a>
 <div class="stickybar"><a data-track="call_click" class="call" href="tel:+919049659747">Call</a><a class="book" href="#booking">Book Free Scan</a></div>
 <script>
@@ -547,7 +547,7 @@ const tip=document.createElement('div');tip.className='wa-tip';tip.setAttribute(
 tip.innerHTML='Want a Free Body Scan? Chat with Arpita<button type="button" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
 tip.querySelector('button').onclick=()=>tip.remove();document.body.appendChild(tip);},4000);
 // offer popup once per session
-function showOffer(){if(document.querySelector('[role="dialog"][aria-label="Video player"]')||document.querySelector('[role="dialog"][aria-label="Personal BMI and health risk report"]')||document.querySelector('[role="dialog"][aria-label="Belly fat risk report"]'))return;try{if(sessionStorage.getItem('offerShown')||croClicked)return;sessionStorage.setItem('offerShown','1');}catch(e){if(croClicked)return;}
+function showOffer(){if(document.querySelector('[role="dialog"][aria-label="Video player"]')||document.querySelector('[role="dialog"][aria-label="Personal BMI and health risk report"]')||document.querySelector('[role="dialog"][aria-label="Belly fat risk report"]')||document.querySelector('[role="dialog"][aria-label="Coach Diet Plan Builder"]'))return;try{if(sessionStorage.getItem('offerShown')||croClicked)return;sessionStorage.setItem('offerShown','1');}catch(e){if(croClicked)return;}
 const o=document.createElement('div');o.className='offer';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Free Body Scan offer');
 o.innerHTML='<div class="offer-card"><button type="button" class="offer-close" aria-label="Close offer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><p class="eyebrow" style="justify-content:center">Tidke Nagar, Nashik · Online Coaching</p><h2 style="font-size:2rem">Claim Your Free Body Scan &amp; First Trial Session</h2><p>No guesswork, no crash diets — get a 10-minute body composition check and a clear plan tailored to your routine.</p><div class="offer-btns"><a class="btn gold" data-track="whatsapp_offer_modal" href="https://wa.me/919049659747?text=Hi%20Arpita,%20I%20would%20like%20to%20claim%20my%20Free%20Body%20Scan%20%26%20Trial%20Session.">Book on WhatsApp</a><a class="btn outline" data-track="call_click" href="tel:+919049659747">Call 090496 59747</a></div></div>';
 const shut=()=>{o.remove();document.removeEventListener('keydown',escO);};
@@ -858,5 +858,297 @@ check.addEventListener('click',function(){
 </script>
 <script>
 (function(){var pills=document.querySelectorAll('.mobile-pills .pill[href^="#"]');if(!pills.length||!('IntersectionObserver' in window))return;var map={};pills.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){pills.forEach(function(a){a.classList.remove('active');});var a=map[e.target.id];if(a)a.classList.add('active');}});},{rootMargin:'-118px 0px -55% 0px'});Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});})();
+</script>
+
+<script>
+/* Coach Diet Plan Builder (footer, coach-only).
+   To change the PIN: generate a new SHA-256 hex hash of the new PIN
+   (e.g. in a browser console:
+     crypto.subtle.digest('SHA-256',new TextEncoder().encode('NEW_PIN'))
+       .then(b=>console.log([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''))))
+   and replace COACH_PIN_HASH below. Only the hash is stored here.
+   Note: on static hosting this is casual privacy only — do not store
+   sensitive client records or real passwords in this page. */
+(function(){
+"use strict";
+const COACH_PIN_HASH="a6e0f1a76758711ecc0404d508d188f3d05e40247fda62936f10624934d34d43";
+const link=document.getElementById('coachDietLink');
+if(!link)return;
+const css=document.createElement('style');
+css.textContent=`
+.cd-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:12px}
+.cd-modal{width:100%;max-width:640px;max-height:92dvh;overflow-y:auto;background:#121C16;color:#F4F1E8;border:1px solid rgba(212,175,55,.3);border-radius:22px;padding:22px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 24px 70px rgba(0,0,0,.6);font-family:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box}
+.cd-modal *{box-sizing:border-box}
+.cd-head{display:flex;align-items:flex-start;gap:10px}
+.cd-head h2{font-family:'Playfair Display',serif;color:#D4AF37;font-size:28px;line-height:1.15;margin:2px 0 0}
+.cd-eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:#A8B0A5}
+.cd-x{margin-left:auto;flex-shrink:0;width:40px;height:40px;border-radius:50%;border:1px solid rgba(212,175,55,.4);background:transparent;color:#F4F1E8;display:grid;place-items:center;cursor:pointer}
+.cd-x svg{width:18px;height:18px}
+.cd-lock{min-height:38px;padding:7px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.45);background:transparent;color:#D4AF37;font-weight:700;cursor:pointer}
+.cd-pinwrap{text-align:center;padding:14px 4px 6px}
+.cd-pin{width:100%;max-width:280px;min-height:56px;text-align:center;font-size:18px;letter-spacing:.35em;border-radius:12px;border:1px solid rgba(244,241,232,.2);background:#0B120E;color:#F4F1E8;padding:12px}
+.cd-pin:focus,.cd-modal input:focus,.cd-modal select:focus,.cd-modal textarea:focus{outline:2px solid rgba(212,175,55,.55);outline-offset:1px}
+.cd-err{color:#f0a35e;font-size:14px;min-height:22px;margin:10px 0 2px}
+.cd-shake{animation:cdShake .35s}
+@keyframes cdShake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.cd-card{border:1px solid rgba(212,175,55,.18);border-radius:18px;padding:18px 16px;margin-top:16px;background:rgba(255,255,255,.02)}
+.cd-card h3{font-family:'Playfair Display',serif;color:#D4AF37;font-size:21px;margin:0 0 6px}
+.cd-lbl{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#D4AF37;margin:14px 0 7px}
+.cd-modal input[type=text],.cd-modal input[type=tel],.cd-modal input[type=number],.cd-modal select,.cd-modal textarea{width:100%;min-height:54px;padding:12px 14px;border-radius:12px;border:1px solid rgba(244,241,232,.16);background:#0B120E;color:#F4F1E8;font-size:17px;font-family:inherit}
+.cd-modal textarea{min-height:52px;resize:vertical}
+.cd-pills{display:flex;flex-wrap:wrap;gap:8px}
+.cd-pill{min-height:46px;padding:10px 15px;border-radius:999px;border:1px solid rgba(244,241,232,.18);background:rgba(255,255,255,.04);color:#F4F1E8;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit}
+.cd-pill.on{background:linear-gradient(135deg,#D4AF37,#E8C96A);color:#141a10;border-color:#D4AF37;font-weight:800}
+.cd-shakebig{font-family:'Playfair Display',serif;font-size:30px;color:#D4AF37;line-height:1.15}
+.cd-sub{color:#A8B0A5;font-size:14px;margin:4px 0 12px}
+.cd-preview{white-space:pre-wrap;word-break:break-word;background:#0B120E;border:1px solid rgba(212,175,55,.18);border-radius:14px;padding:16px;font-size:15.5px;line-height:1.65}
+.cd-act{width:100%;min-height:56px;border-radius:14px;font-size:16.5px;font-weight:800;margin-top:12px;cursor:pointer;font-family:inherit}
+.cd-gold{background:linear-gradient(135deg,#D4AF37,#E8C96A);color:#141a10;border:1px solid #D4AF37}
+.cd-outline{background:transparent;border:1px solid rgba(212,175,55,.55);color:#D4AF37}
+.cd-subtle{background:rgba(255,255,255,.05);border:1px solid rgba(244,241,232,.16);color:#F4F1E8}
+.cd-msg{min-height:22px;text-align:center;color:#f0a35e;font-size:14px;margin-top:10px}
+@media(max-width:420px){.cd-modal{padding:18px 14px calc(18px + env(safe-area-inset-bottom))}.cd-pill{padding:10px 12px;font-size:14.5px}}
+`;
+document.head.appendChild(css);
+
+const SALAD=["Carrot (गाजर)","Cucumber (काकडी)","Tomato (टोमॅटो)","Beetroot (बीट)","Radish / Cabbage (seasonal)"];
+const SABZI=["Methi","Palak","Bhindi","Matki / Sprouts Usal","Mix Veg","Paneer Bhurji","Gavar / Beans","Moong Usal"];
+const SIDES=["Chutney (चटणी)","Pickle (लोणचं)","Papad (पापड)","Small Sweet Item (छोटी गोड वस्तू)"];
+
+function openCoach(){
+  if(document.querySelector('[aria-label="Coach Diet Plan Builder"][role="dialog"]'))return;
+  const prevOverflow=document.body.style.overflow;
+  const prevFocus=document.activeElement;
+  const state={lang:"mr",bfOverride:null,dinner:"3+3",ghee:true,sabzi:"Methi",
+    salad:new Set(SALAD),main:new Set(["dal","rice"]),sides:new Set(SIDES)};
+  const ov=document.createElement('div');
+  ov.className='cd-overlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.setAttribute('aria-label','Coach Diet Plan Builder');
+  ov.innerHTML=`
+  <div class="cd-modal">
+    <div class="cd-head">
+      <div><div class="cd-eyebrow">FOR COACH USE ONLY</div><h2 id="cdTitle">Coach Access</h2></div>
+      <button type="button" class="cd-lock" id="cdLock" hidden>Lock</button>
+      <button type="button" class="cd-x" id="cdClose" aria-label="Close coach diet plan builder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="cdPinView" class="cd-pinwrap">
+      <p style="color:#A8B0A5;font-size:14.5px;margin:8px 0 18px">Enter the coach PIN to open the Diet Plan Builder.</p>
+      <input id="cdPin" class="cd-pin" type="password" inputmode="numeric" autocomplete="off" aria-label="Coach PIN" placeholder="••••">
+      <div class="cd-err" id="cdPinErr" role="alert"></div>
+      <button type="button" class="cd-act cd-gold" id="cdUnlock">Unlock Diet Builder</button>
+    </div>
+    <div id="cdBuilder" hidden>
+      <section class="cd-card"><h3>Student</h3>
+        <label class="cd-lbl" for="cdName">Student Name</label>
+        <input id="cdName" type="text" placeholder="e.g. Priya" autocomplete="off">
+        <label class="cd-lbl" for="cdPhone">Student Phone / WhatsApp</label>
+        <input id="cdPhone" type="tel" inputmode="numeric" placeholder="10-digit number" autocomplete="off">
+        <label class="cd-lbl" for="cdWeight">Current Weight (kg)</label>
+        <input id="cdWeight" type="number" inputmode="decimal" min="25" max="250" step="0.1" placeholder="e.g. 72">
+        <label class="cd-lbl">Language</label>
+        <div class="cd-pills" id="cdLang">
+          <button type="button" class="cd-pill on" data-v="mr">Marathi / Hinglish</button>
+          <button type="button" class="cd-pill" data-v="en">English</button>
+        </div>
+      </section>
+      <section class="cd-card"><h3>Breakfast Shake</h3>
+        <div class="cd-shakebig" id="cdBfTitle">Weight taka</div>
+        <div class="cd-sub" id="cdBfSub">Weight nusar shake automatic yeil (60 kg paryant 3+1, 80 paryant 3+2, tyavar 3+3).</div>
+        <div class="cd-pills" id="cdBfPills">
+          <button type="button" class="cd-pill" data-v="auto">Auto</button>
+          <button type="button" class="cd-pill" data-v="3+1">3+1</button>
+          <button type="button" class="cd-pill" data-v="3+2">3+2</button>
+          <button type="button" class="cd-pill" data-v="3+3">3+3</button>
+        </div>
+      </section>
+      <section class="cd-card"><h3>Lunch Builder</h3>
+        <label class="cd-lbl">Plate 1 — Seasonal Salad</label>
+        <div class="cd-pills" id="cdSalad"></div>
+        <label class="cd-lbl" for="cdBhakri">Bhakri</label>
+        <select id="cdBhakri">
+          <option value="Jowar Bhakri (ज्वारी)">1 Jowar Bhakri / ज्वारी</option>
+          <option value="Bajra Bhakri (बाजरी)">1 Bajra Bhakri / बाजरी</option>
+          <option value="Nachni Bhakri (नाचणी)">1 Nachni Bhakri / नाचणी</option>
+          <option value="Chapati">1 Chapati</option>
+        </select>
+        <div class="cd-pills" style="margin-top:10px"><button type="button" class="cd-pill on" id="cdGhee">With Ghee (तुपासह)</button></div>
+        <label class="cd-lbl">Sabzi / Bhaji</label>
+        <div class="cd-pills" id="cdSabzi"></div>
+        <label class="cd-lbl" for="cdCustomSabzi">Custom Sabzi (optional)</label>
+        <input id="cdCustomSabzi" type="text" placeholder="e.g. Shevga Bhaji" autocomplete="off">
+        <label class="cd-lbl">Main Plate</label>
+        <div class="cd-pills" id="cdMain">
+          <button type="button" class="cd-pill on" data-v="dal">1 Bowl Liquid Dal</button>
+          <button type="button" class="cd-pill on" data-v="rice">1 Bowl Portion-Control Rice</button>
+        </div>
+        <label class="cd-lbl">Sides</label>
+        <div class="cd-pills" id="cdSides"></div>
+        <label class="cd-lbl" for="cdNote">Coach Note (optional)</label>
+        <textarea id="cdNote" placeholder="e.g. 2 litre pani, 30 min walk"></textarea>
+      </section>
+      <section class="cd-card"><h3>Dinner Shake</h3>
+        <div class="cd-shakebig" id="cdDnTitle">3 + 3 Shake</div>
+        <div class="cd-sub" id="cdDnSub">3 scoops Formula 1 + 3 scoops Protein Powder</div>
+        <div class="cd-pills" id="cdDnPills">
+          <button type="button" class="cd-pill" data-v="3+1">3+1</button>
+          <button type="button" class="cd-pill" data-v="3+2">3+2</button>
+          <button type="button" class="cd-pill on" data-v="3+3">3+3</button>
+          <button type="button" class="cd-pill" data-v="light">Light Dinner</button>
+        </div>
+      </section>
+      <section class="cd-card"><h3>Message Preview</h3>
+        <div class="cd-preview" id="cdPreview"></div>
+        <button type="button" class="cd-act cd-gold" id="cdWa">Send on WhatsApp</button>
+        <button type="button" class="cd-act cd-outline" id="cdSms">Send via SMS / Text</button>
+        <button type="button" class="cd-act cd-subtle" id="cdCopy">Copy Diet Plan</button>
+        <div class="cd-msg" id="cdMsg" role="alert"></div>
+      </section>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+  document.body.style.overflow='hidden';
+  const $=id=>ov.querySelector('#'+id);
+
+  function shut(){
+    ov.remove();document.removeEventListener('keydown',onKey,true);
+    document.body.style.overflow=prevOverflow;
+    if(prevFocus&&prevFocus.focus)prevFocus.focus();
+  }
+  function onKey(e){if(e.key==='Escape'){e.stopPropagation();shut();}}
+  document.addEventListener('keydown',onKey,true);
+  $('cdClose').addEventListener('click',shut);
+  ov.addEventListener('click',e=>{if(e.target===ov)shut();});
+
+  /* ---- PIN gate (SHA-256) ---- */
+  async function sha256Hex(text){
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  function showBuilder(){
+    $('cdPinView').hidden=true;$('cdBuilder').hidden=false;$('cdLock').hidden=false;
+    $('cdTitle').textContent='Diet Plan Builder';render();
+    const n=$('cdName');if(n)n.focus();
+  }
+  async function tryUnlock(){
+    const val=$('cdPin').value.trim();
+    let ok=false;
+    try{ok=val.length>0&&(await sha256Hex(val))===COACH_PIN_HASH;}catch(e){ok=false;}
+    if(ok){
+      try{sessionStorage.setItem('coachDietUnlocked','1');}catch(e){}
+      $('cdPin').value='';$('cdPinErr').textContent='';showBuilder();
+    }else{
+      $('cdPinErr').textContent='Incorrect PIN. This tool is for coach use only.';
+      const inp=$('cdPin');inp.classList.remove('cd-shake');void inp.offsetWidth;
+      inp.classList.add('cd-shake');inp.select();
+    }
+  }
+  $('cdUnlock').addEventListener('click',tryUnlock);
+  $('cdPin').addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock();});
+  $('cdLock').addEventListener('click',()=>{
+    try{sessionStorage.removeItem('coachDietUnlocked');}catch(e){}
+    $('cdBuilder').hidden=true;$('cdLock').hidden=true;$('cdPinView').hidden=false;
+    $('cdTitle').textContent='Coach Access';$('cdPin').value='';$('cdPin').focus();
+  });
+
+  /* ---- Builder ---- */
+  function shakeForWeight(w){if(!w||isNaN(w))return null;return w<=60?"3+1":(w<=80?"3+2":"3+3");}
+  function shakeText(v){const p=v.split("+");return p[0]+" scoops Formula 1 + "+p[1]+" scoop"+(p[1]==="1"?"":"s")+" Protein Powder";}
+  function bfShake(){return state.bfOverride||shakeForWeight(parseFloat($('cdWeight').value));}
+  function normPhone(){let d=$('cdPhone').value.replace(/\D/g,"");
+    if(d.length===12&&d.startsWith("91"))d=d.slice(2);
+    if(d.length===11&&d.startsWith("0"))d=d.slice(1);return d;}
+  function pillGroup(id,fn){$(id).addEventListener('click',e=>{
+    const b=e.target.closest('.cd-pill');if(!b)return;fn(b);render();});}
+  function makePills(id,items,set){const box=$(id);
+    items.forEach(t=>{const b=document.createElement('button');b.type='button';
+      b.className='cd-pill'+(set.has(t)?' on':'');b.textContent=t;b.dataset.v=t;box.appendChild(b);});
+    pillGroup(id,b=>{const v=b.dataset.v;set.has(v)?set.delete(v):set.add(v);b.classList.toggle('on');});}
+  makePills('cdSalad',SALAD,state.salad);
+  makePills('cdSides',SIDES,state.sides);
+  (function(){const box=$('cdSabzi');
+    SABZI.forEach(t=>{const b=document.createElement('button');b.type='button';
+      b.className='cd-pill'+(t===state.sabzi?' on':'');b.textContent=t;b.dataset.v=t;box.appendChild(b);});
+    pillGroup('cdSabzi',b=>{state.sabzi=b.dataset.v;
+      [...box.children].forEach(x=>x.classList.toggle('on',x===b));});})();
+  pillGroup('cdLang',b=>{state.lang=b.dataset.v;
+    [...$('cdLang').children].forEach(x=>x.classList.toggle('on',x===b));});
+  pillGroup('cdBfPills',b=>{state.bfOverride=b.dataset.v==='auto'?null:b.dataset.v;});
+  pillGroup('cdDnPills',b=>{state.dinner=b.dataset.v;
+    [...$('cdDnPills').children].forEach(x=>x.classList.toggle('on',x===b));});
+  pillGroup('cdMain',b=>{const v=b.dataset.v;
+    state.main.has(v)?state.main.delete(v):state.main.add(v);b.classList.toggle('on');});
+  $('cdGhee').addEventListener('click',()=>{state.ghee=!state.ghee;
+    $('cdGhee').classList.toggle('on',state.ghee);render();});
+  ['cdName','cdPhone','cdWeight','cdBhakri','cdCustomSabzi','cdNote'].forEach(id=>{
+    $(id).addEventListener('input',render);$(id).addEventListener('change',render);});
+
+  function planText(){
+    const mr=state.lang==='mr',name=$('cdName').value.trim(),w=$('cdWeight').value.trim();
+    const bf=bfShake(),sabzi=$('cdCustomSabzi').value.trim()||state.sabzi,L=[];
+    L.push(mr?("Namaste"+(name?" "+name:"")+"!"):("Hello"+(name?" "+name:"")+"!"));
+    L.push("*Fit Treat with Arpita — "+(mr?"Tumcha Diet Plan":"Your Diet Plan")+"*");
+    if(w)L.push("Weight: "+w+" kg");
+    L.push("");
+    L.push(mr?"*Sakalcha Breakfast Shake:*":"*Breakfast Shake:*");
+    L.push(bf?("• "+bf.replace("+"," + ")+" Shake ("+shakeText(bf)+")")
+            :(mr?"• Weight nusar shake coach sangtil":"• Shake as advised by your coach"));
+    L.push("");
+    L.push(mr?"*Duparcha Jevan (Lunch):*":"*Lunch:*");
+    const salad=SALAD.filter(s=>state.salad.has(s));
+    if(salad.length)L.push("• Plate 1 Salad: "+salad.join(", "));
+    const main=["1 "+$('cdBhakri').value+(state.ghee?(mr?" (tupasah)":" (with ghee)"):""),sabzi+" Sabzi"];
+    if(state.main.has("dal"))main.push(mr?"1 vati liquid dal (Moong/Toor/Masoor/Mix)":"1 bowl liquid dal (Moong/Toor/Masoor/Mix)");
+    if(state.main.has("rice"))main.push(mr?"1 vati portion-control rice":"1 bowl portion-control rice");
+    L.push("• Main Plate: "+main.join(", "));
+    const sides=SIDES.filter(s=>state.sides.has(s));
+    if(sides.length)L.push("• "+(mr?"Sobat: ":"Sides: ")+sides.join(", "));
+    L.push("");
+    L.push(mr?"*Ratri Dinner:*":"*Dinner:*");
+    L.push(state.dinner==="light"
+      ?(mr?"• Light Dinner (coach sangtil tase)":"• Light Dinner (as advised by your coach)")
+      :("• "+state.dinner.replace("+"," + ")+" Shake ("+shakeText(state.dinner)+")"));
+    const note=$('cdNote').value.trim();
+    if(note){L.push("");L.push("*Note:* "+note);}
+    L.push("");
+    L.push(mr?"Consistent raha, result nakki yeil! — Arpita":"Stay consistent, results will follow! — Arpita");
+    L.push("_General coaching meal guide only. Consult your doctor for any medical condition._");
+    return L.join("\n");
+  }
+  function render(){
+    const bf=bfShake();
+    $('cdBfTitle').textContent=bf?bf.replace("+"," + ")+" Shake":"Weight taka";
+    $('cdBfSub').textContent=bf?shakeText(bf)+(state.bfOverride?" (coach override)":" (weight nusar auto)")
+      :"Weight nusar shake automatic yeil (60 kg paryant 3+1, 80 paryant 3+2, tyavar 3+3).";
+    [...$('cdBfPills').children].forEach(x=>x.classList.toggle('on',
+      state.bfOverride?x.dataset.v===state.bfOverride:x.dataset.v==='auto'));
+    $('cdDnTitle').textContent=state.dinner==="light"?"Light Dinner":state.dinner.replace("+"," + ")+" Shake";
+    $('cdDnSub').textContent=state.dinner==="light"?"Halka jevan, coach chya sangnyanusar":shakeText(state.dinner);
+    $('cdPreview').textContent=planText();
+  }
+  function validPhone(){const p=normPhone();
+    if(p.length!==10){$('cdMsg').textContent="Phone number 10 digit cha taka, mag pathavta yeil.";
+      $('cdPhone').focus();return null;}
+    $('cdMsg').textContent="";return p;}
+  $('cdWa').addEventListener('click',()=>{const p=validPhone();if(!p)return;
+    window.open("https://wa.me/91"+p+"?text="+encodeURIComponent(planText()),"_blank");});
+  $('cdSms').addEventListener('click',()=>{const p=validPhone();if(!p)return;
+    const sep=/iPhone|iPad|iPod/i.test(navigator.userAgent)?"&":"?";
+    location.href="sms:+91"+p+sep+"body="+encodeURIComponent(planText());});
+  $('cdCopy').addEventListener('click',async()=>{
+    const t=planText(),btn=$('cdCopy');
+    try{await navigator.clipboard.writeText(t);}
+    catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);
+      ta.select();document.execCommand('copy');ta.remove();}
+    btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy Diet Plan',2000);});
+
+  let unlocked=false;try{unlocked=sessionStorage.getItem('coachDietUnlocked')==='1';}catch(e){}
+  if(unlocked)showBuilder();else $('cdPin').focus();
+}
+link.addEventListener('click',openCoach);
+link.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openCoach();}});
+})();
 </script>
 </body></html>
