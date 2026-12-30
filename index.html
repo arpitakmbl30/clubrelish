@@ -294,6 +294,37 @@ nav.links .ht-trigger:hover{color:#E8C96A}
 .scroll-jump.hidden{opacity:0;pointer-events:none}
 @media(max-width:900px){.scroll-jump{left:16px;bottom:calc(104px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.scroll-jump,.scroll-jump svg{transition:none}}
+
+/* Calorie Check + Goal Timeline tabs */
+#bmi .tabs{grid-template-columns:repeat(3,1fr)}
+@media(max-width:420px){#bmi .tabs{grid-template-columns:repeat(3,1fr)}#bmi .tabs button{font-size:13px;padding:10px 4px}}
+.cal-filters,.cal-targets,.goal-paces{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.cal-filters button,.cal-targets button,.goal-paces button{border:1px solid rgba(212,175,55,.35);background:#0B120E;color:#A8B0A5;font:inherit;font-size:.85rem;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer;min-height:38px}
+.cal-filters button[aria-pressed="true"],.cal-targets button[aria-pressed="true"],.goal-paces button[aria-pressed="true"]{background:#D4AF37;color:#0B120E;border-color:#D4AF37}
+.cal-list{display:grid;gap:8px;max-height:380px;overflow-y:auto;padding-right:2px}
+.cal-item{display:flex;align-items:center;gap:10px;border:1px solid rgba(212,175,55,.18);background:#0B120E;border-radius:12px;padding:10px 12px;box-sizing:border-box}
+.cal-item.on{border-color:rgba(212,175,55,.55)}
+.cal-item .cal-info{flex:1;min-width:0}
+.cal-item b{display:block;font-size:.95rem;color:#F4F1E8;line-height:1.3}
+.cal-item span{display:block;font-size:.8rem;color:#A8B0A5;margin-top:2px}
+.cal-step{display:flex;align-items:center;gap:6px;flex:none}
+.cal-step button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.1);color:#D4AF37;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.cal-step button:disabled{opacity:.35;cursor:default}
+.cal-qty{min-width:20px;text-align:center;font-weight:800;color:#F4F1E8}
+.cal-summary{margin-top:16px;border:1px solid rgba(212,175,55,.3);background:#0B120E;border-radius:16px;padding:16px;box-sizing:border-box}
+.cal-total{font-family:'Playfair Display',serif;font-size:1.7rem;color:#D4AF37;font-weight:700}
+.cal-bar{height:10px;border-radius:999px;background:rgba(244,241,232,.12);overflow:hidden;margin:10px 0}
+.cal-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#176B4D,#D4AF37);border-radius:999px;transition:width .35s ease}
+.cal-selected{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.cal-selected li{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;color:#F4F1E8}
+.cal-selected button{background:none;border:0;color:#D4AF37;font-size:16px;cursor:pointer;padding:0 2px}
+.cal-tip{color:#E8C96A;font-size:.9rem;margin:10px 0}
+.cal-cta{width:100%;justify-content:center;text-align:center;box-sizing:border-box}
+.cal-cta[aria-disabled="true"]{opacity:.5;pointer-events:none}
+#panel-calorie label,#panel-goal label{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#E8C96A}
+#panel-goal input{width:100%;min-height:52px;font-size:18px;padding:12px 14px;border-radius:12px;box-sizing:border-box}
+.goal-note{color:#E8C96A;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.cal-bar i{transition:none}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#top" aria-label="Fit Treat with Arpita home"><span class="emblem">F</span>FIT TREAT WITH ARPITA</a>
 <nav class="links" aria-label="Main"><a href="#programs">Programs</a><a href="#results">Results</a><a href="#plans">Plans</a><button type="button" class="ht-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="htMenu">Health Tools <svg class="ht-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><a href="blog.html">Blog</a><a href="#visit">Visit</a></nav>
@@ -377,7 +408,9 @@ nav.links .ht-trigger:hover{color:#E8C96A}
 <button type="button" role="tab" id="tab-bmi" aria-controls="panel-bmi" aria-selected="true">BMI</button>
 <button type="button" role="tab" id="tab-belly" aria-controls="panel-belly" aria-selected="false" tabindex="-1">Belly Fat</button>
 <button type="button" role="tab" id="tab-protein" aria-controls="panel-protein" aria-selected="false" tabindex="-1">Protein</button>
-<button type="button" role="tab" id="tab-water" aria-controls="panel-water" aria-selected="false" tabindex="-1">Water</button></div>
+<button type="button" role="tab" id="tab-water" aria-controls="panel-water" aria-selected="false" tabindex="-1">Water</button>
+<button type="button" role="tab" id="tab-calorie" aria-controls="panel-calorie" aria-selected="false" tabindex="-1">Calorie Check</button>
+<button type="button" role="tab" id="tab-goal" aria-controls="panel-goal" aria-selected="false" tabindex="-1">Goal Timeline</button></div>
 <article class="card" role="tabpanel" id="panel-bmi" aria-labelledby="tab-bmi"><div class="bmi-card-head"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0Zm14 0 2-6 2 6a3.5 3.5 0 0 1-4 0ZM8 21h8"/></svg> BMI Calculator</h3><button type="button" class="bmi-unit-toggle" id="bmiUnitToggle" aria-pressed="false">Switch to cm</button></div>
 <p class="quiet" style="margin-top:8px">Enter your height and weight for your personal WHO &amp; Indian health risk report.</p>
 <div id="bmiFtIn"><div class="bmi-ftin"><div><label for="cf">Height — Feet</label><select id="cf"><option value="">Select</option><option value="4">4 ft</option><option value="5">5 ft</option><option value="6">6 ft</option><option value="7">7 ft</option></select></div>
@@ -416,7 +449,37 @@ nav.links .ht-trigger:hover{color:#E8C96A}
 <div class="row"><div><label for="ww">Weight (kg)</label><input id="ww" type="number" inputmode="decimal" placeholder="70"></div>
 <div><label for="wdur">Workout duration</label><select id="wdur"><option>30 min</option><option selected>45–60 min</option><option>60+ min</option></select></div></div>
 <div class="tool-out" id="waterOut">Enter your weight</div><p id="waterTxt">Tip: sip water through the day — do not wait until you feel very thirsty.</p>
-<a class="btn outline" href="#booking">Book Free Body Scan</a><p class="tool-disclaimer">General wellness estimate only. If you have kidney, heart, or any medical condition, please consult your doctor.</p></article></div>
+<a class="btn outline" href="#booking">Book Free Body Scan</a><p class="tool-disclaimer">General wellness estimate only. If you have kidney, heart, or any medical condition, please consult your doctor.</p></article>
+<article class="card" role="tabpanel" id="panel-calorie" aria-labelledby="tab-calorie" hidden><h3>Indian Calorie Counter</h3>
+<p class="quiet" style="margin-top:8px">Tap + on what you ate today — pohe, chai, misal and everyday Maharashtrian home food.</p>
+<div class="cal-filters" id="calFilters" role="group" aria-label="Food categories"></div>
+<div class="cal-list" id="calList"></div>
+<div class="cal-summary">
+<div class="cal-total" id="calTotal">0 kcal</div>
+<p class="quiet" style="margin:4px 0 0">Approximate household serving estimates for awareness only — not medical advice.</p>
+<div class="cal-bar" aria-hidden="true"><i id="calBar"></i></div>
+<p class="quiet" id="calTargetTxt" style="margin:0"></p>
+<div class="cal-targets" id="calTargets" role="group" aria-label="Daily calorie target"></div>
+<p id="calWalk" style="margin:6px 0"></p>
+<p class="cal-tip" id="calTip" hidden></p>
+<ul class="cal-selected" id="calSelected"></ul>
+<button type="button" class="btn outline" id="calClear" hidden>Clear All</button>
+<p class="quiet" id="calPrompt">Select at least one item to send your food check to Arpita.</p>
+<a class="btn gold cal-cta" id="calWa" data-track="wa_calorie_counter" href="#" target="_blank" rel="noopener" aria-disabled="true">Balance My Diet with Arpita (WhatsApp)</a>
+</div></article>
+<article class="card" role="tabpanel" id="panel-goal" aria-labelledby="tab-goal" hidden><h3>Goal Timeline Calculator</h3>
+<p class="quiet" style="margin-top:8px">See a realistic, healthy timeline for your weight goal.</p>
+<div class="row"><div><label for="goalCurrent">Current Weight (kg)</label><input id="goalCurrent" type="number" inputmode="decimal" value="72" min="30" max="200" step="0.1"></div>
+<div><label for="goalTarget">Target Weight (kg)</label><input id="goalTarget" type="number" inputmode="decimal" value="64" min="30" max="200" step="0.1"></div></div>
+<label>Your pace</label>
+<div class="goal-paces" id="goalPaces" role="group" aria-label="Pace"></div>
+<p class="goal-note" id="goalWarn" role="alert" aria-live="polite" hidden></p>
+<div class="tool-out" id="goalOut"></div>
+<p id="goalTxt"></p>
+<p class="quiet">Healthy, sustainable results come from consistent home food, protein, water &amp; daily walks — not crash diets.</p>
+<a class="btn gold cal-cta" id="goalWa" data-track="wa_goal_timeline" href="#" target="_blank" rel="noopener">Start My Goal Plan on WhatsApp</a>
+<p class="tool-disclaimer">Estimates assume steady consistency; individual results vary based on age, metabolism &amp; health.</p></article>
+</div>
 <article class="card bmi-blog"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> From the Blog</h3><p>Simple Maharashtrian &amp; Indian home-food nutrition, from Tidke Nagar, Nashik.</p>
 <p><a href="blog.html" style="color:#E8C96A;font-weight:700">How much roti should you eat for weight loss?</a></p>
 <p><a href="blog.html" style="color:#E8C96A;font-weight:700">How much protein do you really need?</a></p>
@@ -1494,6 +1557,8 @@ new MutationObserver(update).observe(document.body,{childList:true,subtree:true}
 <div class="ht-menu" id="htMenu" role="menu" aria-label="Health Tools" hidden>
 <button type="button" class="ht-item" role="menuitem" data-tool="tab-bmi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0Zm14 0 2-6 2 6a3.5 3.5 0 0 1-4 0ZM8 21h8"/></svg><span style="margin:0"><b>BMI &amp; Health Risk Check</b><span>WHO &amp; ICMR-NIN guidelines</span></span></button>
 <button type="button" class="ht-item" role="menuitem" data-tool="tab-belly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg><span style="margin:0"><b>Belly Fat Risk Check</b><span>Waist-to-Height Ratio check</span></span></button>
+<button type="button" class="ht-item" role="menuitem" data-tool="tab-calorie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M2 11h20M8 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg><span style="margin:0"><b>Indian Calorie Counter</b><span>Pohe, Chai, Misal &amp; daily food check</span></span></button>
+<button type="button" class="ht-item" role="menuitem" data-tool="tab-goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span style="margin:0"><b>Goal Timeline Calculator</b><span>Healthy weight-loss timeline</span></span></button>
 </div>
 <script>
 /* Health Tools dropdown (desktop + mobile fixed popover) */
@@ -1533,20 +1598,127 @@ new MutationObserver(update).observe(document.body,{childList:true,subtree:true}
   var tab=document.getElementById(tabId);if(tab)tab.click();
   var sec=document.getElementById('bmi');
   if(sec)sec.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});
-  try{history.replaceState(null,'',tabId==='tab-belly'?'#belly-fat':'#bmi');}catch(e){}
+  try{history.replaceState(null,'',tabId==='tab-belly'?'#belly-fat':tabId==='tab-calorie'?'#calorie-check':tabId==='tab-goal'?'#goal-timeline':'#bmi');}catch(e){}
  }
  menu.querySelectorAll('.ht-item').forEach(function(item){
   item.addEventListener('click',function(){var id=item.getAttribute('data-tool');close(false);go(id);});
  });
  function deeplink(){
-  if(window.location.hash==='#belly-fat'){
-   var tab=document.getElementById('tab-belly');if(tab)tab.click();
+  var hashTabs={'#belly-fat':'tab-belly','#calorie-check':'tab-calorie','#goal-timeline':'tab-goal'};
+  if(hashTabs[window.location.hash]){
+   var tab=document.getElementById(hashTabs[window.location.hash]);if(tab)tab.click();
    var sec=document.getElementById('bmi');
    if(sec)setTimeout(function(){sec.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});},60);
   }
  }
  window.addEventListener('hashchange',deeplink);
  deeplink();
+})();
+</script>
+
+<script>
+/* Calorie Check + Goal Timeline */
+(function(){
+var FOODS=[
+['Kanda Pohe','1 medium plate',270,'Breakfast'],['Upma / Sheera','1 bowl',250,'Breakfast'],['Sabudana Khichdi','1 bowl',350,'Breakfast'],['Idli + Sambar','2 idli',240,'Breakfast'],['Masala Dosa','1 medium',380,'Breakfast'],['Thalipeeth with curd','1 medium',240,'Breakfast'],['Moong / Besan Chilla','2 small',220,'Breakfast'],['Aloo Paratha','1 medium',280,'Breakfast'],['Boiled Eggs','2',155,'Breakfast'],
+['Milk Chai with sugar','1 cup',90,'Tea & Snacks'],['Black / Green Tea','1 cup',5,'Tea & Snacks'],['Milk Coffee with sugar','1 cup',110,'Tea & Snacks'],['Marie / Glucose Biscuits','2',65,'Tea & Snacks'],['Khari / Toast / Rusk','2',110,'Tea & Snacks'],['Chivda / Mixture','1 small katori',150,'Tea & Snacks'],['Banana','1 medium',105,'Tea & Snacks'],['Almonds / Peanuts','small handful',95,'Tea & Snacks'],
+['Jowar / Bajra Bhakri','1 medium',120,'Lunch & Dinner'],['Wheat Chapati / Roti','1 medium',100,'Lunch & Dinner'],['Liquid Dal / Varan','1 katori',110,'Lunch & Dinner'],['Home Sabzi','1 katori',120,'Lunch & Dinner'],['Steamed Rice','1 katori',130,'Lunch & Dinner'],['Curd / Dahi','1 katori',90,'Lunch & Dinner'],['Fresh Salad Plate','1 plate',40,'Lunch & Dinner'],
+['Misal Pav','1 plate + 2 pav',520,'Outside Food'],['Vada Pav','1',300,'Outside Food'],['Samosa','1',260,'Outside Food'],['Maggi Noodles','1 pack',310,'Outside Food'],['Pav Bhaji','1 plate + 2 pav',600,'Outside Food']];
+var CATS=['All','Breakfast','Tea & Snacks','Lunch & Dinner','Outside Food'];
+var qty={},filter='All',target=1600;
+var filtersEl=document.getElementById('calFilters'),listEl=document.getElementById('calList'),targetsEl=document.getElementById('calTargets');
+if(!listEl)return;
+CATS.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',c===filter?'true':'false');
+b.addEventListener('click',function(){filter=c;filtersEl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});renderList();});filtersEl.appendChild(b);});
+[1400,1600,1800,2000].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t.toLocaleString('en-IN')+' kcal';b.setAttribute('aria-pressed',t===target?'true':'false');
+b.addEventListener('click',function(){target=t;targetsEl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});renderSummary();});targetsEl.appendChild(b);});
+function renderList(){
+ listEl.textContent='';
+ FOODS.forEach(function(f,i){
+  if(filter!=='All'&&f[3]!==filter)return;
+  var row=document.createElement('div');row.className='cal-item'+(qty[i]?' on':'');
+  var info=document.createElement('div');info.className='cal-info';
+  var b=document.createElement('b');b.textContent=f[0];
+  var sp=document.createElement('span');sp.textContent=f[1]+' · '+f[2]+' kcal';
+  info.appendChild(b);info.appendChild(sp);
+  var step=document.createElement('div');step.className='cal-step';
+  var minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Remove one '+f[0]);minus.disabled=!qty[i];
+  var q=document.createElement('span');q.className='cal-qty';q.textContent=qty[i]||0;
+  var plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Add one '+f[0]);
+  minus.addEventListener('click',function(){qty[i]=Math.max(0,(qty[i]||0)-1);if(!qty[i])delete qty[i];renderList();renderSummary();});
+  plus.addEventListener('click',function(){qty[i]=Math.min(10,(qty[i]||0)+1);renderList();renderSummary();});
+  step.appendChild(minus);step.appendChild(q);step.appendChild(plus);
+  row.appendChild(info);row.appendChild(step);listEl.appendChild(row);
+ });
+}
+function selected(){return Object.keys(qty).map(function(k){return{food:FOODS[k],q:qty[k]};}).filter(function(x){return x.q>0;});}
+function has(name){return selected().some(function(x){return x.food[0]===name;});}
+function renderSummary(){
+ var sel=selected(),total=sel.reduce(function(a,x){return a+x.food[2]*x.q;},0);
+ document.getElementById('calTotal').textContent=total.toLocaleString('en-IN')+' kcal';
+ document.getElementById('calBar').style.width=Math.min(100,total/target*100)+'%';
+ document.getElementById('calTargetTxt').textContent=total.toLocaleString('en-IN')+' of '+target.toLocaleString('en-IN')+' kcal daily reference ('+Math.round(total/target*100)+'%)';
+ document.getElementById('calWalk').textContent=total?'~'+Math.round(total/4.2)+' min brisk walk approx. to burn this':'';
+ var tip=document.getElementById('calTip'),tipText='';
+ if(has('Milk Chai with sugar')&&(has('Marie / Glucose Biscuits')||has('Khari / Toast / Rusk')))tipText='Tip: Tea + snacks twice a day can quietly add ~300+ kcal.';
+ else if(has('Misal Pav')||has('Vada Pav')||has('Sabudana Khichdi'))tipText='Tip: Pair high-carb plates with extra salad & protein to stay full longer.';
+ else if(total>target)tipText='Tip: You are above your reference target — a lighter dinner with salad, dal and protein can balance the day.';
+ else if(sel.length)tipText='Tip: Add a salad plate and a protein item to stay full longer.';
+ tip.textContent=tipText;tip.hidden=!tipText;
+ var ul=document.getElementById('calSelected');ul.textContent='';
+ sel.forEach(function(x){
+  var li=document.createElement('li');
+  var left=document.createElement('span');left.textContent=x.food[0]+' × '+x.q+' — '+(x.food[2]*x.q)+' kcal';
+  var rm=document.createElement('button');rm.type='button';rm.textContent='×';rm.setAttribute('aria-label','Remove '+x.food[0]);
+  rm.addEventListener('click',function(){delete qty[FOODS.indexOf(x.food)];renderList();renderSummary();});
+  li.appendChild(left);li.appendChild(rm);ul.appendChild(li);
+ });
+ document.getElementById('calClear').hidden=!sel.length;
+ document.getElementById('calPrompt').hidden=!!sel.length;
+ var wa=document.getElementById('calWa');
+ if(sel.length){
+  var items=sel.slice().sort(function(a,b){return b.food[2]*b.q-a.food[2]*a.q;}).slice(0,8).map(function(x){return x.food[0]+' x'+x.q+' ('+(x.food[2]*x.q)+' kcal)';}).join(', ');
+  var msg='Hi Arpita (Certified Nutritionist & Dietitian), I checked my food today: '+items+'. Total approx. '+total+' kcal (reference '+target+' kcal). Please help me balance this with a simple home-food plan.';
+  wa.href='https://wa.me/919049659747?text='+encodeURIComponent(msg);wa.removeAttribute('aria-disabled');
+ }else{wa.href='#';wa.setAttribute('aria-disabled','true');}
+}
+document.getElementById('calClear').addEventListener('click',function(){qty={};renderList();renderSummary();});
+renderList();renderSummary();
+
+/* Goal Timeline */
+var PACES=[['Gentle',0.4],['Steady (Recommended)',0.5],['Focused',0.75]],pace=0.5,paceName='Steady (Recommended)';
+var pacesEl=document.getElementById('goalPaces');
+PACES.forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p[0]+' · '+p[1]+' kg/week';b.setAttribute('aria-pressed',p[1]===pace?'true':'false');
+b.addEventListener('click',function(){pace=p[1];paceName=p[0];pacesEl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});renderGoal();});pacesEl.appendChild(b);});
+function renderGoal(){
+ var cur=parseFloat(document.getElementById('goalCurrent').value),tar=parseFloat(document.getElementById('goalTarget').value);
+ var out=document.getElementById('goalOut'),txt=document.getElementById('goalTxt'),warn=document.getElementById('goalWarn'),wa=document.getElementById('goalWa');
+ var valid=isFinite(cur)&&isFinite(tar)&&cur>=30&&cur<=200&&tar>=30&&tar<=200;
+ if(!valid){
+  warn.textContent='Please enter weights between 30 and 200 kg. For extreme or medical goals, please consult a certified professional first.';warn.hidden=false;
+  out.textContent='Check your weights';txt.textContent='';
+  wa.href='https://wa.me/919049659747?text='+encodeURIComponent('Hi Arpita (Certified Nutritionist & Dietitian), I would like guidance on a healthy weight goal. Please help me plan it safely.');
+  return;
+ }
+ warn.hidden=true;
+ var diff=Math.round(Math.abs(cur-tar)*10)/10;
+ if(diff===0){
+  out.textContent='Maintenance goal';
+  txt.textContent='You are already at your target weight. The goal now is to maintain it with consistent home food, protein, water and daily walks.';
+  wa.href='https://wa.me/919049659747?text='+encodeURIComponent('Hi Arpita (Certified Nutritionist & Dietitian), my current and target weight are both '+cur+' kg. Please help me maintain it with a balanced home-food plan.');
+  return;
+ }
+ var dir=cur>tar?'lose':'gain';
+ var weeks=Math.ceil(diff/pace),months=Math.max(1,Math.round(weeks/4.345*10)/10);
+ var date=new Date();date.setDate(date.getDate()+weeks*7);
+ var monthYear=date.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ out.textContent=diff.toFixed(1)+' kg to '+dir+' · ~'+weeks+' weeks';
+ txt.textContent='At '+pace+' kg/week ('+paceName+'), that is about '+months+' months — reaching '+tar+' kg around '+monthYear+'.';
+ var msg='Hi Arpita (Certified Nutritionist & Dietitian), my current weight is '+cur+' kg and my target is '+tar+' kg ('+diff.toFixed(1)+' kg to '+dir+'). At a '+paceName.toLowerCase()+' pace of '+pace+' kg/week, my goal timeline shows about '+weeks+' weeks, reaching my goal around '+monthYear+'. Please help me start my goal plan.';
+ wa.href='https://wa.me/919049659747?text='+encodeURIComponent(msg);
+}
+['goalCurrent','goalTarget'].forEach(function(id){document.getElementById(id).addEventListener('input',renderGoal);});
+renderGoal();
 })();
 </script>
 </body></html>
