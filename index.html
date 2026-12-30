@@ -76,10 +76,29 @@ svg{width:20px;height:20px;flex-shrink:0}#programs svg{width:28px;height:28px;fl
 .quiet{display:block;margin-top:12px;color:#A8B0A5;font-weight:600}
 .wa-tip{position:fixed;right:86px;bottom:104px;z-index:61;background:#121C16;color:#F4F1E8;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:12px 38px 12px 16px;max-width:min(280px,calc(100vw - 110px));box-shadow:0 16px 40px rgba(0,0,0,.5);font-weight:700}
 .wa-tip button{position:absolute;top:6px;right:6px;background:none;border:0;color:#E8C96A;cursor:pointer;padding:4px}.wa-tip svg{width:16px;height:16px}
-.offer{position:fixed;inset:0;z-index:90;background:rgba(5,8,6,.78);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px}
-.offer-card{position:relative;background:#121C16;border:1px solid rgba(212,175,55,.45);border-radius:24px;padding:38px;max-width:520px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.offer-card p{color:#A8B0A5}.offer-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.offer-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.08);border:0;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:#F4F1E8;cursor:pointer}
+.offer{position:fixed;inset:0;z-index:90;background:rgba(5,8,6,.82);backdrop-filter:blur(10px);display:grid;place-items:center;padding:16px;box-sizing:border-box}
+.offer-card{position:relative;background:radial-gradient(circle at top,rgba(212,175,55,.22),#0D1712 58%);border:1px solid rgba(212,175,55,.55);border-radius:22px;padding:26px 24px 24px;width:min(92vw,430px);max-height:92dvh;overflow-y:auto;overflow-x:hidden;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(212,175,55,.12),0 0 42px rgba(212,175,55,.14);box-sizing:border-box;animation:goldBorderGlow 3.2s ease-in-out infinite}
+@keyframes goldBorderGlow{0%,100%{box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(212,175,55,.10),0 0 30px rgba(212,175,55,.12);border-color:rgba(212,175,55,.45)}50%{box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(232,201,106,.28),0 0 54px rgba(212,175,55,.28);border-color:rgba(232,201,106,.85)}}
+.offer-card p{color:#A8B0A5}
+.offer-btns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.offer-btns .btn{width:100%;box-sizing:border-box;justify-content:center;text-align:center}
+.ny-shimmer{position:relative;overflow:hidden}
+.ny-shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%);animation:nyShimmer 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes nyShimmer{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.offer-close{position:absolute;top:12px;right:12px;z-index:3;background:rgba(11,18,14,.55);border:1px solid rgba(212,175,55,.35);border-radius:50%;width:38px;height:38px;display:grid;place-items:center;color:#F4F1E8;cursor:pointer}
+.ny-confetti{position:absolute;top:-12px;border-radius:2px;pointer-events:none;z-index:1;opacity:0;animation:nyFall linear infinite}
+.ny-sparkle{position:absolute;border-radius:50%;pointer-events:none;z-index:1;opacity:0;animation:nySparkle ease-in-out infinite;box-shadow:0 0 10px rgba(232,201,106,.9)}
+@keyframes nyFall{0%{transform:translateY(0) rotate(0deg);opacity:0}12%{opacity:.95}85%{opacity:.75}100%{transform:translateY(560px) rotate(320deg);opacity:0}}
+@keyframes nySparkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.25)}}
+.ny-emblem{display:block;margin:2px auto 4px;width:min(260px,72vw);height:auto;position:relative;z-index:2}
+.ny-count{display:flex;justify-content:center;gap:8px;margin:16px 0 4px;position:relative;z-index:2}
+.ny-count div{background:rgba(18,28,22,.78);border:1px solid rgba(212,175,55,.38);border-radius:12px;min-width:62px;padding:8px 4px 6px;box-sizing:border-box}
+.ny-count b{display:block;font-family:'Playfair Display',serif;font-size:1.45rem;line-height:1;color:#E8C96A}
+.ny-count span{display:block;margin-top:4px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#A8B0A5}
+.ny-pill{display:inline-block;margin:16px 0 4px;padding:9px 16px;border-radius:999px;border:1px solid rgba(212,175,55,.6);background:rgba(212,175,55,.13);color:#E8C96A;font-weight:700;font-size:.9rem;box-shadow:0 0 24px rgba(212,175,55,.22);position:relative;z-index:2}
+.ny-note{font-size:.82rem;margin:14px 0 0}
+.offer-card h2,.offer-card>p{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.offer-card,.ny-shimmer::after{animation:none}.ny-confetti,.ny-sparkle{display:none}}
 @media(max-width:900px){.wa-tip{bottom:112px}}
 
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
@@ -595,9 +614,22 @@ tip.innerHTML='Want a Free Body Scan? Chat with Arpita<button type="button" aria
 tip.querySelector('button').onclick=()=>tip.remove();document.body.appendChild(tip);},4000);
 // offer popup once per session
 function showOffer(){if(document.querySelector('[role="dialog"][aria-label="Video player"]')||document.querySelector('[role="dialog"][aria-label="Personal BMI and health risk report"]')||document.querySelector('[role="dialog"][aria-label="Belly fat risk report"]')||document.querySelector('[role="dialog"][aria-label="Coach Diet Plan Builder"]')||document.querySelector('[role="dialog"][aria-label="Health scan in progress"]'))return;try{if(sessionStorage.getItem('offerShown')||croClicked)return;sessionStorage.setItem('offerShown','1');}catch(e){if(croClicked)return;}
-const o=document.createElement('div');o.className='offer';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Free Body Scan offer');
-o.innerHTML='<div class="offer-card"><button type="button" class="offer-close" aria-label="Close offer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><p class="eyebrow" style="justify-content:center">Tidke Nagar, Nashik · Online Coaching</p><h2 style="font-size:2rem">Claim Your Free Body Scan &amp; First Trial Session</h2><p>No guesswork, no crash diets — get a 10-minute body composition check and a clear plan tailored to your routine.</p><div class="offer-btns"><a class="btn gold" data-track="whatsapp_offer_modal" href="https://wa.me/919049659747?text=Hi%20Arpita,%20I%20would%20like%20to%20claim%20my%20Free%20Body%20Scan%20%26%20Trial%20Session.">Book on WhatsApp</a><a class="btn outline" data-track="call_click" href="tel:+919049659747">Call 090496 59747</a></div></div>';
-const shut=()=>{o.remove();document.removeEventListener('keydown',escO);};
+const o=document.createElement('div');o.className='offer';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','New Year 2027 Special offer');
+const rays=Array.from({length:12},(_,i)=>'<line x1="130" y1="18" x2="130" y2="34" transform="rotate('+(i*30)+' 130 72)"/>').join('');
+o.innerHTML='<div class="offer-card"><button type="button" class="offer-close" aria-label="Close offer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
++'<svg class="ny-emblem" viewBox="0 0 260 150" role="img" aria-label="New Year 2027"><defs><linearGradient id="nyGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E27A"/><stop offset=".55" stop-color="#D4AF37"/><stop offset="1" stop-color="#9A7B24"/></linearGradient></defs><g stroke="rgba(212,175,55,.55)" stroke-width="2" stroke-linecap="round">'+rays+'</g><circle cx="130" cy="72" r="52" fill="rgba(212,175,55,.07)" stroke="rgba(212,175,55,.5)"/><text x="130" y="88" text-anchor="middle" font-family="Playfair Display,serif" font-size="46" font-weight="700" fill="url(#nyGold)" letter-spacing="2">2027</text><rect x="55" y="118" width="150" height="22" rx="11" fill="rgba(212,175,55,.14)" stroke="rgba(212,175,55,.55)"/><text x="130" y="133" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#E8C96A">NEW YEAR · NEW YOU</text></svg>'
++'<h2 style="font-size:1.85rem;margin:8px 0 10px">Claim Your Free Body Scan &amp; First Trial Session</h2><p>Start 2027 stronger &amp; lighter — 10-minute body composition check + simple home-food plan in Tidke Nagar, Nashik or Online.</p>'
++'<div class="ny-count" aria-label="Countdown to New Year 2027"><div><b data-ny="d">--</b><span>Days</span></div><div><b data-ny="h">--</b><span>Hrs</span></div><div><b data-ny="m">--</b><span>Min</span></div><div><b data-ny="s">--</b><span>Sec</span></div></div>'
++'<div class="ny-pill" hidden>New Year 2027 Batch · Limited Seats Open</div>'
++'<div class="offer-btns"><a class="btn gold ny-shimmer" data-track="whatsapp_offer_modal" href="https://wa.me/919049659747?text=Hi%20Arpita,%20I%20saw%20the%20New%20Year%202027%20Offer%20on%20your%20website%20and%20would%20like%20to%20claim%20my%20Free%20Body%20Scan%20%26%20First%20Trial%20Session!">Claim New Year Offer on WhatsApp</a><a class="btn outline" data-track="call_click" href="tel:+919049659747">Call 090496 59747</a></div>'
++'<p class="ny-note">No crash diets · Mon–Sat 7–11 AM &amp; 4–8 PM · Women-Led Studio</p></div>';
+const card=o.querySelector('.offer-card');
+for(let i=0;i<14;i++){const c=document.createElement('span');const spark=i%3===0;c.className=spark?'ny-sparkle':'ny-confetti';const sz=spark?4+(i%3):5+(i%4);c.style.width=sz+'px';c.style.height=(spark?sz:sz+5)+'px';c.style.left=((i*67)%94+3)+'%';if(spark)c.style.top=((i*37)%46+4)+'%';c.style.background=i%2?'rgba(244,241,232,.9)':'rgba(232,201,106,.95)';c.style.animationDuration=(spark?2.4+(i%4)*.5:5.5+(i%5))+'s';c.style.animationDelay=((i*0.43)%3.5)+'s';card.appendChild(c);}
+let countdownTimer=null;
+const nyTarget=Date.parse('2027-01-01T00:00:00+05:30');
+const nyTick=()=>{const diff=nyTarget-Date.now();const countEl=o.querySelector('.ny-count');const pillEl=o.querySelector('.ny-pill');if(diff<=0){if(countEl)countEl.hidden=true;if(pillEl)pillEl.hidden=false;if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}return;}const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);const set=(k,v)=>{const el=o.querySelector('[data-ny="'+k+'"]');if(el)el.textContent=String(v).padStart(2,'0');};set('d',d);set('h',h);set('m',m);set('s',sec);};
+nyTick();if(nyTarget>Date.now())countdownTimer=setInterval(nyTick,1000);
+const shut=()=>{if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}o.remove();document.removeEventListener('keydown',escO);};
 const escO=ev=>{if(ev.key==='Escape')shut();};
 o.querySelector('.offer-close').onclick=shut;o.addEventListener('click',ev=>{if(ev.target===o)shut();});
 document.addEventListener('keydown',escO);document.body.appendChild(o);}
