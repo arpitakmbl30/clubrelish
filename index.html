@@ -1108,7 +1108,7 @@ function openCoach(){
   ['cdName','cdPhone','cdWeight','cdBhakri','cdCustomSabzi','cdNote'].forEach(id=>{
     $(id).addEventListener('input',render);$(id).addEventListener('change',render);});
 
-  function planText(){
+  function buildPlanText(includePlateLink = true){
     const mr=state.lang==='mr',name=$('cdName').value.trim(),w=$('cdWeight').value.trim();
     const bf=bfShake(),sabzi=$('cdCustomSabzi').value.trim()||state.sabzi,L=[];
     L.push(mr?("Namaste"+(name?" "+name:"")+"!"):("Hello"+(name?" "+name:"")+"!"));
@@ -1155,7 +1155,7 @@ function openCoach(){
     }
     const note=$('cdNote').value.trim();
     if(note){L.push("");L.push("*Note:* "+note);}
-    if(state.plateLink){L.push("");L.push("Sample Lunch Plate: "+PLATE_URL);}
+    if(includePlateLink && state.plateLink){L.push("");L.push("Sample Lunch Plate: "+PLATE_URL);}
     if(state.tips){
       L.push("");
       L.push(mr?"*Daily Tips:*":"*Daily Tips:*");
@@ -1185,7 +1185,7 @@ function openCoach(){
       state.bfOverride?x.dataset.v===state.bfOverride:x.dataset.v==='auto'));
     $('cdDnTitle').textContent=state.dinner==="light"?"Light Dinner":state.dinner.replace("+"," + ")+" Shake";
     $('cdDnSub').textContent=state.dinner==="light"?"Halka jevan, coach chya sangnyanusar":shakeText(state.dinner);
-    $('cdPreview').textContent=planText();
+    $('cdPreview').textContent=buildPlanText();
   }
   $('cdPlateImg').src=PLATE_IMG;
   $('cdPlateLink').addEventListener('change',e=>{state.plateLink=e.target.checked;render();});
@@ -1208,7 +1208,7 @@ function openCoach(){
   }
   $('cdSharePlate').addEventListener('click',async()=>{
     const msg=$('cdPlateMsg');msg.textContent='';
-    const plan=planText();
+    const plan=buildPlanText(false);
     /* 1) Copy the full plan first, so it can be pasted as the photo caption */
     await cdCopyText(plan);
     cdToast('Plan copied! Pick WhatsApp & paste in caption if needed.');
@@ -1247,12 +1247,12 @@ function openCoach(){
       $('cdPhone').focus();return null;}
     $('cdMsg').textContent="";return p;}
   $('cdWa').addEventListener('click',()=>{const p=validPhone();if(!p)return;
-    window.open("https://wa.me/91"+p+"?text="+encodeURIComponent(planText()),"_blank");});
+    window.open("https://wa.me/91"+p+"?text="+encodeURIComponent(buildPlanText()),"_blank");});
   $('cdSms').addEventListener('click',()=>{const p=validPhone();if(!p)return;
     const sep=/iPhone|iPad|iPod/i.test(navigator.userAgent)?"&":"?";
-    location.href="sms:+91"+p+sep+"body="+encodeURIComponent(planText());});
+    location.href="sms:+91"+p+sep+"body="+encodeURIComponent(buildPlanText());});
   $('cdCopy').addEventListener('click',async()=>{
-    const t=planText(),btn=$('cdCopy');
+    const t=buildPlanText(),btn=$('cdCopy');
     try{await navigator.clipboard.writeText(t);}
     catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);
       ta.select();document.execCommand('copy');ta.remove();}
