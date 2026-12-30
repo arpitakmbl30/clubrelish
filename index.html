@@ -271,6 +271,22 @@ body{overflow-x:clip}
 .mobile-pills .pill-gold{border-color:rgba(212,175,55,0.45)}
 .mobile-pills .pill.active{color:#D4AF37;border-color:rgba(212,175,55,0.65);background:rgba(212,175,55,0.12)}
 }
+
+/* Health Tools dropdown */
+.ht-trigger{background:none;border:0;padding:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+nav.links .ht-trigger{color:#A8B0A5;font-weight:600}
+nav.links .ht-trigger:hover{color:#E8C96A}
+.mobile-pills button.pill{font-family:inherit}
+.ht-chev{width:14px;height:14px;flex:none;transition:transform .25s ease}
+.ht-trigger[aria-expanded="true"] .ht-chev{transform:rotate(180deg)}
+.ht-menu{position:fixed;z-index:80;min-width:240px;max-width:calc(100vw - 24px);background:rgba(18,28,22,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(212,175,55,.35);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45);padding:8px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.ht-menu.open{opacity:1;transform:none;pointer-events:auto}
+.ht-item{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:11px 12px;font:inherit;color:#F4F1E8;cursor:pointer;box-sizing:border-box}
+.ht-item:hover,.ht-item:focus-visible{background:rgba(212,175,55,.12);outline:none}
+.ht-item svg{width:20px;height:20px;flex:none;color:#D4AF37;margin-top:2px}
+.ht-item b{display:block;font-size:15px;font-weight:700;line-height:1.3}
+.ht-item span{display:block;font-size:12.5px;color:#A8B0A5;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.ht-menu,.ht-chev{transition:none}}
 .scroll-jump{position:fixed;left:20px;bottom:24px;z-index:54;width:42px;height:42px;border-radius:50%;background:rgba(18,28,22,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(212,175,55,.42);color:#D4AF37;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .25s,background .25s,transform .25s}
 .scroll-jump:hover,.scroll-jump:active{background:rgba(212,175,55,.16);transform:scale(1.06)}
 .scroll-jump svg{width:18px;height:18px;transition:transform .35s}
@@ -280,8 +296,8 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.scroll-jump,.scroll-jump svg{transition:none}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#top" aria-label="Fit Treat with Arpita home"><span class="emblem">F</span>FIT TREAT WITH ARPITA</a>
-<nav class="links" aria-label="Main"><a href="#programs">Programs</a><a href="#results">Results</a><a href="#plans">Plans</a><a href="#bmi">Health Tools</a><a href="blog.html">Blog</a><a href="#visit">Visit</a></nav>
-<a class="btn gold" href="#booking">Book Free Scan</a></div><nav class="mobile-pills" aria-label="Quick jump"><a class="pill pill-gold" href="#bmi">Health Tools</a><a class="pill" href="#results">Results</a><a class="pill" href="#plans">Plans</a><a class="pill" href="#programs">Programs</a><a class="pill" href="blog.html">Blog</a><a class="pill" href="#visit">Visit</a></nav></header>
+<nav class="links" aria-label="Main"><a href="#programs">Programs</a><a href="#results">Results</a><a href="#plans">Plans</a><button type="button" class="ht-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="htMenu">Health Tools <svg class="ht-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><a href="blog.html">Blog</a><a href="#visit">Visit</a></nav>
+<a class="btn gold" href="#booking">Book Free Scan</a></div><nav class="mobile-pills" aria-label="Quick jump"><button type="button" class="pill pill-gold ht-trigger" data-target="bmi" aria-haspopup="true" aria-expanded="false" aria-controls="htMenu">Health Tools <svg class="ht-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><a class="pill" href="#results">Results</a><a class="pill" href="#plans">Plans</a><a class="pill" href="#programs">Programs</a><a class="pill" href="blog.html">Blog</a><a class="pill" href="#visit">Visit</a></nav></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div>
 <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 9.3 17 14 18.5 21 12 17.5 5.5 21 7 14 2 9.3 9 9"/></svg>4.9 Google Rated · 111+ Reviews · Tidke Nagar, Nashik</span>
@@ -1046,7 +1062,7 @@ check.addEventListener('click',function(){
 })();
 </script>
 <script>
-(function(){var pills=document.querySelectorAll('.mobile-pills .pill[href^="#"]');if(!pills.length||!('IntersectionObserver' in window))return;var map={};pills.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){pills.forEach(function(a){a.classList.remove('active');});var a=map[e.target.id];if(a)a.classList.add('active');}});},{rootMargin:'-118px 0px -55% 0px'});Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});})();
+(function(){var pills=document.querySelectorAll('.mobile-pills .pill[href^="#"],.mobile-pills .pill[data-target]');if(!pills.length||!('IntersectionObserver' in window))return;var map={};pills.forEach(function(a){map[a.getAttribute('data-target')||a.getAttribute('href').slice(1)]=a;});var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){pills.forEach(function(a){a.classList.remove('active');});var a=map[e.target.id];if(a)a.classList.add('active');}});},{rootMargin:'-118px 0px -55% 0px'});Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});})();
 </script>
 
 <script>
@@ -1474,5 +1490,63 @@ function update(){var max=document.documentElement.scrollHeight-window.innerHeig
 btn.addEventListener('click',function(){var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:up?0:document.documentElement.scrollHeight,behavior:reduce?'auto':'smooth'});});
 window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});
 new MutationObserver(update).observe(document.body,{childList:true,subtree:true});update();})();
+</script>
+<div class="ht-menu" id="htMenu" role="menu" aria-label="Health Tools" hidden>
+<button type="button" class="ht-item" role="menuitem" data-tool="tab-bmi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M3 13l2-6 2 6a3.5 3.5 0 0 1-4 0Zm14 0 2-6 2 6a3.5 3.5 0 0 1-4 0ZM8 21h8"/></svg><span style="margin:0"><b>BMI &amp; Health Risk Check</b><span>WHO &amp; ICMR-NIN guidelines</span></span></button>
+<button type="button" class="ht-item" role="menuitem" data-tool="tab-belly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg><span style="margin:0"><b>Belly Fat Risk Check</b><span>Waist-to-Height Ratio check</span></span></button>
+</div>
+<script>
+/* Health Tools dropdown (desktop + mobile fixed popover) */
+(function(){
+ var menu=document.getElementById('htMenu');
+ var triggers=[].slice.call(document.querySelectorAll('.ht-trigger'));
+ if(!menu||!triggers.length)return;
+ var openTrigger=null;
+ function reduced(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+ function position(){
+  if(!openTrigger)return;
+  var r=openTrigger.getBoundingClientRect();
+  menu.style.top=(r.bottom+8)+'px';
+  var w=menu.offsetWidth;
+  var left=Math.min(Math.max(12,r.left),Math.max(12,window.innerWidth-w-12));
+  menu.style.left=left+'px';
+ }
+ function close(focus){
+  if(!openTrigger)return;
+  var t=openTrigger;openTrigger=null;
+  menu.classList.remove('open');menu.hidden=true;
+  triggers.forEach(function(x){x.setAttribute('aria-expanded','false');});
+  if(focus)t.focus();
+ }
+ function open(t){
+  openTrigger=t;menu.hidden=false;position();
+  requestAnimationFrame(function(){menu.classList.add('open');});
+  triggers.forEach(function(x){x.setAttribute('aria-expanded',x===t?'true':'false');});
+ }
+ triggers.forEach(function(t){
+  t.addEventListener('click',function(e){e.stopPropagation();if(openTrigger===t)close(false);else open(t);});
+ });
+ document.addEventListener('click',function(e){if(openTrigger&&!menu.contains(e.target))close(false);});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&openTrigger)close(true);});
+ window.addEventListener('resize',position);
+ function go(tabId){
+  var tab=document.getElementById(tabId);if(tab)tab.click();
+  var sec=document.getElementById('bmi');
+  if(sec)sec.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});
+  try{history.replaceState(null,'',tabId==='tab-belly'?'#belly-fat':'#bmi');}catch(e){}
+ }
+ menu.querySelectorAll('.ht-item').forEach(function(item){
+  item.addEventListener('click',function(){var id=item.getAttribute('data-tool');close(false);go(id);});
+ });
+ function deeplink(){
+  if(window.location.hash==='#belly-fat'){
+   var tab=document.getElementById('tab-belly');if(tab)tab.click();
+   var sec=document.getElementById('bmi');
+   if(sec)setTimeout(function(){sec.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});},60);
+  }
+ }
+ window.addEventListener('hashchange',deeplink);
+ deeplink();
+})();
 </script>
 </body></html>
