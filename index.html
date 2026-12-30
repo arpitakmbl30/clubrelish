@@ -113,7 +113,7 @@ body{overflow-x:clip}
 .vm-arrow.next{right:max(14px,calc(50% - min(46vw,210px) - 62px))}
 .vm-hint{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(11,18,14,.78);color:#F4F1E8;border:1px solid rgba(212,175,55,.45);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .5s;white-space:nowrap}
 @media (hover:none),(max-width:768px){.vm-arrow{display:none}}
-#bmi{scroll-margin-top:90px}.bmi-glow{box-shadow:0 0 0 2px #D4AF37,0 0 28px rgba(212,175,55,.45)!important;transition:box-shadow .6s}
+#bmi{scroll-margin-top:118px}.bmi-glow{box-shadow:0 0 0 2px #D4AF37,0 0 28px rgba(212,175,55,.45)!important;transition:box-shadow .6s}
 
 /* BMI report modal */
 #panel-bmi input,#panel-bmi select{font-size:16px}
@@ -198,10 +198,21 @@ body{overflow-x:clip}
 .belly-scale-cuts{font-size:.72rem;font-weight:500;margin-top:2px;color:#8b958a}
 .belly-waist-card{margin:18px 0;padding:16px 18px;border:1px solid rgba(212,175,55,.3);border-radius:16px;background:#0B120E}
 .belly-waist-card h4{margin:0 0 8px}
+
+/* Mobile quick-jump pill strip */
+#programs,#results,#plans,#bmi,#booking,#visit{scroll-margin-top:118px}
+.mobile-pills{display:none}
+@media (max-width:900px){
+.mobile-pills{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px 16px 10px}
+.mobile-pills::-webkit-scrollbar{display:none}
+.mobile-pills .pill{flex-shrink:0;white-space:nowrap;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,0.05);border:1px solid rgba(244,241,232,0.12);color:#F4F1E8;text-decoration:none}
+.mobile-pills .pill-gold{border-color:rgba(212,175,55,0.45)}
+.mobile-pills .pill.active{color:#D4AF37;border-color:rgba(212,175,55,0.65);background:rgba(212,175,55,0.12)}
+}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#top" aria-label="Fit Treat with Arpita home"><span class="emblem">F</span>FIT TREAT WITH ARPITA</a>
-<nav class="links" aria-label="Main"><a href="#programs">Programs</a><a href="#results">Results</a><a href="#plans">Plans</a><a href="#bmi">BMI Check</a><a href="#visit">Visit</a></nav>
-<a class="btn gold" href="#booking">Book Free Scan</a></div></header>
+<nav class="links" aria-label="Main"><a href="#programs">Programs</a><a href="#results">Results</a><a href="#plans">Plans</a><a href="#bmi">Health Tools</a><a href="blog.html">Blog</a><a href="#visit">Visit</a></nav>
+<a class="btn gold" href="#booking">Book Free Scan</a></div><nav class="mobile-pills" aria-label="Quick jump"><a class="pill pill-gold" href="#bmi">Health Tools</a><a class="pill" href="#results">Results</a><a class="pill" href="#plans">Plans</a><a class="pill" href="#programs">Programs</a><a class="pill" href="blog.html">Blog</a><a class="pill" href="#visit">Visit</a></nav></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div>
 <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 9.3 17 14 18.5 21 12 17.5 5.5 21 7 14 2 9.3 9 9"/></svg>4.9 Google Rated · 111+ Reviews · Tidke Nagar, Nashik</span>
@@ -832,5 +843,8 @@ check.addEventListener('click',function(){
    openReport(wCm/hCm,hCm,wCm);
  });
 })();
+</script>
+<script>
+(function(){var pills=document.querySelectorAll('.mobile-pills .pill[href^="#"]');if(!pills.length||!('IntersectionObserver' in window))return;var map={};pills.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){pills.forEach(function(a){a.classList.remove('active');});var a=map[e.target.id];if(a)a.classList.add('active');}});},{rootMargin:'-118px 0px -55% 0px'});Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});})();
 </script>
 </body></html>
