@@ -914,6 +914,7 @@ css.textContent=`
 .cd-gold{background:linear-gradient(135deg,#D4AF37,#E8C96A);color:#141a10;border:1px solid #D4AF37}
 .cd-outline{background:transparent;border:1px solid rgba(212,175,55,.55);color:#D4AF37}
 .cd-subtle{background:rgba(255,255,255,.05);border:1px solid rgba(244,241,232,.16);color:#F4F1E8}
+.cd-wa-note{color:#A8B0A5;font-size:13px;text-align:center;margin-top:6px}
 .cd-plate{width:100%;height:auto;border-radius:14px;border:1px solid rgba(212,175,55,.25);display:block;margin-top:10px}
 .cd-check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;font-weight:600;cursor:pointer}
 .cd-check input{width:22px;height:22px;accent-color:#D4AF37;flex-shrink:0}
@@ -935,7 +936,7 @@ function openCoach(){
   if(document.querySelector('[aria-label="Coach Diet Plan Builder"][role="dialog"]'))return;
   const prevOverflow=document.body.style.overflow;
   const prevFocus=document.activeElement;
-  const state={lang:"mr",bfOverride:null,dinner:"3+3",ghee:true,sabzi:"Any Seasonal Sabzi (कुठलीही घरातली भाजी)",tips:true,plateLink:true,
+  const state={lang:"mr",bfOverride:null,dinner:"3+3",ghee:true,sabzi:"Any Seasonal Sabzi (कुठलीही घरातली भाजी)",tips:true,plateLink:false,
     salad:new Set(SALAD),main:new Set(["dal","rice"]),sides:new Set(SIDES)};
   const ov=document.createElement('div');
   ov.className='cd-overlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
@@ -1007,8 +1008,8 @@ function openCoach(){
       </section>
       <section class="cd-card"><h3>Sample Lunch Plate</h3>
         <img class="cd-plate" id="cdPlateImg" alt="Balanced lunch plate: salad plate, bhakri with ghee, sabzi, liquid dal, rice, chutney, pickle, papad and small sweet">
-        <button type="button" class="cd-act cd-outline" id="cdSharePlate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Send Photo + Plan (WhatsApp)</button>
-        <label class="cd-check"><input type="checkbox" id="cdPlateLink" checked> Include Plate Photo Link in Message</label>
+
+        <label class="cd-check"><input type="checkbox" id="cdPlateLink"> Include Plate Photo Link in Message</label>
         <label class="cd-check"><input type="checkbox" id="cdTips" checked> Include Daily Tips</label>
         <div class="cd-msg" id="cdPlateMsg" role="alert"></div>
       </section>
@@ -1024,7 +1025,9 @@ function openCoach(){
       </section>
       <section class="cd-card"><h3>Message Preview</h3>
         <div class="cd-preview" id="cdPreview"></div>
-        <button type="button" class="cd-act cd-gold" id="cdWa">Send on WhatsApp</button>
+        <button type="button" class="cd-act cd-gold" id="cdSharePlate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Send Photo + Plan (WhatsApp)</button>
+        <button type="button" class="cd-act cd-outline" id="cdWa">Send on WhatsApp (Text Only)</button>
+        <div class="cd-wa-note">(Text only — WhatsApp links cannot attach images)</div>
         <button type="button" class="cd-act cd-outline" id="cdSms">Send via SMS / Text</button>
         <button type="button" class="cd-act cd-subtle" id="cdCopy">Copy Diet Plan</button>
         <div class="cd-msg" id="cdMsg" role="alert"></div>
@@ -1138,18 +1141,19 @@ function openCoach(){
     if(wt&&!isNaN(wt)){
       const liters=Math.max(2.0,Math.min(4.5,+(wt*0.035).toFixed(1)));
       const glasses=Math.round(liters/0.25);
+      const mG=Math.round(glasses*0.35),aG=Math.round(glasses*0.40),eG=Math.max(1,glasses-mG-aG);
       L.push("");
       L.push(mr?("*Pani Plan:* Divasbhar sumare "+liters.toFixed(1)+" litre (~"+glasses+" glass)")
                :("*Water Plan:* About "+liters.toFixed(1)+" litres/day (~"+glasses+" glasses)"));
       if(mr){
-        L.push("• Sakali: 3–4 glass (uthlyavar ani breakfast aadhi)");
-        L.push("• Dupari: 4–5 glass (jevan aadhi ani duparnantar)");
-        L.push("• Sandhyakali: 2–3 glass (ratri 8 paryant halu halu)");
+        L.push("• Sakali: "+mG+" glass (uthlyavar ani breakfast aadhi)");
+        L.push("• Dupari: "+aG+" glass (jevan aadhi ani duparnantar)");
+        L.push("• Sandhyakali: "+eG+" glass (ratri 8 paryant halu halu)");
         L.push("• दुपारच्या जेवणानंतर लगेच पाणी पिऊ नका — 30–45 मिनिटे थांबा!");
       }else{
-        L.push("• Morning: 3–4 glasses (on waking & before breakfast)");
-        L.push("• Afternoon: 4–5 glasses (before lunch & mid-afternoon)");
-        L.push("• Evening: 2–3 glasses (sip slowly till 8 PM)");
+        L.push("• Morning: "+mG+" glasses (on waking & before breakfast)");
+        L.push("• Afternoon: "+aG+" glasses (before lunch & mid-afternoon)");
+        L.push("• Evening: "+eG+" glasses (sip slowly till 8 PM)");
         L.push("• Do NOT drink water right after lunch — wait 30–45 minutes!");
       }
     }
@@ -1163,12 +1167,10 @@ function openCoach(){
         L.push("• Plate 1 salad aadhi kha, halu halu chava.");
         L.push("• Jevanachi vel fix theva, bahercha talela/god snack talava.");
         L.push("• 7–8 taas zop + roj 30 min walk/workout.");
-        L.push("• Consistent raha — result nakki yeto!");
       }else{
         L.push("• Eat Plate 1 salad first, chew slowly.");
         L.push("• Try to fix meal times & avoid outside fried/sweet snacks.");
         L.push("• Sleep 7–8 hrs + 30 min daily walk/workout.");
-        L.push("• Stay consistent — results always follow!");
       }
     }
     L.push("");
