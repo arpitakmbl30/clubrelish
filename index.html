@@ -1489,51 +1489,51 @@ function openCoach(){
     const mr=state.lang==='mr',name=$('cdName').value.trim(),w=$('cdWeight').value.trim();
     const bf=bfShake(),sabzi=$('cdCustomSabzi').value.trim()||state.sabzi,L=[];
     L.push(mr?("Namaste"+(name?" "+name:"")+"!"):("Hello"+(name?" "+name:"")+"!"));
-    L.push("*Fit Treat with Arpita — "+(mr?"Tumcha Diet Plan":"Your Diet Plan")+"*");
+    L.push("*Fit Treat with Arpita — Diet Plan*");
     if(w)L.push("Weight: "+w+" kg");
     L.push("");
-    L.push(mr?"*Sakalcha Breakfast:*":"*Breakfast:*");
+    L.push("*Breakfast:*");
     L.push(bf==="club"?"• Breakfast at Club (Fit Treat with Arpita, Tidke Nagar)"
-      :bf?("• "+bf.replace("+"," + ")+" Shake ("+shakeText(bf,state.breakfastShakeMate,mr)+")")
+      :bf?("• "+shakeText(bf,state.breakfastShakeMate,mr))
             :(mr?"• Weight nusar shake coach sangtil":"• Shake as advised by your coach"));
     L.push("");
-    L.push(mr?"*Duparcha Jevan:*":"*Lunch:*");
-    const SALAD_SHORT=mr?["Gajar","Kakdi","Tomato","Beet","Mula/Kobi (seasonal)"]:["Carrot","Cucumber","Tomato","Beetroot","Radish/Cabbage (seasonal)"];
+    L.push("*Lunch:*");
+    const SALAD_SHORT=mr?["Gajar","Kakdi","Tomato","Beet","Mula/Kobi"]:["Carrot","Cucumber","Tomato","Beetroot","Radish/Cabbage"];
     const salad=SALAD.map((s,i)=>state.salad.has(s)?SALAD_SHORT[i]:null).filter(Boolean);
-    if(salad.length)L.push("• Plate 1: "+salad.join(", "));
-    const sabziShort=sabzi.startsWith("Any Seasonal")?(mr?"Kuthlihi gharatli bhaji":"Any Seasonal Sabzi"):sabzi+" Sabzi";
-    const main=["1 "+$('cdBhakri').value.split(" (")[0]+(state.ghee?(mr?" (tupasah)":" (with ghee)"):""),sabziShort];
-    if(state.main.has("dal"))main.push(mr?"1 vati liquid dal (Moong/Toor/Masoor/Mix)":"1 bowl liquid dal (Moong/Toor/Masoor/Mix)");
+    if(salad.length)L.push("• Salad: "+salad.join(", "));
+    const sabziShort=sabzi.startsWith("Any Seasonal")?(mr?"Kuthlihi bhaji":"Any sabzi"):sabzi+" Sabzi";
+    const main=["1 "+$('cdBhakri').value.split(" (")[0]+(state.ghee?(mr?" + tup":" + ghee"):""),sabziShort];
+    if(state.main.has("dal"))main.push(mr?"1 vati dal (Moong/Toor/Masoor/Mix)":"1 bowl dal (Moong/Toor/Masoor/Mix)");
     if(state.main.has("rice"))main.push(mr?"1 vati portion rice":"1 bowl portion rice");
-    L.push("• Main: "+main.join(", "));
-    const SIDES_SHORT=mr?["Chatni","Loncha","Papad","Choti god vastu"]:["Chutney","Pickle","Papad","Small Sweet"];
+    L.push("• "+main.join(", "));
+    const SIDES_SHORT=mr?["Chatni","Loncha","Papad","God vastu"]:["Chutney","Pickle","Papad","Small Sweet"];
     const sides=SIDES.map((s,i)=>state.sides.has(s)?SIDES_SHORT[i]:null).filter(Boolean);
-    if(sides.length)L.push("• "+(mr?"Sobat: ":"Sides: ")+sides.join(", "));
+    if(sides.length)L.push("• "+sides.join(", "));
     const snack=SNACK.filter(t=>state.snack.has(t));
     if(snack.length){
       L.push("");
-      L.push(mr?"*Sandhyakalcha Snack (4–6 PM, bhuk asel tar any 1):*":"*Evening Snack (4–6 PM, if hungry — any 1):*");
+      L.push(mr?"*Sandhyakal Snack (4–6 PM, bhuk asel tar 1):*":"*Evening Snack (4–6 PM, if hungry — any 1):*");
       L.push("• "+snack.map(t=>SNACK_OUT[t]).join(" / "));
     }
     L.push("");
-    L.push(mr?"*Ratri Dinner:*":"*Dinner:*");
+    L.push("*Dinner:*");
     L.push(state.dinner==="light"
       ?(mr?"• Light Dinner (coach sangtil tase)":"• Light Dinner (as advised by your coach)")
-      :("• "+state.dinner.replace("+"," + ")+" Shake ("+shakeText(state.dinner,state.dinnerShakeMate,mr)+")"));
+      :("• "+shakeText(state.dinner,state.dinnerShakeMate,mr)));
     const wt=parseFloat(w);
     if(wt&&!isNaN(wt)){
       const liters=Math.max(2.0,Math.min(4.5,+(wt*0.035).toFixed(1)));
       const glasses=Math.round(liters/0.25);
       const mG=Math.round(glasses*0.35),aG=Math.round(glasses*0.40),eG=Math.max(1,glasses-mG-aG);
       L.push("");
-      L.push(mr?("*Pani:* "+liters.toFixed(1)+" litre/divas (~"+glasses+" glass)")
+      L.push(mr?("*Pani:* "+liters.toFixed(1)+" litre (~"+glasses+" glass)")
                :("*Water:* "+liters.toFixed(1)+" L/day (~"+glasses+" glasses)"));
       if(mr){
-        L.push("• Sakali "+mG+" · Dupari "+aG+" · Sandhyakali "+eG+" glass (ratri 8 paryant halu)");
-        L.push("• दुपारच्या जेवणानंतर लगेच पाणी पिऊ नका — 30–45 मिनिटे थांबा!");
+        L.push("• Sakali "+mG+" · Dupari "+aG+" · Sandhyakali "+eG+" glass, ratri 8 paryant");
+        L.push("• जेवणानंतर 30–45 मिनिटे पाणी नको!");
       }else{
-        L.push("• Morning "+mG+" · Afternoon "+aG+" · Evening "+eG+" glasses (sip till 8 PM)");
-        L.push("• No water right after lunch — wait 30–45 min!");
+        L.push("• Morning "+mG+" · Afternoon "+aG+" · Evening "+eG+", sip till 8 PM");
+        L.push("• No water 30–45 min after lunch!");
       }
     }
     const note=$('cdNote').value.trim();
@@ -1543,11 +1543,11 @@ function openCoach(){
       L.push("");
       L.push(mr?"*Daily Tips:*":"*Daily Tips:*");
       if(mr){
-        L.push("• Salad aadhi, halu chava. Jevan vel fix; talela/god snack talava.");
+        L.push("• Salad aadhi, halu chava; vel fix, talela/god talava.");
         L.push("• 7–8 taas zop + roj 30 min walk/workout.");
         L.push("• Cook meals & sabzi with less oil & less salt (कमी तेल व कमी मीठ).");
       }else{
-        L.push("• Salad first, chew slowly. Fix meal times; avoid fried/sweet snacks.");
+        L.push("• Salad first, chew slowly; fix times, avoid fried/sweet.");
         L.push("• Sleep 7–8 hrs + 30 min walk/workout daily.");
         L.push("• Cook meals & sabzi with less oil & less salt (कमी तेल व कमी मीठ).");
       }
