@@ -1279,7 +1279,7 @@ const PLATE_IMG="assets/home/plate.webp";
 const PLATE_URL="https://arpitakmbl30.github.io/clubrelish/lunch-plate.html";
 const SIDES=["Chutney (चटणी)","Pickle (लोणचं)","Papad (पापड)","Small Sweet Item (छोटी गोड वस्तू)"];
 const SNACK=["1 bowl Roasted Chana / Phutane (50–100 g)","1 Fruit — Guava (Peru)","1 glass Taak (Buttermilk) + 1 scoop Protein Powder","2 Boiled Eggs","1 plate Salad"];
-const SNACK_OUT={"1 bowl Roasted Chana / Phutane (50–100 g)":"1 bowl Roasted Chana / Phutane (50–100 g · फुटाणे)","1 Fruit — Guava (Peru)":"1 Fruit — Guava (Peru / पेरू)","1 glass Taak (Buttermilk) + 1 scoop Protein Powder":"1 glass Taak (ताक) + 1 scoop Protein Powder","2 Boiled Eggs":"2 Boiled Eggs","1 plate Salad":"1 plate Salad"};
+const SNACK_OUT={"1 bowl Roasted Chana / Phutane (50–100 g)":"Phutane 50–100g","1 Fruit — Guava (Peru)":"1 Peru","1 glass Taak (Buttermilk) + 1 scoop Protein Powder":"Taak + 1 scoop Protein","2 Boiled Eggs":"2 Boiled Eggs","1 plate Salad":"1 Salad plate"};
 
 function openCoach(){
   if(document.querySelector('[aria-label="Coach Diet Plan Builder"][role="dialog"]'))return;
@@ -1512,8 +1512,8 @@ function openCoach(){
     const snack=SNACK.filter(t=>state.snack.has(t));
     if(snack.length){
       L.push("");
-      L.push(mr?"*Sandhyakalcha Snack (4–6 PM, bhuk asel tar fakt 1):*":"*Evening Snack (4–6 PM, if hungry — choose any 1):*");
-      snack.forEach((t,i)=>L.push("• "+(i?"OR ":"")+SNACK_OUT[t]));
+      L.push(mr?"*Sandhyakalcha Snack (4–6 PM, bhuk asel tar any 1):*":"*Evening Snack (4–6 PM, if hungry — any 1):*");
+      L.push("• "+snack.map(t=>SNACK_OUT[t]).join(" / "));
     }
     L.push("");
     L.push(mr?"*Ratri Dinner:*":"*Dinner:*");
