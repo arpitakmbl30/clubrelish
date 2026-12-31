@@ -1292,9 +1292,9 @@ function openCoach(){
     <div id="cdBuilder" hidden>
       <section class="cd-card"><h3>Student</h3>
         <label class="cd-lbl" for="cdName">Student Name</label>
-        <input id="cdName" type="text" placeholder="e.g. Priya" autocomplete="off">
+        <input id="cdName" type="text" placeholder="e.g. Priya" autocomplete="off" enterkeyhint="next">
         <label class="cd-lbl" for="cdWeight">Current Weight (kg)</label>
-        <input id="cdWeight" type="number" inputmode="decimal" min="25" max="250" step="0.1" placeholder="e.g. 72">
+        <input id="cdWeight" type="number" inputmode="decimal" min="25" max="250" step="0.1" placeholder="e.g. 72" enterkeyhint="done">
         <label class="cd-lbl">Language</label>
         <div class="cd-pills" id="cdLang">
           <button type="button" class="cd-pill on" data-v="mr">Marathi / Hinglish</button>
@@ -1406,7 +1406,7 @@ function openCoach(){
   function showBuilder(){
     $('cdPinView').hidden=true;$('cdBuilder').hidden=false;$('cdLock').hidden=false;
     $('cdTitle').textContent='Diet Plan Builder';render();
-    const n=$('cdName');if(n)n.focus();
+    setTimeout(()=>{const n=$('cdName');if(n&&document.body.contains(n))n.focus();},100);
   }
   async function tryUnlock(){
     const val=$('cdPin').value.trim();
@@ -1460,6 +1460,9 @@ function openCoach(){
     $('cdGhee').classList.toggle('on',state.ghee);render();});
   ['cdName','cdWeight','cdBhakri','cdCustomSabzi','cdNote'].forEach(id=>{
     $(id).addEventListener('input',render);$(id).addEventListener('change',render);});
+  (function(){const n=$('cdName');if(!n||n.dataset.enterJump)return;n.dataset.enterJump='1';
+    n.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
+      const w=$('cdWeight');if(w){w.focus();if(w.value)w.select();}});})();
 
   function buildPlanText(includePlateLink = true){
     const mr=state.lang==='mr',name=$('cdName').value.trim(),w=$('cdWeight').value.trim();
