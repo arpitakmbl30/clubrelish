@@ -833,7 +833,7 @@ window.addEventListener('scroll', () => {
 const WELCOME_VIDEO_URL = "";
 (function(){
  const tabs=[...document.querySelectorAll('[role="tab"]')];
- function select(tab,focus){tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});if(focus)tab.focus();}
+ function select(tab,focus){tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});const TAB_TO_HASH={'tab-bmi':'#bmi','tab-belly':'#belly-fat','tab-protein':'#protein','tab-water':'#water','tab-calorie':'#calorie-check','tab-goal':'#goal-timeline'};if(TAB_TO_HASH[tab.id]){try{window.history.replaceState(null,'',TAB_TO_HASH[tab.id]);}catch(e){}}if(focus)tab.focus();}
  tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(tab,false));
  tab.addEventListener('keydown',e=>{let n=null;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==null){e.preventDefault();select(tabs[n],true);}});});
  // protein
@@ -888,11 +888,6 @@ const WELCOME_VIDEO_URL = "";
  if(siteMore&&navigator.share){siteMore.hidden=false;siteMore.addEventListener('click',function(){navigator.share({title:'Fit Treat with Arpita',text:siteMsg(),url:siteUrl}).catch(function(){});});}
  var footerShare=document.getElementById('footerShare');
  if(footerShare&&navigator.share){footerShare.addEventListener('click',function(e){e.preventDefault();navigator.share({title:'Fit Treat with Arpita',text:siteMsg(),url:siteUrl}).catch(function(){});});}
- if(window.location.hash==='#bmi'){
-   var tab=document.getElementById('tab-bmi'); if(tab)tab.click();
-   var card=document.getElementById('panel-bmi');
-   if(card){card.classList.add('bmi-glow');setTimeout(function(){card.classList.remove('bmi-glow');},2600);}
- }
 })();
 </script>
 
@@ -1742,21 +1737,52 @@ new MutationObserver(update).observe(document.body,{childList:true,subtree:true}
   var tab=document.getElementById(tabId);if(tab)tab.click();
   var sec=document.getElementById('bmi');
   if(sec)sec.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});
-  try{history.replaceState(null,'',tabId==='tab-belly'?'#belly-fat':tabId==='tab-calorie'?'#calorie-check':tabId==='tab-goal'?'#goal-timeline':'#bmi');}catch(e){}
+  try{history.replaceState(null,'',TAB_TO_HASH[tabId]||'#bmi');}catch(e){}
  }
  menu.querySelectorAll('.ht-item').forEach(function(item){
   item.addEventListener('click',function(){var id=item.getAttribute('data-tool');close(false);go(id);});
  });
- function deeplink(){
-  var hashTabs={'#belly-fat':'tab-belly','#calorie-check':'tab-calorie','#goal-timeline':'tab-goal'};
-  if(hashTabs[window.location.hash]){
-   var tab=document.getElementById(hashTabs[window.location.hash]);if(tab)tab.click();
-   var sec=document.getElementById('bmi');
-   if(sec)setTimeout(function(){sec.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});},60);
+ const HASH_TO_TAB = {
+  '#bmi': 'tab-bmi',
+  '#belly-fat': 'tab-belly',
+  '#protein': 'tab-protein',
+  '#water': 'tab-water',
+  '#calorie-check': 'tab-calorie',
+  '#goal-timeline': 'tab-goal'
+ };
+ const TAB_TO_HASH = {
+  'tab-bmi': '#bmi',
+  'tab-belly': '#belly-fat',
+  'tab-protein': '#protein',
+  'tab-water': '#water',
+  'tab-calorie': '#calorie-check',
+  'tab-goal': '#goal-timeline'
+ };
+
+ function handleToolDeepLink() {
+  const h = (window.location.hash || '').toLowerCase();
+  if (h === '#diet-quiz') {
+   const dq = document.getElementById('diet-quiz');
+   if (dq) setTimeout(() => dq.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+   return;
   }
+  const tabId = HASH_TO_TAB[h];
+  if (!tabId) return;
+  const tabBtn = document.getElementById(tabId);
+  const bmiSec = document.getElementById('bmi');
+  if (tabBtn) tabBtn.click();
+  if (h === '#bmi') {
+   const panel = document.getElementById('panel-bmi');
+   if (panel) {
+    panel.classList.add('bmi-glow');
+    setTimeout(() => panel.classList.remove('bmi-glow'), 2600);
+   }
+  }
+  if (bmiSec) setTimeout(() => bmiSec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
  }
- window.addEventListener('hashchange',deeplink);
- deeplink();
+
+ window.addEventListener('hashchange', handleToolDeepLink);
+ handleToolDeepLink();
 })();
 </script>
 
