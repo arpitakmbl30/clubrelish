@@ -1349,6 +1349,7 @@ function openCoach(){
         <div class="cd-pills" id="cdLang">
           <button type="button" class="cd-pill on" data-v="mr">Marathi / Hinglish</button>
           <button type="button" class="cd-pill" data-v="en">English</button>
+          <button type="button" class="cd-pill" data-v="hi">Hindi</button>
         </div>
       </section>
       <section class="cd-card"><h3>Breakfast Shake</h3>
@@ -1588,6 +1589,20 @@ function openCoach(){
     }
     L.push("");
     L.push(mr?"Consistent raha, result nakki yeil! — Arpita, Certified Nutritionist & Dietitian":"Stay consistent, results will follow! — Arpita, Certified Nutritionist & Dietitian");
+    L.push("");
+    if(state.lang==="hi"){
+      L.push("🌐 अधिक जानकारी और फ्री हेल्थ टूल्स (BMI, Belly Fat, Calorie Check, Water/Protein Calculator) के लिए हमारी वेबसाइट देखें:");
+      L.push("https://arpitakmbl30.github.io/clubrelish/");
+      L.push("(इसे अपने परिवार और दोस्तों के साथ भी ज़रूर शेयर करें! 😊)");
+    }else if(mr){
+      L.push("🌐 अधिक माहितीसाठी व फ्री हेल्थ टूल्ससाठी (BMI, Belly Fat, Calorie Check, Water/Protein Calculator) आमच्या वेबसाइटला भेट द्या:");
+      L.push("https://arpitakmbl30.github.io/clubrelish/");
+      L.push("(कुटुंबीयांसोबत व मित्रमैत्रिणींसोबतही नक्की शेअर करा! 😊)");
+    }else{
+      L.push("🌐 For more details & free health tools (BMI, Belly Fat, Calorie Check, Water/Protein Calculator), visit our website:");
+      L.push("https://arpitakmbl30.github.io/clubrelish/");
+      L.push("(Feel free to share these free tools with your family & friends too! 😊)");
+    }
     return L.join("\n");
   }
   function render(){
