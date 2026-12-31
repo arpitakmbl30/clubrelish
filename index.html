@@ -1313,7 +1313,7 @@ const PLATE_IMG="assets/home/plate.webp";
 const PLATE_URL="https://arpitakmbl30.github.io/clubrelish/lunch-plate.html";
 const SIDES=["Chutney (चटणी)","Pickle (लोणचं)","Papad (पापड)","Small Sweet Item (छोटी गोड वस्तू)"];
 const SNACK=["1 bowl Roasted Chana / Phutane (50–100 g)","1 Fruit — Guava (Peru)","1 glass Taak (Buttermilk) + 1 scoop Protein Powder","2 Boiled Eggs","1 plate Salad"];
-const SNACK_OUT={"1 bowl Roasted Chana / Phutane (50–100 g)":"Phutane 50–100g","1 Fruit — Guava (Peru)":"1 Peru","1 glass Taak (Buttermilk) + 1 scoop Protein Powder":"Taak + 1 scoop Protein","2 Boiled Eggs":"2 Boiled Eggs","1 plate Salad":"1 Salad plate"};
+const SNACK_OUT={"1 bowl Roasted Chana / Phutane (50–100 g)":"Phutane 50–100g","1 Fruit — Guava (Peru)":"1 Peru","1 glass Taak (Buttermilk) + 1 scoop Protein Powder":"Taak + 1 scoop Protein","2 Boiled Eggs":"2 Boiled Eggs","1 plate Salad":"Salad plate"};
 
 function openCoach(){
   if(document.querySelector('[aria-label="Coach Diet Plan Builder"][role="dialog"]'))return;
@@ -1524,9 +1524,8 @@ function openCoach(){
     const mr=state.lang==='mr',name=$('cdName').value.trim(),w=$('cdWeight').value.trim();
     const bf=bfShake(),sabzi=$('cdCustomSabzi').value.trim()||state.sabzi,L=[];
     L.push(mr?("Namaste"+(name?" "+name:"")+"!"):("Hello"+(name?" "+name:"")+"!"));
-    L.push("*Fit Treat with Arpita — Diet Plan*");
+    L.push("*Fit Treat Diet Plan*");
     if(w)L.push("Weight: "+w+" kg");
-    L.push("");
     L.push("*Breakfast:*");
     L.push(bf==="club"?"• Breakfast at Club (Fit Treat with Arpita, Tidke Nagar)"
       :bf?("• "+shakeText(bf,state.breakfastShakeMate,mr))
@@ -1538,7 +1537,7 @@ function openCoach(){
     if(salad.length)L.push("• Salad: "+salad.join(", "));
     const sabziShort=sabzi.startsWith("Any Seasonal")?(mr?"Kuthlihi bhaji":"Any sabzi"):sabzi+" Sabzi";
     const main=["1 "+$('cdBhakri').value.split(" (")[0]+(state.ghee?(mr?" + tup":" + ghee"):""),sabziShort];
-    if(state.main.has("dal"))main.push(mr?"1 vati dal (Moong/Toor/Masoor/Mix)":"1 bowl dal (Moong/Toor/Masoor/Mix)");
+    if(state.main.has("dal"))main.push(mr?"1 vati dal (mix)":"1 bowl dal (mix)");
     if(state.main.has("rice"))main.push(mr?"1 vati portion rice":"1 bowl portion rice");
     L.push("• "+main.join(", "));
     const SIDES_SHORT=mr?["Chatni","Loncha","Papad","God vastu"]:["Chutney","Pickle","Papad","Small Sweet"];
@@ -1547,7 +1546,7 @@ function openCoach(){
     const snack=SNACK.filter(t=>state.snack.has(t));
     if(snack.length){
       L.push("");
-      L.push(mr?"*Sandhyakal Snack (4–6 PM, bhuk asel tar 1):*":"*Evening Snack (4–6 PM, if hungry — any 1):*");
+      L.push(mr?"*Sandhyakal Snack (4–6, bhuk asel tar 1):*":"*Evening Snack (4–6 PM, if hungry, 1):*");
       L.push("• "+snack.map(t=>SNACK_OUT[t]).join(" / "));
     }
     L.push("");
@@ -1561,13 +1560,13 @@ function openCoach(){
       const glasses=Math.round(liters/0.25);
       const mG=Math.round(glasses*0.35),aG=Math.round(glasses*0.40),eG=Math.max(1,glasses-mG-aG);
       L.push("");
-      L.push(mr?("*Pani:* "+liters.toFixed(1)+" litre (~"+glasses+" glass)")
-               :("*Water:* "+liters.toFixed(1)+" L/day (~"+glasses+" glasses)"));
+      L.push(mr?("*Pani:* "+liters.toFixed(1)+" L (~"+glasses+" glass)")
+               :("*Water:* "+liters.toFixed(1)+" L (~"+glasses+" glass)"));
       if(mr){
-        L.push("• Sakali "+mG+" · Dupari "+aG+" · Sandhyakali "+eG+" glass, ratri 8 paryant");
+        L.push("• Sakali "+mG+" · Dupari "+aG+" · Sandhyakali "+eG+", ratri 8 paryant");
         L.push("• जेवणानंतर 30–45 मिनिटे पाणी नको!");
       }else{
-        L.push("• Morning "+mG+" · Afternoon "+aG+" · Evening "+eG+", sip till 8 PM");
+        L.push("• Morning "+mG+" · Afternoon "+aG+" · Evening "+eG+", till 8 PM");
         L.push("• No water 30–45 min after lunch!");
       }
     }
@@ -1575,33 +1574,31 @@ function openCoach(){
     if(note){L.push("");L.push("*Note:* "+note);}
     if(includePlateLink && state.plateLink){L.push("");L.push("Sample Lunch Plate: "+PLATE_URL);}
     if(state.tips){
-      L.push("");
       L.push(mr?"*Daily Tips:*":"*Daily Tips:*");
       if(mr){
-        L.push("• Salad aadhi, halu chava; vel fix, talela/god talava.");
-        L.push("• 7–8 taas zop + roj 30 min walk/workout.");
+        L.push("• Salad aadhi, halu chava; talela/god talava.");
+        L.push("• 7–8 taas zop + 30 min walk roj.");
         L.push("• Cook meals & sabzi with less oil & less salt (कमी तेल व कमी मीठ).");
       }else{
-        L.push("• Salad first, chew slowly; fix times, avoid fried/sweet.");
-        L.push("• Sleep 7–8 hrs + 30 min walk/workout daily.");
+        L.push("• Salad first, chew slowly; avoid fried/sweet.");
+        L.push("• Sleep 7–8 hrs + 30 min walk daily.");
         L.push("• Cook meals & sabzi with less oil & less salt (कमी तेल व कमी मीठ).");
       }
     }
     L.push("");
-    L.push(mr?"Consistent raha, result nakki yeil! — Arpita, Certified Nutritionist & Dietitian":"Stay consistent, results will follow! — Arpita, Certified Nutritionist & Dietitian");
-    L.push("");
+    L.push(mr?"Consistent raha! — Arpita, Certified Nutritionist & Dietitian":"Stay consistent! — Arpita, Certified Nutritionist & Dietitian");
     if(state.lang==="hi"){
-      L.push("🌐 अधिक जानकारी और फ्री हेल्थ टूल्स (BMI, Belly Fat, Calorie Check, Water/Protein Calculator) के लिए हमारी वेबसाइट देखें:");
+      L.push("🌐 फ्री BMI/Belly/Calorie/Water/Protein टूल्स:");
       L.push("https://arpitakmbl30.github.io/clubrelish/");
-      L.push("(इसे अपने परिवार और दोस्तों के साथ भी ज़रूर शेयर करें! 😊)");
+      L.push("परिवार-दोस्तों से शेयर करें 😊");
     }else if(mr){
-      L.push("🌐 अधिक माहितीसाठी व फ्री हेल्थ टूल्ससाठी (BMI, Belly Fat, Calorie Check, Water/Protein Calculator) आमच्या वेबसाइटला भेट द्या:");
+      L.push("🌐 फ्री BMI/Belly/Calorie/Water/Protein टूल्स:");
       L.push("https://arpitakmbl30.github.io/clubrelish/");
-      L.push("(कुटुंबीयांसोबत व मित्रमैत्रिणींसोबतही नक्की शेअर करा! 😊)");
+      L.push("कुटुंब-मित्रांना शेअर करा 😊");
     }else{
-      L.push("🌐 For more details & free health tools (BMI, Belly Fat, Calorie Check, Water/Protein Calculator), visit our website:");
+      L.push("🌐 Free BMI/Belly/Calorie/Water/Protein tools:");
       L.push("https://arpitakmbl30.github.io/clubrelish/");
-      L.push("(Feel free to share these free tools with your family & friends too! 😊)");
+      L.push("Share with family & friends 😊");
     }
     return L.join("\n");
   }
