@@ -1278,13 +1278,15 @@ const SABZI=["Any Seasonal Sabzi (कुठलीही घरातली भ�
 const PLATE_IMG="assets/home/plate.webp";
 const PLATE_URL="https://arpitakmbl30.github.io/clubrelish/lunch-plate.html";
 const SIDES=["Chutney (चटणी)","Pickle (लोणचं)","Papad (पापड)","Small Sweet Item (छोटी गोड वस्तू)"];
+const SNACK=["1 bowl Roasted Chana / Phutane (50–100 g)","1 Fruit — Guava (Peru)","1 glass Taak (Buttermilk) + 1 scoop Protein Powder","2 Boiled Eggs","1 plate Salad"];
+const SNACK_OUT={"1 bowl Roasted Chana / Phutane (50–100 g)":"1 bowl Roasted Chana / Phutane (50–100 g · फुटाणे)","1 Fruit — Guava (Peru)":"1 Fruit — Guava (Peru / पेरू)","1 glass Taak (Buttermilk) + 1 scoop Protein Powder":"1 glass Taak (ताक) + 1 scoop Protein Powder","2 Boiled Eggs":"2 Boiled Eggs","1 plate Salad":"1 plate Salad"};
 
 function openCoach(){
   if(document.querySelector('[aria-label="Coach Diet Plan Builder"][role="dialog"]'))return;
   const prevOverflow=document.body.style.overflow;
   const prevFocus=document.activeElement;
   const state={lang:"mr",bfOverride:null,dinner:"3+3",breakfastShakeMate:0,dinnerShakeMate:0,ghee:true,sabzi:"Any Seasonal Sabzi (कुठलीही घरातली भाजी)",tips:true,plateLink:false,
-    salad:new Set(SALAD),main:new Set(["dal","rice"]),sides:new Set(SIDES)};
+    salad:new Set(SALAD),main:new Set(["dal","rice"]),sides:new Set(SIDES),snack:new Set(SNACK)};
   const ov=document.createElement('div');
   ov.className='cd-overlay';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
   ov.setAttribute('aria-label','Coach Diet Plan Builder');
@@ -1366,6 +1368,10 @@ function openCoach(){
         <label class="cd-check"><input type="checkbox" id="cdPlateLink"> Include Plate Photo Link in Message</label>
         <label class="cd-check"><input type="checkbox" id="cdTips" checked> Include Daily Tips</label>
         <div class="cd-msg" id="cdPlateMsg" role="alert"></div>
+      </section>
+      <section class="cd-card"><h3>Evening Snack (4–6 PM)</h3>
+        <div class="cd-sub">Bhuk asel tar fakt 1 option — je apply hotat te nivda, nako asel tar sagle off kara.</div>
+        <div class="cd-pills" id="cdSnack"></div>
       </section>
       <section class="cd-card"><h3>Dinner Shake</h3>
         <div class="cd-shakebig" id="cdDnTitle">3 + 3 Shake</div>
@@ -1456,6 +1462,7 @@ function openCoach(){
     pillGroup(id,b=>{const v=b.dataset.v;set.has(v)?set.delete(v):set.add(v);b.classList.toggle('on');});}
   makePills('cdSalad',SALAD,state.salad);
   makePills('cdSides',SIDES,state.sides);
+  makePills('cdSnack',SNACK,state.snack);
   (function(){const box=$('cdSabzi');
     SABZI.forEach(t=>{const b=document.createElement('button');b.type='button';
       b.className='cd-pill'+(t===state.sabzi?' on':'');b.textContent=t;b.dataset.v=t;box.appendChild(b);});
@@ -1502,6 +1509,12 @@ function openCoach(){
     const SIDES_SHORT=mr?["Chatni","Loncha","Papad","Choti god vastu"]:["Chutney","Pickle","Papad","Small Sweet"];
     const sides=SIDES.map((s,i)=>state.sides.has(s)?SIDES_SHORT[i]:null).filter(Boolean);
     if(sides.length)L.push("• "+(mr?"Sobat: ":"Sides: ")+sides.join(", "));
+    const snack=SNACK.filter(t=>state.snack.has(t));
+    if(snack.length){
+      L.push("");
+      L.push(mr?"*Sandhyakalcha Snack (4–6 PM, bhuk asel tar fakt 1):*":"*Evening Snack (4–6 PM, if hungry — choose any 1):*");
+      snack.forEach((t,i)=>L.push("• "+(i?"OR ":"")+SNACK_OUT[t]));
+    }
     L.push("");
     L.push(mr?"*Ratri Dinner:*":"*Dinner:*");
     L.push(state.dinner==="light"
