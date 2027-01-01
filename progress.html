@@ -186,13 +186,13 @@ function dashboard(c,readOnly){
   if(tp.length)html+='<section class="card"><h2>💡 '+esc(t('tips'))+'</h2>'+tp.map(function(x){return '<div class="tip">'+esc(x)+'</div>';}).join('')
     +'<p class="muted small">'+esc(t('byArpita'))+'</p></section>';
   if(ck.length){html+='<section class="card"><h2>'+esc(t('history'))+'</h2><div class="tscroll"><table><tr><th>'+esc(t('date'))+'</th><th>'+esc(t('weight'))+'</th><th>'+esc(t('fat'))+'</th><th>'+esc(t('muscle'))+'</th><th>VF</th><th>'+esc(t('mage'))+'</th><th>BMI</th>'+(readOnly?'':'<th></th>')+'</tr>'
-    +ck.slice().reverse().map(function(k){return '<tr><td>'+esc(k.date)+'</td><td>'+fmt(k.weight)+'</td><td>'+fmt(k.fat)+'</td><td>'+fmt(k.muscle)+'</td><td>'+fmt(k.vf)+'</td><td>'+fmt(k.mage,0)+'</td><td>'+fmt(k.bmi)+'</td>'
+    +ck.slice().reverse().map(function(k){return '<tr><td>'+esc(k.date)+'</td><td>'+fmt(k.weight)+'</td><td>'+fmt(k.fat)+'</td><td>'+fmt(k.muscle)+'</td><td>'+fmt(k.vf)+'</td><td>'+fmt(k.mage)+'</td><td>'+fmt(k.bmi)+'</td>'
       +(readOnly?'':'<td><button type="button" class="btn" style="min-height:38px;padding:6px 12px" data-delcheck="'+esc(k.date)+'|'+esc(k.weight)+'">'+esc(t('delCheck'))+'</button></td>')+'</tr>';}).join('')
     +'</table></div></section>';}
   if(readOnly)html+='<p class="muted small" style="text-align:center">'+esc(t('shareNote'))+'</p>';
   return html;
 }
-function field(id,label,val,type,ph){return '<div><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val==null?'':val)+'" placeholder="'+esc(ph||'')+'"></div>';}
+function field(id,label,val,type,ph){var extra=type==='number'?(id==='pf_age'?' step="1" inputmode="numeric"':' step="any" inputmode="decimal"'):'';return '<div><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" type="'+(type||'text')+'"'+extra+' value="'+esc(val==null?'':val)+'" placeholder="'+esc(ph||'')+'"></div>';}
 
 function normOpt(v,opts){
   if(v==null||v==='')return '';
@@ -220,7 +220,7 @@ function profileForm(c){
   +'<div><label for="pf_gender">'+esc(t('gender'))+'</label><select id="pf_gender"><option value="female"'+(c.gender!=='male'?' selected':'')+'>'+esc(t('female'))+'</option><option value="male"'+(c.gender==='male'?' selected':'')+'>'+esc(t('male'))+'</option></select></div>'
   +field('pf_age',t('age'),c.age,'number')
   +field('pf_birth',t('birth'),c.birth,'date')
-  +'<div><label for="pf_hcm">'+esc(t('heightCm'))+'</label><input id="pf_hcm" type="number" min="100" max="230" step="0.5" inputmode="decimal" placeholder="e.g. 165" value="'+esc(heightCmOf(c)==null?'':heightCmOf(c))+'"><div id="pf_ideal">'+idealNoteHtml(heightCmOf(c),null)+'</div></div>'
+  +'<div><label for="pf_hcm">'+esc(t('heightCm'))+'</label><input id="pf_hcm" type="number" min="100" max="230" step="any" inputmode="decimal" placeholder="e.g. 165" value="'+esc(heightCmOf(c)==null?'':heightCmOf(c))+'"><div id="pf_ideal">'+idealNoteHtml(heightCmOf(c),null)+'</div></div>'
   +selectField('pf_goal',t('goal'),c.goal||'weightLoss',['weightLoss','weightGain','muscleGain','maintenance'].map(function(g){return{v:g,label:t(g)};}))
   +field('pf_pin',t('pin4'),c.clientPin,'tel')
   +field('pf_address',t('address'),c.address)
@@ -266,7 +266,7 @@ function waReport(c){
     if(num(l.fat)!=null)lines.push('🔥 '+t('fat')+': '+fmt(l.fat)+'%');
     if(num(l.muscle)!=null)lines.push('💪 '+t('muscle')+': '+fmt(l.muscle)+'%');
     if(num(l.vf)!=null)lines.push('🎯 VF: '+fmt(l.vf));
-    if(num(l.mage)!=null)lines.push('✨ '+t('mage')+': '+fmt(l.mage,0));
+    if(num(l.mage)!=null)lines.push('✨ '+t('mage')+': '+fmt(l.mage));
     var tp=tips(c);if(tp.length)lines.push('💡 '+tp[0]);
   }
   if(idealText(heightCmOf(c)))lines.push('🎯 '+idealText(heightCmOf(c)));
