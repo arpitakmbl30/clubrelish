@@ -90,52 +90,52 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 6px;
 .dashTop{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
 .dashTop>.card{margin:16px 0;min-width:0}
 @media(max-width:760px){.dashTop{grid-template-columns:1fr;gap:0}.dashTop>.card{margin:16px 0 0}}
-.holoWrap{position:relative;height:380px;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.18);background:radial-gradient(circle at 50% 45%,rgba(16,185,129,.08),#08100C 72%);touch-action:pan-y;perspective:950px;font-family:"Plus Jakarta Sans","Noto Sans Devanagari",sans-serif}
+.holoWrap{position:relative;height:380px;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.16);background:radial-gradient(circle at 50% 42%,rgba(23,107,77,.16),#0B120E 74%);touch-action:pan-y;font-family:"Plus Jakarta Sans","Noto Sans Devanagari",sans-serif}
 @media(max-width:560px){.holoWrap{height:350px}}
-.holoHalo{position:absolute;inset:4% 18%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,var(--halo,rgba(52,211,153,.24)),transparent 68%);filter:blur(22px);opacity:.45;pointer-events:none}
-.holoStage{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d}
-.holoBody{position:relative;height:94%;aspect-ratio:9/16;max-width:88%;transform-style:preserve-3d}
+.holoWrap::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(244,241,232,.5) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(244,241,232,.5) 0 1px,transparent 1px 28px);opacity:.05;pointer-events:none}
+.holoWrap::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.42));pointer-events:none}
+.hud{position:absolute;width:22px;height:22px;z-index:7;pointer-events:none;opacity:.35}
+.hud.tl{top:8px;left:8px;border-top:1px solid #D4AF37;border-left:1px solid #D4AF37}
+.hud.tr{top:8px;right:8px;border-top:1px solid #D4AF37;border-right:1px solid #D4AF37}
+.hud.bl{bottom:8px;left:8px;border-bottom:1px solid #D4AF37;border-left:1px solid #D4AF37}
+.hud.br{bottom:8px;right:8px;border-bottom:1px solid #D4AF37;border-right:1px solid #D4AF37}
+.holoStage{position:absolute;inset:0;display:grid;place-items:center}
+.holoBody{position:relative;height:96%;aspect-ratio:9/16;max-width:86%}
 .holoPlane{position:absolute;inset:0}
-.holoImg{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:screen;filter:saturate(0.78) brightness(0.94) contrast(1.04);pointer-events:none;user-select:none;-webkit-user-drag:none}
-.holoOrbit{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;border:1px solid rgba(52,211,153,.45);border-radius:50%;pointer-events:none;opacity:.26}
-.holoOrbit.o1{animation:orbitSpin1 18s linear infinite}
-@keyframes orbitSpin1{from{transform:translate(-50%,-50%) rotateY(0deg) rotateX(75deg)}to{transform:translate(-50%,-50%) rotateY(360deg) rotateX(75deg)}}
-.holoOrbit.o2{width:132%;border-color:rgba(212,175,55,.5);opacity:.22;animation:orbitSpin2 24s linear infinite reverse}
-@keyframes orbitSpin2{from{transform:translate(-50%,-50%) rotateY(18deg) rotateX(78deg)}to{transform:translate(-50%,-50%) rotateY(378deg) rotateX(78deg)}}
-.holoOrbit.o3{width:168%;border-style:dashed;border-color:rgba(103,232,249,.35);opacity:.2;animation:orbitSpin3 28s linear infinite}
-@keyframes orbitSpin3{from{transform:translate(-50%,-50%) rotateY(-14deg) rotateX(72deg)}to{transform:translate(-50%,-50%) rotateY(346deg) rotateX(72deg)}}
-.holoZone{position:absolute;pointer-events:none;z-index:3}
-.holoZone.good{--zsoft:rgba(52,211,153,0.24);--zline:rgba(52,211,153,.5)}
-.holoZone.warn{--zsoft:rgba(245,185,66,0.26);--zline:rgba(245,185,66,.55)}
-.holoZone.bad{--zsoft:rgba(239,68,68,0.30);--zline:rgba(239,68,68,.6)}
-.holoOrb{border-radius:50%;background:radial-gradient(circle,var(--zsoft) 0%,var(--zsoft) 42%,transparent 74%);filter:blur(5px);opacity:.95;transform:translate(-50%,-50%)}
-.holoOrb.bad{filter:blur(9px)}
-.holoOrb .vfShock{position:absolute;inset:0;border:1px solid var(--zline);border-radius:50%;opacity:0;animation:vfShock 3.6s ease-out infinite}
-.holoOrb .vfShock.s2{animation-delay:1.8s}
-@keyframes vfShock{0%{transform:scale(.7);opacity:.45}100%{transform:scale(1.9);opacity:0}}
-.holoTorso{top:22%;height:28%;left:50%;width:34%;transform:translateX(-50%);border-radius:42% 42% 38% 38%;background:radial-gradient(ellipse at 50% 45%,var(--zsoft) 0%,var(--zsoft) 46%,transparent 74%);filter:blur(10px)}
-.holoTorso.bad{filter:blur(18px)}
-.holoRing{width:58%;height:7%;border-radius:50%;transform:translate(-50%,-50%) rotateX(74deg);transform-style:preserve-3d;opacity:.75}
-.holoRing i{position:absolute;inset:0;border:1px solid var(--zline);border-radius:50%}
-.holoRing i.r2{inset:-14% -6%;border-width:1px;opacity:.35}
-.holoKnee{width:58%;height:7%}
-.holoZone.bad{animation:zoneBreathe 3.6s ease-in-out infinite}
-@keyframes zoneBreathe{0%,100%{opacity:.78}50%{opacity:1}}
-.holoCallout{position:absolute;z-index:6;max-width:42%;padding:5px 10px;border-radius:999px;background:rgba(11,18,14,0.82);font-size:11px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;pointer-events:none}
-.holoCallout.warn{color:#F5D48A;border:1px solid rgba(245,185,66,.45)}
-.holoCallout.bad{color:#F3B4B4;border:1px solid rgba(239,68,68,.5)}
-.holoCallout::after{content:"";position:absolute;top:50%;width:28px;height:1px;background:currentColor;opacity:.5}
-.holoCallout.vf{top:38%;right:3%}.holoCallout.vf::after{right:100%}
-.holoCallout.tsf{top:27%;left:3%}.holoCallout.tsf::after{left:100%}
-.holoShoulder{transform:translate(-50%,-50%);width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--zsoft),transparent 70%);filter:blur(10px);opacity:.8}
-.holoLaser{position:absolute;left:14%;right:14%;height:1px;top:6%;opacity:0.38;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(52,211,153,.85),rgba(212,175,55,.8),rgba(52,211,153,.85),transparent);box-shadow:0 6px 14px rgba(52,211,153,.22);animation:holoLaser 6.5s ease-in-out infinite alternate;pointer-events:none;z-index:4}
-@keyframes holoLaser{from{top:6%}to{top:90%}}
-.holoCone{position:absolute;left:50%;bottom:7%;width:58%;height:72%;transform:translateX(-50%);background:linear-gradient(to top,rgba(52,211,153,.08),transparent 72%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);pointer-events:none}
-.holoPedestal{position:absolute;left:50%;bottom:3.5%;width:min(300px,76%);aspect-ratio:3.4;transform:translateX(-50%) rotateX(74deg);border:1px solid rgba(212,175,55,.8);border-radius:50%;opacity:.3;pointer-events:none}
-.holoPedestal::before,.holoPedestal::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(52,211,153,.7)}
-.holoPedestal::before{inset:16%}
-.holoPedestal::after{inset:34%;border-color:rgba(212,175,55,.8)}
-.hchip{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:800;margin:8px 6px 0 0;overflow-wrap:anywhere}
+.holoImg{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:screen;filter:brightness(0.96) contrast(1.05);pointer-events:none;user-select:none;-webkit-user-drag:none}
+.holoZone{position:absolute;z-index:3;cursor:pointer;mix-blend-mode:screen;transition:background .6s ease,box-shadow .6s ease,opacity .6s ease}
+.holoZone.good{--z:rgba(52,211,153,.34);--zdot:#34D399}
+.holoZone.warn{--z:rgba(245,158,11,.38);--zdot:#F59E0B}
+.holoZone.bad{--z:rgba(239,68,68,.42);--zdot:#EF4444}
+.holoZone.warn,.holoZone.bad{animation:zoneBreathe 4.5s ease-in-out infinite}
+@keyframes zoneBreathe{0%,100%{opacity:.72}50%{opacity:1}}
+.holoTorso{top:21%;left:32%;width:36%;height:27%;border-radius:42% 42% 38% 38%;background:radial-gradient(ellipse at 50% 45%,var(--z),transparent 72%);filter:blur(18px)}
+.holoBelly{top:36%;left:39%;width:22%;height:13%;border-radius:50%;background:radial-gradient(ellipse at center,var(--z),transparent 70%);filter:blur(14px)}
+.holoMuscleArm{top:24%;width:9%;height:18%;border-radius:999px;background:linear-gradient(180deg,transparent,var(--z),transparent);filter:blur(10px)}
+.holoMuscleArm.l{left:20%}.holoMuscleArm.r{right:20%}
+.holoMuscleLeg{top:52%;width:11%;height:30%;border-radius:999px;background:linear-gradient(180deg,transparent,var(--z),transparent);filter:blur(12px)}
+.holoMuscleLeg.l{left:33%}.holoMuscleLeg.r{right:33%}
+.holoAura{inset:2% 16%;border-radius:50%;background:radial-gradient(ellipse at center,transparent 58%,var(--z) 78%,transparent 96%);filter:blur(24px);opacity:.55;pointer-events:none}
+.holoKnee{top:70%;left:50%;width:44%;height:5%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--zdot);opacity:.5;filter:none}
+.holoWrap.dimming .holoZone{opacity:.18}
+.holoWrap.dimming .holoZone.sel{opacity:1}
+.holoLaser{position:absolute;left:16%;right:16%;height:1px;top:6%;opacity:.32;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(52,211,153,.8),rgba(212,175,55,.75),transparent);box-shadow:0 8px 16px rgba(52,211,153,.18);animation:holoLaser 6s ease-in-out infinite alternate;pointer-events:none;z-index:4}
+@keyframes holoLaser{from{top:6%}to{top:92%}}
+.holoCallout{position:absolute;z-index:8;max-width:40%;padding:5px 9px;border-radius:999px;background:rgba(11,18,14,.85);border:1px solid rgba(212,175,55,.35);color:#F4F1E8;font-size:11px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;cursor:pointer;display:flex;align-items:center;gap:5px}
+.holoCallout .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.holoCallout.good .dot{background:#34D399}.holoCallout.warn .dot{background:#F59E0B}.holoCallout.bad .dot{background:#EF4444}
+.holoCallout::after{content:"";position:absolute;top:50%;width:26px;height:1px;background:rgba(244,241,232,.45)}
+.holoCallout.tsf{top:24%;left:2%}.holoCallout.tsf::after{left:100%}
+.holoCallout.vf{top:38%;right:2%}.holoCallout.vf::after{right:100%}
+.holoCallout.muscle{top:58%;right:2%}.holoCallout.muscle::after{right:100%}
+.holoCallout.fat{top:78%;left:2%}.holoCallout.fat::after{left:100%}
+.scanDates{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.scanDates button{flex:0 0 auto;border:1px solid rgba(212,175,55,.4);background:rgba(255,255,255,.04);color:#A8B0A5;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.scanDates button[aria-pressed="true"]{background:#D4AF37;color:#0B120E}
+.scanReadout{margin-top:10px;border:1px solid rgba(212,175,55,.3);background:rgba(255,255,255,.04);border-radius:12px;padding:9px 12px;font-size:.88rem;font-weight:700;overflow-wrap:anywhere}
+.scanLegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.8rem;color:#A8B0A5;font-weight:700}
+.scanLegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.hchip{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:800;margin:8px 6px 0 0;overflow-wrap:anywhere;cursor:pointer;background:transparent;font-family:inherit}
 .hchip.good{background:rgba(52,211,153,.16);color:#34D399;border:1px solid rgba(52,211,153,.6)}
 .hchip.warn{background:rgba(245,185,66,.16);color:#F5B942;border:1px solid rgba(245,185,66,.6)}
 .hchip.bad{background:rgba(239,68,68,.18);color:#F87171;border:1px solid rgba(239,68,68,.65)}
@@ -154,9 +154,9 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 6px;
 <script>
 "use strict";
 var T={
-en:{title:"My Progress",client:"My Progress (Client)",coach:"Coach Panel",clientHelp:"Open the personal progress link Arpita sent you on WhatsApp — your graphs open instantly, no login needed. Or enter your Mobile No + 4-digit PIN below.",mobile:"Mobile No",pin4:"4-digit Client PIN",lookup:"View My Progress",notFound:"No record found. Check Mobile No + PIN, or open the WhatsApp link Arpita sent you.",coachPin:"Coach PIN",unlock:"Unlock Coach Panel",wrongPin:"Incorrect PIN.",pinNote:"Front-end PIN is casual privacy only. Client data syncs to the Firebase cloud across your devices — keep the Coach PIN private and export a backup regularly.",clients:"Clients",addClient:"＋ New Client",noClients:"No clients yet. Add your first client from the Coach Panel.",exportB:"Export Backup (.json)",importB:"Import Backup (.json)",changePin:"Change Coach PIN",newPin:"New PIN",save:"Save",saved:"Saved ✓",profile:"Client Profile",checkup:"Add Scan Checkup (30 seconds)",history:"Checkup History",sendWa:"Send Progress + Graph on WhatsApp",back:"← All Clients",edit:"Edit Profile",delClient:"Delete Client",delCheck:"Delete",confirmDel:"Delete this? This cannot be undone.",latest:"Latest",vsPrev:"vs previous",vsDay1:"vs Day 1",charts:"Your Progress Graphs",gauges:"Where You Stand (Normal Values)",milestones:"Milestones Earned",tips:"Coach Tips For You",water:"Recommended Water",cleanse:"6-Day Body Cleansing Programme — ask Arpita for your next cycle",goal:"Goal",age:"Age",height:"Height",gender:"Gender",female:"Female",male:"Male",weightLoss:"Weight Loss",weightGain:"Weight Gain",yes:"Yes",no:"No",maintenance:"Maintenance",muscleGain:"Muscle Gain",date:"Date",weight:"Weight (kg)",vf:"Visceral Fat (VF)",tsf:"TSF",fat:"Total Fat %",mage:"Metabolic Age",bmi:"BMI",bmr:"BMR",muscle:"Ske. Muscle %",note:"General Instructions / Coach Note",healthy:"Healthy",fit:"Fit",ideal:"Ideal",over:"Overweight",obese:"Obese",name:"Name",birth:"Birth Date",address:"Address (private)",email:"Email (private)",profession:"Profession",workHours:"Work Hours",discomforts:"Discomforts (private)",medication:"Medication (private)",habits:"Lifestyle Habits (qty / duration)",exercise:"Exercise",waterH:"Water",smoking:"Smoking",alcohol:"Alcohol",tea:"Tea / Coffee",soft:"Soft Drinks",milk:"Milk",meals:"Meal Recall (items & time)",breakfast:"Breakfast",lunch:"Lunch",snacks:"Snacks",dinner:"Dinner",heightCm:"Height (cm)",heightFt:"Height (ft)",heightIn:"Height (in)",addCheck:"Save Checkup",firstVisit:"First Visit Complete",lost2:"2+ kg Lost",lost5:"5+ kg Lost",lost7:"7+ kg Lost",lost10:"10+ kg Lost",lostN:"{n}+ kg Lost",vfHealthy:"VF in Healthy Range",muscleGained:"Muscle Gained",mageDropped:"Metabolic Age Dropped",tipMuscle:"Muscle is down — add protein at every meal (dal, eggs, paneer, sprouts, curd).",tipVf:"Visceral fat is high — start lunch with Plate 1 salad, cut evening sugar & tea-biscuits, and walk 30 minutes daily.",tipWeightUp:"Weight went up — check water intake, late dinner and weekend snacks this week.",tipGood:"Great progress! Stay consistent with your plan, water and daily walk.",tipWater:"Drink your recommended water through the day — keep a bottle with you.",shareNote:"Anyone with this progress link can view this page, so share it only with family you trust.",byArpita:"Arpita — Certified Nutritionist & Dietitian (13+ yrs exp.)",imported:"Backup imported ✓",badFile:"That file could not be read.",needNameMobile:"Name and 10-digit mobile are required.",needWeight:"Enter weight for the checkup.",tapPoint:"Tap a point for date & value",idealWeight:"Indian Ideal Weight (ICMR-NIN)",idealNote:"Based on ICMR-NIN Indian BMI 18.5–22.9 healthy range.",insideRange:"Inside healthy Indian range ✓",aboveRange:"~{y} kg above healthy Indian range",belowRange:"~{y} kg below healthy Indian range",myClients:"My Clients",searchPh:"Search by name or mobile...",openScan:"Open / Add Scan",backClients:"← Back to My Clients",noMatch:"No clients match your search.",stHealthy:"Healthy",stNormal:"Normal",stFit:"Fit",stIdeal:"Ideal",stElevated:"Elevated",stAboveFit:"Above Fit",stOverweight:"Overweight",stHigh:"High",stObese:"Obese",stLow:"Low",stLowMuscle:"Low — Build Muscle",stUnderweight:"Underweight",holoTitle:"Body Scan",holoAlert:"⚠️ {n} high-risk zone(s) need attention — consistency & guidance can reverse this!",holoDisclaimer:"Interactive wellness illustration — not a medical CT/MRI scan.",addScan:"+ Add Scan",sortRecent:"Recent",sortAz:"A–Z",scans:"{n} scans",waAria:"WhatsApp {name}",cloudSynced:"Cloud Synced ☁️",cloudOffline:"Offline — Local Mode",cloudConnecting:"Connecting to cloud…",cloudErr:"Cloud sync failed — saved on this device. Check internet / Firebase rules.",searching:"Searching…",cloudSignIn:"Sign in with Google to sync ☁️",cloudSignInBtn:"Sign in with Google",cloudSignOut:"Sign out",cloudDenied:"This Google account can't sync — sign in with Arpita's email",cloudAccount:"Cloud account: {email}",cloudAuthErr:"Google sign-in failed — please try again."},
-mr:{title:"माझी प्रगती",client:"माझी प्रगती (क्लायंट)",coach:"कोच पॅनल",clientHelp:"अर्पिताने WhatsApp वर पाठवलेली तुमची वैयक्तिक प्रगती लिंक उघडा — लॉगिनशिवाय ग्राफ लगेच दिसतील. किंवा खाली मोबाईल नंबर + ४-अंकी PIN टाका.",mobile:"मोबाईल नंबर",pin4:"४-अंकी क्लायंट PIN",lookup:"माझी प्रगती पहा",notFound:"रेकॉर्ड सापडला नाही. मोबाईल नंबर + PIN तपासा, किंवा अर्पिताने पाठवलेली WhatsApp लिंक उघडा.",coachPin:"कोच PIN",unlock:"कोच पॅनल उघडा",wrongPin:"चुकीचा PIN.",pinNote:"हा PIN फक्त साधी गोपनीयता आहे. क्लायंट डेटा Firebase क्लाउडमध्ये तुमच्या डिव्हाइसवर सिंक होतो — Coach PIN खाजगी ठेवा व नियमित बॅकअप घ्या.",clients:"क्लायंट्स",addClient:"＋ नवीन क्लायंट",noClients:"अजून क्लायंट नाहीत. कोच पॅनलमधून पहिला क्लायंट जोडा.",exportB:"बॅकअप डाउनलोड (.json)",importB:"बॅकअप इम्पोर्ट (.json)",changePin:"कोच PIN बदला",newPin:"नवीन PIN",save:"जतन करा",saved:"जतन झाले ✓",profile:"क्लायंट माहिती",checkup:"स्कॅन चेकअप जोडा (३० सेकंद)",history:"चेकअप इतिहास",sendWa:"WhatsApp वर प्रगती + ग्राफ पाठवा",back:"← सर्व क्लायंट्स",edit:"माहिती बदला",delClient:"क्लायंट हटवा",delCheck:"हटवा",confirmDel:"हे हटवायचे का? परत मिळणार नाही.",latest:"नवीनतम",vsPrev:"मागीलपेक्षा",vsDay1:"पहिल्या दिवसापेक्षा",charts:"तुमचे प्रगती ग्राफ",gauges:"तुमची स्थिती (सामान्य मूल्ये)",milestones:"मिळालेले टप्पे",tips:"तुमच्यासाठी कोच टिप्स",water:"शिफारस केलेले पाणी",cleanse:"६-दिवस बॉडी क्लीन्सिंग कार्यक्रम — पुढील सायकलबद्दल अर्पिताला विचारा",goal:"ध्येय",age:"वय",height:"उंची",gender:"लिंग",female:"महिला",male:"पुरुष",weightLoss:"वजन कमी करणे",weightGain:"वजन वाढवणे",yes:"होय",no:"नाही",maintenance:"वजन टिकवणे",muscleGain:"स्नायू वाढवणे",date:"तारीख",weight:"वजन (kg)",vf:"व्हिसेरल फॅट (VF)",tsf:"TSF",fat:"एकूण फॅट %",mage:"मेटाबॉलिक वय",bmi:"BMI",bmr:"BMR",muscle:"स्नायू %",note:"सामान्य सूचना / कोच नोट",healthy:"निरोगी",fit:"फिट",ideal:"आदर्श",over:"जास्त वजन",obese:"स्थूलता",name:"नाव",birth:"जन्मतारीख",address:"पत्ता (खाजगी)",email:"ईमेल (खाजगी)",profession:"व्यवसाय",workHours:"कामाचे तास",discomforts:"त्रास (खाजगी)",medication:"औषधे (खाजगी)",habits:"जीवनशैली सवयी (प्रमाण / वेळ)",exercise:"व्यायाम",waterH:"पाणी",smoking:"धूम्रपान",alcohol:"मद्य",tea:"चहा / कॉफी",soft:"सॉफ्ट ड्रिंक्स",milk:"दूध",meals:"जेवण आठवण (पदार्थ व वेळ)",breakfast:"नाश्ता",lunch:"दुपारचे जेवण",snacks:"स्नॅक्स",dinner:"रात्रीचे जेवण",heightCm:"उंची (cm)",heightFt:"उंची (ft)",heightIn:"उंची (in)",addCheck:"चेकअप जतन करा",firstVisit:"पहिली भेट पूर्ण",lost2:"२+ किलो कमी",lost5:"५+ किलो कमी",lost7:"७+ किलो कमी",lost10:"१०+ किलो कमी",lostN:"{n}+ किलो कमी",vfHealthy:"VF निरोगी श्रेणीत",muscleGained:"स्नायू वाढले",mageDropped:"मेटाबॉलिक वय कमी",tipMuscle:"स्नायू कमी झाले — प्रत्येक जेवणात प्रथिने घ्या (डाळ, अंडी, पनीर, मोड आलेली कडधान्ये, दही).",tipVf:"व्हिसेरल फॅट जास्त आहे — दुपारचे जेवण प्लेट १ सॅलडने सुरू करा, संध्याकाळची साखर व चहा-बिस्किटे कमी करा, रोज ३० मिनिटे चाला.",tipWeightUp:"वजन वाढले — या आठवड्यात पाणी, उशिरा जेवण व वीकेंड स्नॅक्स तपासा.",tipGood:"छान प्रगती! प्लॅन, पाणी व रोजचे चालणे सातत्याने ठेवा.",tipWater:"शिफारस केलेले पाणी दिवसभर प्या — बाटली सोबत ठेवा.",shareNote:"ही लिंक असलेला कोणीही हे पेज पाहू शकतो, म्हणून फक्त विश्वासाच्या कुटुंबीयांसोबत शेअर करा.",byArpita:"अर्पिता — सर्टिफाइड न्यूट्रिशनिस्ट व डायटिशियन (१३+ वर्षांचा अनुभव)",imported:"बॅकअप इम्पोर्ट झाला ✓",badFile:"ती फाइल वाचता आली नाही.",needNameMobile:"नाव व १०-अंकी मोबाईल आवश्यक आहे.",needWeight:"चेकअपसाठी वजन टाका.",tapPoint:"तारीख व मूल्यासाठी बिंदूवर टॅप करा",idealWeight:"भारतीय आयडल वेट (ICMR-NIN)",idealNote:"ICMR-NIN भारतीय BMI 18.5–22.9 निरोगी श्रेणीवर आधारित.",insideRange:"निरोगी भारतीय श्रेणीत ✓",aboveRange:"~{y} kg निरोगी भारतीय श्रेणीपेक्षा जास्त",belowRange:"~{y} kg निरोगी भारतीय श्रेणीपेक्षा कमी",myClients:"माझे क्लायंट्स",searchPh:"नाव किंवा मोबाईलने शोधा...",openScan:"उघडा / स्कॅन जोडा",backClients:"← माझ्या क्लायंट्सकडे परत",noMatch:"तुमच्या शोधाशी जुळणारे क्लायंट नाहीत.",stHealthy:"निरोगी",stNormal:"योग्य",stFit:"योग्य",stIdeal:"योग्य",stElevated:"थोडे जास्त",stAboveFit:"थोडे जास्त",stOverweight:"थोडे जास्त",stHigh:"जास्त धोका",stObese:"जास्त धोका",stLow:"कमी",stLowMuscle:"कमी — मसल वाढवा",stUnderweight:"कमी वजन",holoTitle:"बॉडी स्कॅन",holoAlert:"⚠️ {n} जास्त धोका असलेले भाग लक्ष देण्यासारखे आहेत — सातत्य आणि मार्गदर्शनाने हे बदलू शकते!",holoDisclaimer:"इंटरॲक्टिव्ह वेलनेस चित्र — हा वैद्यकीय CT/MRI स्कॅन नाही.",addScan:"+ नवीन स्कॅन",sortRecent:"अलीकडील",sortAz:"A–Z",scans:"{n} स्कॅन",waAria:"{name} यांना WhatsApp",cloudSynced:"क्लाउड सिंक झाले ☁️",cloudOffline:"ऑफलाइन — लोकल मोड",cloudConnecting:"क्लाउडशी जोडत आहे…",cloudErr:"क्लाउड सिंक झाले नाही — या डिव्हाइसवर जतन झाले. इंटरनेट / Firebase नियम तपासा.",searching:"शोधत आहे…",cloudSignIn:"सिंकसाठी Google ने साइन इन करा ☁️",cloudSignInBtn:"Google ने साइन इन करा",cloudSignOut:"साइन आउट",cloudDenied:"हे Google खाते सिंक करू शकत नाही — अर्पिताच्या ईमेलने साइन इन करा",cloudAccount:"क्लाउड खाते: {email}",cloudAuthErr:"Google साइन इन झाले नाही — पुन्हा प्रयत्न करा."},
-hi:{title:"मेरी प्रगति",client:"मेरी प्रगति (क्लाइंट)",coach:"कोच पैनल",clientHelp:"अर्पिता ने WhatsApp पर भेजा आपका पर्सनल प्रोग्रेस लिंक खोलें — बिना लॉगिन ग्राफ तुरंत दिखेंगे। या नीचे मोबाइल नंबर + 4-अंकों का PIN डालें।",mobile:"मोबाइल नंबर",pin4:"4-अंकों का क्लाइंट PIN",lookup:"मेरी प्रगति देखें",notFound:"रिकॉर्ड नहीं मिला। मोबाइल नंबर + PIN जांचें, या अर्पिता का भेजा WhatsApp लिंक खोलें।",coachPin:"कोच PIN",unlock:"कोच पैनल खोलें",wrongPin:"गलत PIN।",pinNote:"यह PIN केवल सामान्य गोपनीयता है। क्लाइंट डेटा Firebase क्लाउड में आपके डिवाइस पर सिंक होता है — Coach PIN निजी रखें व नियमित बैकअप लें।",clients:"क्लाइंट्स",addClient:"＋ नया क्लाइंट",noClients:"अभी क्लाइंट नहीं हैं। कोच पैनल से पहला क्लाइंट जोड़ें।",exportB:"बैकअप डाउनलोड (.json)",importB:"बैकअप इम्पोर्ट (.json)",changePin:"कोच PIN बदलें",newPin:"नया PIN",save:"सहेजें",saved:"सहेजा गया ✓",profile:"क्लाइंट जानकारी",checkup:"स्कैन चेकअप जोड़ें (30 सेकंड)",history:"चेकअप इतिहास",sendWa:"WhatsApp पर प्रगति + ग्राफ भेजें",back:"← सभी क्लाइंट्स",edit:"जानकारी बदलें",delClient:"क्लाइंट हटाएं",delCheck:"हटाएं",confirmDel:"क्या यह हटाएं? वापस नहीं मिलेगा।",latest:"नवीनतम",vsPrev:"पिछले से",vsDay1:"पहले दिन से",charts:"आपके प्रगति ग्राफ",gauges:"आपकी स्थिति (सामान्य मान)",milestones:"मिले हुए पड़ाव",tips:"आपके लिए कोच टिप्स",water:"सुझाया गया पानी",cleanse:"6-दिन बॉडी क्लीन्सिंग कार्यक्रम — अगले साइकल के लिए अर्पिता से पूछें",goal:"लक्ष्य",age:"उम्र",height:"कद",gender:"लिंग",female:"महिला",male:"पुरुष",weightLoss:"वजन घटाना",weightGain:"वजन बढ़ाना",yes:"हाँ",no:"नहीं",maintenance:"वजन बनाए रखना",muscleGain:"मांसपेशी बढ़ाना",date:"तारीख",weight:"वजन (kg)",vf:"विसरल फैट (VF)",tsf:"TSF",fat:"कुल फैट %",mage:"मेटाबॉलिक उम्र",bmi:"BMI",bmr:"BMR",muscle:"मांसपेशी %",note:"सामान्य निर्देश / कोच नोट",healthy:"स्वस्थ",fit:"फिट",ideal:"आदर्श",over:"अधिक वजन",obese:"मोटापा",name:"नाम",birth:"जन्म तिथि",address:"पता (निजी)",email:"ईमेल (निजी)",profession:"पेशा",workHours:"काम के घंटे",discomforts:"तकलीफ (निजी)",medication:"दवाएं (निजी)",habits:"जीवनशैली आदतें (मात्रा / समय)",exercise:"व्यायाम",waterH:"पानी",smoking:"धूम्रपान",alcohol:"शराब",tea:"चाय / कॉफी",soft:"सॉफ्ट ड्रिंक्स",milk:"दूध",meals:"भोजन याद (चीज़ें व समय)",breakfast:"नाश्ता",lunch:"लंच",snacks:"स्नैक्स",dinner:"डिनर",heightCm:"ऊंचाई (cm)",heightFt:"कद (ft)",heightIn:"कद (in)",addCheck:"चेकअप सहेजें",firstVisit:"पहली विज़िट पूरी",lost2:"2+ किलो कम",lost5:"5+ किलो कम",lost7:"7+ किलो कम",lost10:"10+ किलो कम",lostN:"{n}+ किलो कम",vfHealthy:"VF स्वस्थ रेंज में",muscleGained:"मांसपेशी बढ़ी",mageDropped:"मेटाबॉलिक उम्र घटी",tipMuscle:"मांसपेशी घटी है — हर भोजन में प्रोटीन लें (दाल, अंडे, पनीर, अंकुरित, दही)।",tipVf:"विसरल फैट अधिक है — लंच प्लेट 1 सलाद से शुरू करें, शाम की चीनी व चाय-बिस्कुट कम करें, रोज़ 30 मिनट चलें।",tipWeightUp:"वजन बढ़ा है — इस हफ्ते पानी, देर का डिनर व वीकेंड स्नैक्स जांचें।",tipGood:"बढ़िया प्रगति! प्लान, पानी व रोज़ की वॉक जारी रखें।",tipWater:"सुझाया गया पानी दिन भर पिएं — बोतल साथ रखें।",shareNote:"यह लिंक रखने वाला कोई भी यह पेज देख सकता है, इसलिए केवल भरोसे के परिवार के साथ शेयर करें।",byArpita:"अर्पिता — सर्टिफाइड न्यूट्रिशनिस्ट व डायटीशियन (13+ वर्षों का अनुभव)",imported:"बैकअप इम्पोर्ट हो गया ✓",badFile:"वह फाइल पढ़ी नहीं जा सकी।",needNameMobile:"नाम व 10-अंकों का मोबाइल आवश्यक है।",needWeight:"चेकअप के लिए वजन डालें।",tapPoint:"तारीख व मान के लिए बिंदु पर टैप करें",idealWeight:"भारतीय आइडियल वेट (ICMR-NIN)",idealNote:"ICMR-NIN भारतीय BMI 18.5–22.9 स्वस्थ रेंज पर आधारित।",insideRange:"स्वस्थ भारतीय रेंज में ✓",aboveRange:"~{y} kg स्वस्थ भारतीय रेंज से ऊपर",belowRange:"~{y} kg स्वस्थ भारतीय रेंज से नीचे",myClients:"मेरे क्लाइंट्स",searchPh:"नाम या मोबाइल से खोजें...",openScan:"खोलें / स्कैन जोड़ें",backClients:"← मेरे क्लाइंट्स पर वापस",noMatch:"आपकी खोज से मेल खाने वाले क्लाइंट नहीं हैं।",stHealthy:"स्वस्थ",stNormal:"सामान्य",stFit:"स्वस्थ",stIdeal:"सामान्य",stElevated:"थोड़ा अधिक",stAboveFit:"थोड़ा अधिक",stOverweight:"थोड़ा अधिक",stHigh:"अधिक",stObese:"अधिक",stLow:"कम",stLowMuscle:"कम — मसल बढ़ाएं",stUnderweight:"कम वजन",holoTitle:"बॉडी स्कैन",holoAlert:"⚠️ {n} अधिक जोखिम वाले हिस्सों पर ध्यान चाहिए — निरंतरता और मार्गदर्शन से यह बदल सकता है!",holoDisclaimer:"इंटरैक्टिव वेलनेस चित्र — यह मेडिकल CT/MRI स्कैन नहीं है।",addScan:"+ नया स्कैन",sortRecent:"हाल के",sortAz:"A–Z",scans:"{n} स्कैन",waAria:"{name} को WhatsApp",cloudSynced:"क्लाउड सिंक हो गया ☁️",cloudOffline:"ऑफलाइन — लोकल मोड",cloudConnecting:"क्लाउड से जोड़ रहे हैं…",cloudErr:"क्लाउड सिंक नहीं हुआ — इस डिवाइस पर सहेजा गया। इंटरनेट / Firebase नियम जांचें।",searching:"खोज रहे हैं…",cloudSignIn:"सिंक के लिए Google से साइन इन करें ☁️",cloudSignInBtn:"Google से साइन इन करें",cloudSignOut:"साइन आउट",cloudDenied:"यह Google खाता सिंक नहीं कर सकता — अर्पिता के ईमेल से साइन इन करें",cloudAccount:"क्लाउड खाता: {email}",cloudAuthErr:"Google साइन इन नहीं हुआ — फिर कोशिश करें।"}
+en:{title:"My Progress",client:"My Progress (Client)",coach:"Coach Panel",clientHelp:"Open the personal progress link Arpita sent you on WhatsApp — your graphs open instantly, no login needed. Or enter your Mobile No + 4-digit PIN below.",mobile:"Mobile No",pin4:"4-digit Client PIN",lookup:"View My Progress",notFound:"No record found. Check Mobile No + PIN, or open the WhatsApp link Arpita sent you.",coachPin:"Coach PIN",unlock:"Unlock Coach Panel",wrongPin:"Incorrect PIN.",pinNote:"Front-end PIN is casual privacy only. Client data syncs to the Firebase cloud across your devices — keep the Coach PIN private and export a backup regularly.",clients:"Clients",addClient:"＋ New Client",noClients:"No clients yet. Add your first client from the Coach Panel.",exportB:"Export Backup (.json)",importB:"Import Backup (.json)",changePin:"Change Coach PIN",newPin:"New PIN",save:"Save",saved:"Saved ✓",profile:"Client Profile",checkup:"Add Scan Checkup (30 seconds)",history:"Checkup History",sendWa:"Send Progress + Graph on WhatsApp",back:"← All Clients",edit:"Edit Profile",delClient:"Delete Client",delCheck:"Delete",confirmDel:"Delete this? This cannot be undone.",latest:"Latest",vsPrev:"vs previous",vsDay1:"vs Day 1",charts:"Your Progress Graphs",gauges:"Where You Stand (Normal Values)",milestones:"Milestones Earned",tips:"Coach Tips For You",water:"Recommended Water",cleanse:"6-Day Body Cleansing Programme — ask Arpita for your next cycle",goal:"Goal",age:"Age",height:"Height",gender:"Gender",female:"Female",male:"Male",weightLoss:"Weight Loss",weightGain:"Weight Gain",yes:"Yes",no:"No",maintenance:"Maintenance",muscleGain:"Muscle Gain",date:"Date",weight:"Weight (kg)",vf:"Visceral Fat (VF)",tsf:"TSF",fat:"Total Fat %",mage:"Metabolic Age",bmi:"BMI",bmr:"BMR",muscle:"Ske. Muscle %",note:"General Instructions / Coach Note",healthy:"Healthy",fit:"Fit",ideal:"Ideal",over:"Overweight",obese:"Obese",name:"Name",birth:"Birth Date",address:"Address (private)",email:"Email (private)",profession:"Profession",workHours:"Work Hours",discomforts:"Discomforts (private)",medication:"Medication (private)",habits:"Lifestyle Habits (qty / duration)",exercise:"Exercise",waterH:"Water",smoking:"Smoking",alcohol:"Alcohol",tea:"Tea / Coffee",soft:"Soft Drinks",milk:"Milk",meals:"Meal Recall (items & time)",breakfast:"Breakfast",lunch:"Lunch",snacks:"Snacks",dinner:"Dinner",heightCm:"Height (cm)",heightFt:"Height (ft)",heightIn:"Height (in)",addCheck:"Save Checkup",firstVisit:"First Visit Complete",lost2:"2+ kg Lost",lost5:"5+ kg Lost",lost7:"7+ kg Lost",lost10:"10+ kg Lost",lostN:"{n}+ kg Lost",vfHealthy:"VF in Healthy Range",muscleGained:"Muscle Gained",mageDropped:"Metabolic Age Dropped",tipMuscle:"Muscle is down — add protein at every meal (dal, eggs, paneer, sprouts, curd).",tipVf:"Visceral fat is high — start lunch with Plate 1 salad, cut evening sugar & tea-biscuits, and walk 30 minutes daily.",tipWeightUp:"Weight went up — check water intake, late dinner and weekend snacks this week.",tipGood:"Great progress! Stay consistent with your plan, water and daily walk.",tipWater:"Drink your recommended water through the day — keep a bottle with you.",shareNote:"Anyone with this progress link can view this page, so share it only with family you trust.",byArpita:"Arpita — Certified Nutritionist & Dietitian (13+ yrs exp.)",imported:"Backup imported ✓",badFile:"That file could not be read.",needNameMobile:"Name and 10-digit mobile are required.",needWeight:"Enter weight for the checkup.",tapPoint:"Tap a point for date & value",idealWeight:"Indian Ideal Weight (ICMR-NIN)",idealNote:"Based on ICMR-NIN Indian BMI 18.5–22.9 healthy range.",insideRange:"Inside healthy Indian range ✓",aboveRange:"~{y} kg above healthy Indian range",belowRange:"~{y} kg below healthy Indian range",myClients:"My Clients",searchPh:"Search by name or mobile...",openScan:"Open / Add Scan",backClients:"← Back to My Clients",noMatch:"No clients match your search.",stHealthy:"Healthy",stNormal:"Normal",stFit:"Fit",stIdeal:"Ideal",stElevated:"Elevated",stAboveFit:"Above Fit",stOverweight:"Overweight",stHigh:"High",stObese:"Obese",stLow:"Low",stLowMuscle:"Low — Build Muscle",stUnderweight:"Underweight",holoTitle:"Body Scan",holoAlert:"⚠️ {n} high-risk zone(s) need attention — consistency & guidance can reverse this!",holoDisclaimer:"Interactive wellness illustration — not a medical CT/MRI scan.",addScan:"+ Add Scan",sortRecent:"Recent",sortAz:"A–Z",scans:"{n} scans",waAria:"WhatsApp {name}",cloudSynced:"Cloud Synced ☁️",cloudOffline:"Offline — Local Mode",cloudConnecting:"Connecting to cloud…",cloudErr:"Cloud sync failed — saved on this device. Check internet / Firebase rules.",searching:"Searching…",cloudSignIn:"Sign in with Google to sync ☁️",cloudSignInBtn:"Sign in with Google",cloudSignOut:"Sign out",cloudDenied:"This Google account can't sync — sign in with Arpita's email",cloudAccount:"Cloud account: {email}",cloudAuthErr:"Google sign-in failed — please try again.",scanHealthy:"Healthy",scanImproving:"Improving",scanFocus:"Needs Focus",scanTap:"Tap a zone or label to see details",scanNormal:"Normal"},
+mr:{title:"माझी प्रगती",client:"माझी प्रगती (क्लायंट)",coach:"कोच पॅनल",clientHelp:"अर्पिताने WhatsApp वर पाठवलेली तुमची वैयक्तिक प्रगती लिंक उघडा — लॉगिनशिवाय ग्राफ लगेच दिसतील. किंवा खाली मोबाईल नंबर + ४-अंकी PIN टाका.",mobile:"मोबाईल नंबर",pin4:"४-अंकी क्लायंट PIN",lookup:"माझी प्रगती पहा",notFound:"रेकॉर्ड सापडला नाही. मोबाईल नंबर + PIN तपासा, किंवा अर्पिताने पाठवलेली WhatsApp लिंक उघडा.",coachPin:"कोच PIN",unlock:"कोच पॅनल उघडा",wrongPin:"चुकीचा PIN.",pinNote:"हा PIN फक्त साधी गोपनीयता आहे. क्लायंट डेटा Firebase क्लाउडमध्ये तुमच्या डिव्हाइसवर सिंक होतो — Coach PIN खाजगी ठेवा व नियमित बॅकअप घ्या.",clients:"क्लायंट्स",addClient:"＋ नवीन क्लायंट",noClients:"अजून क्लायंट नाहीत. कोच पॅनलमधून पहिला क्लायंट जोडा.",exportB:"बॅकअप डाउनलोड (.json)",importB:"बॅकअप इम्पोर्ट (.json)",changePin:"कोच PIN बदला",newPin:"नवीन PIN",save:"जतन करा",saved:"जतन झाले ✓",profile:"क्लायंट माहिती",checkup:"स्कॅन चेकअप जोडा (३० सेकंद)",history:"चेकअप इतिहास",sendWa:"WhatsApp वर प्रगती + ग्राफ पाठवा",back:"← सर्व क्लायंट्स",edit:"माहिती बदला",delClient:"क्लायंट हटवा",delCheck:"हटवा",confirmDel:"हे हटवायचे का? परत मिळणार नाही.",latest:"नवीनतम",vsPrev:"मागीलपेक्षा",vsDay1:"पहिल्या दिवसापेक्षा",charts:"तुमचे प्रगती ग्राफ",gauges:"तुमची स्थिती (सामान्य मूल्ये)",milestones:"मिळालेले टप्पे",tips:"तुमच्यासाठी कोच टिप्स",water:"शिफारस केलेले पाणी",cleanse:"६-दिवस बॉडी क्लीन्सिंग कार्यक्रम — पुढील सायकलबद्दल अर्पिताला विचारा",goal:"ध्येय",age:"वय",height:"उंची",gender:"लिंग",female:"महिला",male:"पुरुष",weightLoss:"वजन कमी करणे",weightGain:"वजन वाढवणे",yes:"होय",no:"नाही",maintenance:"वजन टिकवणे",muscleGain:"स्नायू वाढवणे",date:"तारीख",weight:"वजन (kg)",vf:"व्हिसेरल फॅट (VF)",tsf:"TSF",fat:"एकूण फॅट %",mage:"मेटाबॉलिक वय",bmi:"BMI",bmr:"BMR",muscle:"स्नायू %",note:"सामान्य सूचना / कोच नोट",healthy:"निरोगी",fit:"फिट",ideal:"आदर्श",over:"जास्त वजन",obese:"स्थूलता",name:"नाव",birth:"जन्मतारीख",address:"पत्ता (खाजगी)",email:"ईमेल (खाजगी)",profession:"व्यवसाय",workHours:"कामाचे तास",discomforts:"त्रास (खाजगी)",medication:"औषधे (खाजगी)",habits:"जीवनशैली सवयी (प्रमाण / वेळ)",exercise:"व्यायाम",waterH:"पाणी",smoking:"धूम्रपान",alcohol:"मद्य",tea:"चहा / कॉफी",soft:"सॉफ्ट ड्रिंक्स",milk:"दूध",meals:"जेवण आठवण (पदार्थ व वेळ)",breakfast:"नाश्ता",lunch:"दुपारचे जेवण",snacks:"स्नॅक्स",dinner:"रात्रीचे जेवण",heightCm:"उंची (cm)",heightFt:"उंची (ft)",heightIn:"उंची (in)",addCheck:"चेकअप जतन करा",firstVisit:"पहिली भेट पूर्ण",lost2:"२+ किलो कमी",lost5:"५+ किलो कमी",lost7:"७+ किलो कमी",lost10:"१०+ किलो कमी",lostN:"{n}+ किलो कमी",vfHealthy:"VF निरोगी श्रेणीत",muscleGained:"स्नायू वाढले",mageDropped:"मेटाबॉलिक वय कमी",tipMuscle:"स्नायू कमी झाले — प्रत्येक जेवणात प्रथिने घ्या (डाळ, अंडी, पनीर, मोड आलेली कडधान्ये, दही).",tipVf:"व्हिसेरल फॅट जास्त आहे — दुपारचे जेवण प्लेट १ सॅलडने सुरू करा, संध्याकाळची साखर व चहा-बिस्किटे कमी करा, रोज ३० मिनिटे चाला.",tipWeightUp:"वजन वाढले — या आठवड्यात पाणी, उशिरा जेवण व वीकेंड स्नॅक्स तपासा.",tipGood:"छान प्रगती! प्लॅन, पाणी व रोजचे चालणे सातत्याने ठेवा.",tipWater:"शिफारस केलेले पाणी दिवसभर प्या — बाटली सोबत ठेवा.",shareNote:"ही लिंक असलेला कोणीही हे पेज पाहू शकतो, म्हणून फक्त विश्वासाच्या कुटुंबीयांसोबत शेअर करा.",byArpita:"अर्पिता — सर्टिफाइड न्यूट्रिशनिस्ट व डायटिशियन (१३+ वर्षांचा अनुभव)",imported:"बॅकअप इम्पोर्ट झाला ✓",badFile:"ती फाइल वाचता आली नाही.",needNameMobile:"नाव व १०-अंकी मोबाईल आवश्यक आहे.",needWeight:"चेकअपसाठी वजन टाका.",tapPoint:"तारीख व मूल्यासाठी बिंदूवर टॅप करा",idealWeight:"भारतीय आयडल वेट (ICMR-NIN)",idealNote:"ICMR-NIN भारतीय BMI 18.5–22.9 निरोगी श्रेणीवर आधारित.",insideRange:"निरोगी भारतीय श्रेणीत ✓",aboveRange:"~{y} kg निरोगी भारतीय श्रेणीपेक्षा जास्त",belowRange:"~{y} kg निरोगी भारतीय श्रेणीपेक्षा कमी",myClients:"माझे क्लायंट्स",searchPh:"नाव किंवा मोबाईलने शोधा...",openScan:"उघडा / स्कॅन जोडा",backClients:"← माझ्या क्लायंट्सकडे परत",noMatch:"तुमच्या शोधाशी जुळणारे क्लायंट नाहीत.",stHealthy:"निरोगी",stNormal:"योग्य",stFit:"योग्य",stIdeal:"योग्य",stElevated:"थोडे जास्त",stAboveFit:"थोडे जास्त",stOverweight:"थोडे जास्त",stHigh:"जास्त धोका",stObese:"जास्त धोका",stLow:"कमी",stLowMuscle:"कमी — मसल वाढवा",stUnderweight:"कमी वजन",holoTitle:"बॉडी स्कॅन",holoAlert:"⚠️ {n} जास्त धोका असलेले भाग लक्ष देण्यासारखे आहेत — सातत्य आणि मार्गदर्शनाने हे बदलू शकते!",holoDisclaimer:"इंटरॲक्टिव्ह वेलनेस चित्र — हा वैद्यकीय CT/MRI स्कॅन नाही.",addScan:"+ नवीन स्कॅन",sortRecent:"अलीकडील",sortAz:"A–Z",scans:"{n} स्कॅन",waAria:"{name} यांना WhatsApp",cloudSynced:"क्लाउड सिंक झाले ☁️",cloudOffline:"ऑफलाइन — लोकल मोड",cloudConnecting:"क्लाउडशी जोडत आहे…",cloudErr:"क्लाउड सिंक झाले नाही — या डिव्हाइसवर जतन झाले. इंटरनेट / Firebase नियम तपासा.",searching:"शोधत आहे…",cloudSignIn:"सिंकसाठी Google ने साइन इन करा ☁️",cloudSignInBtn:"Google ने साइन इन करा",cloudSignOut:"साइन आउट",cloudDenied:"हे Google खाते सिंक करू शकत नाही — अर्पिताच्या ईमेलने साइन इन करा",cloudAccount:"क्लाउड खाते: {email}",cloudAuthErr:"Google साइन इन झाले नाही — पुन्हा प्रयत्न करा.",scanHealthy:"निरोगी",scanImproving:"सुधारत आहे",scanFocus:"लक्ष द्या",scanTap:"माहितीसाठी भागावर किंवा लेबलवर टॅप करा",scanNormal:"सामान्य"},
+hi:{title:"मेरी प्रगति",client:"मेरी प्रगति (क्लाइंट)",coach:"कोच पैनल",clientHelp:"अर्पिता ने WhatsApp पर भेजा आपका पर्सनल प्रोग्रेस लिंक खोलें — बिना लॉगिन ग्राफ तुरंत दिखेंगे। या नीचे मोबाइल नंबर + 4-अंकों का PIN डालें।",mobile:"मोबाइल नंबर",pin4:"4-अंकों का क्लाइंट PIN",lookup:"मेरी प्रगति देखें",notFound:"रिकॉर्ड नहीं मिला। मोबाइल नंबर + PIN जांचें, या अर्पिता का भेजा WhatsApp लिंक खोलें।",coachPin:"कोच PIN",unlock:"कोच पैनल खोलें",wrongPin:"गलत PIN।",pinNote:"यह PIN केवल सामान्य गोपनीयता है। क्लाइंट डेटा Firebase क्लाउड में आपके डिवाइस पर सिंक होता है — Coach PIN निजी रखें व नियमित बैकअप लें।",clients:"क्लाइंट्स",addClient:"＋ नया क्लाइंट",noClients:"अभी क्लाइंट नहीं हैं। कोच पैनल से पहला क्लाइंट जोड़ें।",exportB:"बैकअप डाउनलोड (.json)",importB:"बैकअप इम्पोर्ट (.json)",changePin:"कोच PIN बदलें",newPin:"नया PIN",save:"सहेजें",saved:"सहेजा गया ✓",profile:"क्लाइंट जानकारी",checkup:"स्कैन चेकअप जोड़ें (30 सेकंड)",history:"चेकअप इतिहास",sendWa:"WhatsApp पर प्रगति + ग्राफ भेजें",back:"← सभी क्लाइंट्स",edit:"जानकारी बदलें",delClient:"क्लाइंट हटाएं",delCheck:"हटाएं",confirmDel:"क्या यह हटाएं? वापस नहीं मिलेगा।",latest:"नवीनतम",vsPrev:"पिछले से",vsDay1:"पहले दिन से",charts:"आपके प्रगति ग्राफ",gauges:"आपकी स्थिति (सामान्य मान)",milestones:"मिले हुए पड़ाव",tips:"आपके लिए कोच टिप्स",water:"सुझाया गया पानी",cleanse:"6-दिन बॉडी क्लीन्सिंग कार्यक्रम — अगले साइकल के लिए अर्पिता से पूछें",goal:"लक्ष्य",age:"उम्र",height:"कद",gender:"लिंग",female:"महिला",male:"पुरुष",weightLoss:"वजन घटाना",weightGain:"वजन बढ़ाना",yes:"हाँ",no:"नहीं",maintenance:"वजन बनाए रखना",muscleGain:"मांसपेशी बढ़ाना",date:"तारीख",weight:"वजन (kg)",vf:"विसरल फैट (VF)",tsf:"TSF",fat:"कुल फैट %",mage:"मेटाबॉलिक उम्र",bmi:"BMI",bmr:"BMR",muscle:"मांसपेशी %",note:"सामान्य निर्देश / कोच नोट",healthy:"स्वस्थ",fit:"फिट",ideal:"आदर्श",over:"अधिक वजन",obese:"मोटापा",name:"नाम",birth:"जन्म तिथि",address:"पता (निजी)",email:"ईमेल (निजी)",profession:"पेशा",workHours:"काम के घंटे",discomforts:"तकलीफ (निजी)",medication:"दवाएं (निजी)",habits:"जीवनशैली आदतें (मात्रा / समय)",exercise:"व्यायाम",waterH:"पानी",smoking:"धूम्रपान",alcohol:"शराब",tea:"चाय / कॉफी",soft:"सॉफ्ट ड्रिंक्स",milk:"दूध",meals:"भोजन याद (चीज़ें व समय)",breakfast:"नाश्ता",lunch:"लंच",snacks:"स्नैक्स",dinner:"डिनर",heightCm:"ऊंचाई (cm)",heightFt:"कद (ft)",heightIn:"कद (in)",addCheck:"चेकअप सहेजें",firstVisit:"पहली विज़िट पूरी",lost2:"2+ किलो कम",lost5:"5+ किलो कम",lost7:"7+ किलो कम",lost10:"10+ किलो कम",lostN:"{n}+ किलो कम",vfHealthy:"VF स्वस्थ रेंज में",muscleGained:"मांसपेशी बढ़ी",mageDropped:"मेटाबॉलिक उम्र घटी",tipMuscle:"मांसपेशी घटी है — हर भोजन में प्रोटीन लें (दाल, अंडे, पनीर, अंकुरित, दही)।",tipVf:"विसरल फैट अधिक है — लंच प्लेट 1 सलाद से शुरू करें, शाम की चीनी व चाय-बिस्कुट कम करें, रोज़ 30 मिनट चलें।",tipWeightUp:"वजन बढ़ा है — इस हफ्ते पानी, देर का डिनर व वीकेंड स्नैक्स जांचें।",tipGood:"बढ़िया प्रगति! प्लान, पानी व रोज़ की वॉक जारी रखें।",tipWater:"सुझाया गया पानी दिन भर पिएं — बोतल साथ रखें।",shareNote:"यह लिंक रखने वाला कोई भी यह पेज देख सकता है, इसलिए केवल भरोसे के परिवार के साथ शेयर करें।",byArpita:"अर्पिता — सर्टिफाइड न्यूट्रिशनिस्ट व डायटीशियन (13+ वर्षों का अनुभव)",imported:"बैकअप इम्पोर्ट हो गया ✓",badFile:"वह फाइल पढ़ी नहीं जा सकी।",needNameMobile:"नाम व 10-अंकों का मोबाइल आवश्यक है।",needWeight:"चेकअप के लिए वजन डालें।",tapPoint:"तारीख व मान के लिए बिंदु पर टैप करें",idealWeight:"भारतीय आइडियल वेट (ICMR-NIN)",idealNote:"ICMR-NIN भारतीय BMI 18.5–22.9 स्वस्थ रेंज पर आधारित।",insideRange:"स्वस्थ भारतीय रेंज में ✓",aboveRange:"~{y} kg स्वस्थ भारतीय रेंज से ऊपर",belowRange:"~{y} kg स्वस्थ भारतीय रेंज से नीचे",myClients:"मेरे क्लाइंट्स",searchPh:"नाम या मोबाइल से खोजें...",openScan:"खोलें / स्कैन जोड़ें",backClients:"← मेरे क्लाइंट्स पर वापस",noMatch:"आपकी खोज से मेल खाने वाले क्लाइंट नहीं हैं।",stHealthy:"स्वस्थ",stNormal:"सामान्य",stFit:"स्वस्थ",stIdeal:"सामान्य",stElevated:"थोड़ा अधिक",stAboveFit:"थोड़ा अधिक",stOverweight:"थोड़ा अधिक",stHigh:"अधिक",stObese:"अधिक",stLow:"कम",stLowMuscle:"कम — मसल बढ़ाएं",stUnderweight:"कम वजन",holoTitle:"बॉडी स्कैन",holoAlert:"⚠️ {n} अधिक जोखिम वाले हिस्सों पर ध्यान चाहिए — निरंतरता और मार्गदर्शन से यह बदल सकता है!",holoDisclaimer:"इंटरैक्टिव वेलनेस चित्र — यह मेडिकल CT/MRI स्कैन नहीं है।",addScan:"+ नया स्कैन",sortRecent:"हाल के",sortAz:"A–Z",scans:"{n} स्कैन",waAria:"{name} को WhatsApp",cloudSynced:"क्लाउड सिंक हो गया ☁️",cloudOffline:"ऑफलाइन — लोकल मोड",cloudConnecting:"क्लाउड से जोड़ रहे हैं…",cloudErr:"क्लाउड सिंक नहीं हुआ — इस डिवाइस पर सहेजा गया। इंटरनेट / Firebase नियम जांचें।",searching:"खोज रहे हैं…",cloudSignIn:"सिंक के लिए Google से साइन इन करें ☁️",cloudSignInBtn:"Google से साइन इन करें",cloudSignOut:"साइन आउट",cloudDenied:"यह Google खाता सिंक नहीं कर सकता — अर्पिता के ईमेल से साइन इन करें",cloudAccount:"क्लाउड खाता: {email}",cloudAuthErr:"Google साइन इन नहीं हुआ — फिर कोशिश करें।",scanHealthy:"स्वस्थ",scanImproving:"सुधर रहा है",scanFocus:"ध्यान दें",scanTap:"जानकारी के लिए हिस्से या लेबल पर टैप करें",scanNormal:"सामान्य"}
 };
 var lang='en';try{lang=localStorage.getItem('ftLang')||'en';}catch(e){}
 if(!T[lang])lang='en';
@@ -345,7 +345,7 @@ function dashboard(c,readOnly){
       return '<div class="stat"><div class="l">'+esc(t(m.label))+'</div><div class="v">'+fmt(l[m.k])+(m.unit?' <small>'+m.unit+'</small>':'')+'</div>'
       +deltaBadge(c,m,p,l,t('vsPrev'))+deltaBadge(c,m,ck.length>1?f:null,l,t('vsDay1'))+'</div>';}).join('')+'</div>';}
   if(l&&l.note)html+='<div class="tip">'+esc(l.note)+'</div>';
-  html+='</section>'+holoCard(c,l,fem)+'</div>';
+  html+='</section>'+holoCard(c,l,fem,ck)+'</div>';
   var ms=milestones(c);
   if(ms.length)html+='<section class="card"><h2>🏆 '+esc(t('milestones'))+'</h2>'+ms.map(function(m){return '<span class="badge">'+esc(m)+'</span>';}).join('')+'</section>';
   html+='<h2 style="margin:22px 4px 0">📈 '+esc(t('charts'))+'</h2>'
@@ -371,66 +371,96 @@ function dashboard(c,readOnly){
 }
 /* Static Body Scan (anatomical hologram image, laser + heat zones) */
 var pendingHolo=null,holoState=null;
-function holoCard(c,l,fem){
-  var zones=[
-    {k:'vf',label:'VF',val:l?l.vf:null,st:l?gaugeStatus('vf',l.vf,fem):null},
-    {k:'tsf',label:'TSF',val:l?l.tsf:null,st:l?gaugeStatus('tsf',l.tsf,fem):null},
-    {k:'fat',label:t('fat'),val:l?l.fat:null,st:l?gaugeStatus('fat',l.fat,fem):null},
-    {k:'muscle',label:t('muscle'),val:l?l.muscle:null,st:l?gaugeStatus('muscle',l.muscle,fem):null},
-    {k:'bmi',label:'BMI',val:l?l.bmi:null,st:l?gaugeStatus('bmi',l.bmi,fem):null}];
-  pendingHolo={fem:fem,zones:zones};
-  var COL={good:'#34D399',warn:'#F5B942',bad:'#EF4444'};
-  function zc(k){var z=zones.filter(function(x){return x.k===k;})[0];return z&&z.st?COL[z.st.cls]:'#34D399';}
-  function zcls(k){var z=zones.filter(function(x){return x.k===k;})[0];return z&&z.st?z.st.cls:'none';}
-  var reds=zones.filter(function(z){return z.st&&z.st.cls==='bad';}).length;
-  var chips=zones.filter(function(z){return z.st;}).map(function(z){
-    return '<span class="hchip '+z.st.cls+'">'+esc(z.label)+' '+fmt(z.val)+' · '+esc(z.st.text)+'</span>';}).join('');
+function scanStatus(kind,val,fem){
+  var v=num(val);if(v==null)return null;
+  if(kind==='vf')return v<=(fem?4:8)?'good':v<=(fem?8:12)?'warn':'bad';
+  if(kind==='tsf')return (v>=8&&v<=(fem?20:15))?'good':v<=(fem?26:21)?'warn':'bad';
+  if(kind==='fat')return v<=(fem?25:15)?'good':v<=(fem?32:22)?'warn':'bad';
+  if(kind==='bmi')return v<23?'good':v<30?'warn':'bad';
+  if(kind==='muscle')return v>=(fem?27:35)?'good':v>=(fem?23:30)?'warn':'bad';
+  return null;
+}
+function holoCard(c,l,fem,ck){
+  ck=ck||(l?[l]:[]);
+  var defs=[
+    {k:'tsf',label:'TSF',range:fem?'8–20':'8–15'},
+    {k:'vf',label:'VF',range:fem?'1–4':'1–8'},
+    {k:'fat',label:t('fat'),range:'≤'+(fem?'25%':'15%')},
+    {k:'muscle',label:t('muscle'),range:'≥'+(fem?'27%':'35%')},
+    {k:'bmi',label:'BMI',range:'<23'}];
+  function zonesFor(kk){return defs.map(function(d){var v=kk?kk[d.k]:null;return{k:d.k,label:d.label,range:d.range,val:v,cls:scanStatus(d.k,v,fem),pill:kk?gaugeStatus(d.k,v,fem):null};});}
+  var cur=zonesFor(l);
+  pendingHolo={fem:fem,dates:ck.map(function(kk){return{date:kk.date,zones:zonesFor(kk)};})};
+  function z(k){return cur.filter(function(x){return x.k===k;})[0];}
+  function zc(k){var x=z(k);return x&&x.cls?x.cls:'none';}
+  var reds=cur.filter(function(x){return x.cls==='bad';}).length;
+  var chips=cur.filter(function(x){return x.pill;}).map(function(x){
+    return '<button type="button" class="hchip '+x.pill.cls+'" data-chip="'+x.k+'">'+esc(x.label)+' '+fmt(x.val)+' · '+esc(x.pill.text)+'</button>';}).join('');
   var img=fem?'assets/holo-female.png':'assets/holo-male.png';
-  function zone(k){return zones.filter(function(x){return x.k===k;})[0];}
-  var vfZ=zone('vf'),tsfZ=zone('tsf');
-  /* VF heat-core size scales with the real VF value */
-  var vfSize=22,vfCore=['#a7f3d0','#34d399'];
-  if(vfZ&&vfZ.st){
-    var vfBadAt=fem?10:13,vfWarnAt=fem?5:9,v=parseFloat(vfZ.val)||0;
-    if(vfZ.st.cls==='bad'){vfSize=Math.round(Math.min(82,Math.max(54,54+(v-vfBadAt)*4)));vfCore=['#ff6b6b','#ef4444'];}
-    else if(vfZ.st.cls==='warn'){vfSize=Math.round(Math.min(50,Math.max(38,38+(v-vfWarnAt)*3)));vfCore=['#fbbf24','#f59e0b'];}
+  function pill(k){
+    var x=z(k);if(!x||!x.cls)return '';
+    return '<button type="button" class="holoCallout '+k+' '+x.cls+'" data-pill="'+k+'"><span class="dot"></span>'+esc(x.label)+' '+fmt(x.val)+'</button>';
   }
-  function orb(){
-    if(zcls('vf')==='none')return '';
-    return '<span class="holoZone holoOrb '+zcls('vf')+'" style="top:41%;left:50%;width:'+vfSize+'px;height:'+vfSize+'px;--zc:'+zc('vf')+';--core1:'+vfCore[0]+';--core2:'+vfCore[1]+'">'
-      +(zcls('vf')==='bad'?'<i class="vfShock"></i><i class="vfShock s2"></i>':'')+'</span>';
-  }
-  function torso(){
-    if(zcls('tsf')==='none')return '';
-    return '<span class="holoZone holoTorso '+zcls('tsf')+'" style="--zc:'+zc('tsf')+'"></span>';
-  }
-  function ring(k,top,extra){
-    if(zcls(k)==='none')return '';
-    return '<span class="holoZone holoRing '+extra+' '+zcls(k)+'" style="top:'+top+'%;left:50%;--zc:'+zc(k)+'"><i></i><i class="r2"></i></span>';
-  }
-  function callout(z,cls,label){
-    if(!z||!z.st||z.st.cls==='good')return '';
-    return '<span class="holoCallout '+cls+' '+z.st.cls+'">'+esc(label)+' '+fmt(z.val)+' · '+esc(z.st.text)+'</span>';
-  }
-  var stage='<div class="holoWrap" id="holoWrap" role="img" aria-label="'+esc(t('holoTitle'))+'">'
-    +'<div class="holoHalo" style="--halo:'+zc('fat')+'55"></div><div class="holoCone"></div>'
+  var dates=ck.length>1?'<div class="scanDates" id="scanDates">'+ck.map(function(kk,i){
+    return '<button type="button" data-scanidx="'+i+'" aria-pressed="'+(i===ck.length-1)+'">'+esc(kk.date)+'</button>';}).join('')+'</div>':'';
+  var stage='<div class="holoWrap" id="holoWrap">'
+    +'<span class="hud tl"></span><span class="hud tr"></span><span class="hud bl"></span><span class="hud br"></span>'
     +'<div class="holoStage"><div class="holoBody">'
     +'<div class="holoPlane"><img class="holoImg" src="'+img+'" alt=""></div>'
-    +'<span class="holoOrbit o1"></span><span class="holoOrbit o2"></span><span class="holoOrbit o3"></span>'
-    +(zcls('muscle')!=='none'?'<span class="holoZone holoShoulder" style="top:23%;left:25%;--zc:'+zc('muscle')+'"></span><span class="holoZone holoShoulder" style="top:23%;left:75%;--zc:'+zc('muscle')+'"></span>':'')
-    +orb()
-    +torso()
-    +((zcls('bmi')==='warn'||zcls('bmi')==='bad')?ring('bmi',70,'holoKnee'):'')
-    +'</div></div><div class="holoLaser"></div><div class="holoPedestal"></div>'
-    +callout(vfZ,'vf','VF')+callout(tsfZ,'tsf','TSF')
+    +(zc('fat')!=='none'?'<span class="holoZone holoAura '+zc('fat')+'" data-zone="fat"></span>':'')
+    +(zc('tsf')!=='none'?'<span class="holoZone holoTorso '+zc('tsf')+'" data-zone="tsf"></span>':'')
+    +(zc('vf')!=='none'?'<span class="holoZone holoBelly '+zc('vf')+'" data-zone="vf"></span>':'')
+    +(zc('muscle')!=='none'?'<span class="holoZone holoMuscleArm l '+zc('muscle')+'" data-zone="muscle"></span><span class="holoZone holoMuscleArm r '+zc('muscle')+'" data-zone="muscle"></span><span class="holoZone holoMuscleLeg l '+zc('muscle')+'" data-zone="muscle"></span><span class="holoZone holoMuscleLeg r '+zc('muscle')+'" data-zone="muscle"></span>':'')
+    +(zc('bmi')!=='none'?'<span class="holoZone holoKnee '+zc('bmi')+'" data-zone="bmi"></span>':'')
+    +'</div></div><div class="holoLaser"></div>'
+    +pill('tsf')+pill('vf')+pill('muscle')+pill('fat')
     +'</div>';
-  return '<section class="card"><h2>🧬 '+esc(t('holoTitle'))+'</h2>'+stage
-    +(chips?'<div>'+chips+'</div>':'')
-    +(reds?'<div class="holoAlert">'+esc(t('holoAlert').replace('{n}',reds))+'</div>':'')
+  return '<section class="card"><h2>🧬 '+esc(t('holoTitle'))+'</h2>'+dates+stage
+    +'<div class="scanReadout" id="scanReadout">'+esc(t('scanTap'))+'</div>'
+    +'<div class="scanLegend"><span><i style="background:#34D399"></i>'+esc(t('scanHealthy'))+'</span><span><i style="background:#F59E0B"></i>'+esc(t('scanImproving'))+'</span><span><i style="background:#EF4444"></i>'+esc(t('scanFocus'))+'</span></div>'
+    +(chips?'<div id="scanChips">'+chips+'</div>':'')
+    +'<div class="holoAlert" id="scanAlert"'+(reds?'':' style="display:none"')+'>'+esc(t('holoAlert').replace('{n}',reds))+'</div>'
     +'<p class="muted small" style="margin:.6em 0 0">'+esc(t('holoDisclaimer'))+'</p></section>';
 }
 function disposeHolo(){holoState=null;}
-function initHolo(){/* static Body Scan: no rotation, tilt or drag listeners */}
+function initHolo(){
+  var wrap=document.getElementById('holoWrap');if(!wrap||!pendingHolo)return;
+  var data=pendingHolo,idx=data.dates.length-1,sel=null;
+  var readout=document.getElementById('scanReadout');
+  function statusWord(cls){return cls==='good'?t('scanHealthy'):cls==='warn'?t('scanImproving'):t('scanFocus');}
+  function show(k){
+    sel=k;wrap.classList.toggle('dimming',!!k);
+    wrap.querySelectorAll('[data-zone]').forEach(function(el){el.classList.toggle('sel',el.getAttribute('data-zone')===k);});
+    if(!k){readout.textContent=t('scanTap');return;}
+    var z=data.dates[idx].zones.filter(function(x){return x.k===k;})[0];
+    if(z)readout.textContent=z.label+' · '+fmt(z.val)+' · '+t('scanNormal')+' '+z.range+' · '+statusWord(z.cls);
+  }
+  function apply(i){
+    idx=i;var zones=data.dates[i].zones;
+    zones.forEach(function(z){
+      wrap.querySelectorAll('[data-zone="'+z.k+'"]').forEach(function(el){
+        el.classList.remove('good','warn','bad');if(z.cls)el.classList.add(z.cls);
+        el.style.display=z.cls?'':'none';});
+      var p=wrap.querySelector('[data-pill="'+z.k+'"]');
+      if(p){p.style.display=z.cls?'':'none';p.className='holoCallout '+z.k+' '+(z.cls||'');
+        p.innerHTML='<span class="dot"></span>'+esc(z.label)+' '+fmt(z.val);}
+      var ch=document.querySelector('[data-chip="'+z.k+'"]');
+      if(ch&&z.pill){ch.className='hchip '+z.pill.cls;ch.textContent=z.label+' '+fmt(z.val)+' · '+z.pill.text;ch.style.display='';}
+      else if(ch)ch.style.display='none';
+    });
+    var reds=zones.filter(function(z){return z.cls==='bad';}).length;
+    var al=document.getElementById('scanAlert');
+    if(al){al.style.display=reds?'':'none';al.textContent=t('holoAlert').replace('{n}',reds);}
+    document.querySelectorAll('[data-scanidx]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-scanidx')===i));});
+    show(sel);
+  }
+  wrap.querySelectorAll('[data-zone],[data-pill]').forEach(function(el){
+    el.addEventListener('click',function(){var k=el.getAttribute('data-zone')||el.getAttribute('data-pill');show(sel===k?null:k);});});
+  document.querySelectorAll('[data-chip]').forEach(function(el){
+    el.addEventListener('click',function(){var k=el.getAttribute('data-chip');show(sel===k?null:k);});});
+  document.querySelectorAll('[data-scanidx]').forEach(function(el){
+    el.addEventListener('click',function(){apply(+el.getAttribute('data-scanidx'));});});
+}
 function field(id,label,val,type,ph,cls){var extra=type==='number'?(id==='pf_age'?' step="1" inputmode="numeric"':' step="any" inputmode="decimal"'):'';return '<div'+(cls?' class="'+cls+'"':'')+'><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" type="'+(type||'text')+'"'+extra+' value="'+esc(val==null?'':val)+'" placeholder="'+esc(ph||'')+'"></div>';}
 
 function normOpt(v,opts){
