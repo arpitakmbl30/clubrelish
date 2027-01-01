@@ -84,9 +84,9 @@ function fmt(v,d){if(v==null||v==='')return'—';var n=num(v);return n==null?esc
 function toast(m){var el=document.getElementById('toast');el.textContent=m;el.style.display='block';setTimeout(function(){el.style.display='none';},2600);}
 function today(){return new Date().toISOString().slice(0,10);}
 /* DB */
-function loadDB(){try{var d=JSON.parse(localStorage.getItem('ftProgressDB')||'null');if(d&&Array.isArray(d.clients))return d;}catch(e){}return{pin:'2027',clients:[]};}
+function loadDB(){try{var d=JSON.parse(localStorage.getItem('ftProgressDB')||'null');if(d&&Array.isArray(d.clients))return d;}catch(e){}return{pin:'9211',clients:[]};}
 function saveDB(){try{localStorage.setItem('ftProgressDB',JSON.stringify(DB));}catch(e){}}
-var DB=loadDB();if(!DB.pin)DB.pin='2027';
+var DB=loadDB();if(!DB.pin||DB.pin==='2027'){DB.pin='9211';saveDB();}
 var coachUnlocked=false,currentId=null,mode='client';
 /* Magic link encode/decode — private fields excluded */
 function snapshot(c){return{v:1,n:c.name,g:c.gender,goal:c.goal,age:c.age,h:c.heightCm,ck:(c.checkups||[]).map(function(k){return{d:k.date,w:k.weight,vf:k.vf,tsf:k.tsf,f:k.fat,ma:k.mage,bmi:k.bmi,bmr:k.bmr,m:k.muscle,note:k.note};})};}
@@ -308,7 +308,7 @@ function bind(){
   if(im)im.onchange=function(){
     var f=im.files[0];if(!f)return;var r=new FileReader();
     r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!Array.isArray(d.clients))throw 0;
-      DB=d;if(!DB.pin)DB.pin='2027';saveDB();toast(t('imported'));render();}catch(e){toast(t('badFile'));}};
+      DB=d;if(!DB.pin||DB.pin==='2027')DB.pin='9211';saveDB();toast(t('imported'));render();}catch(e){toast(t('badFile'));}};
     r.readAsText(f);
   };
   var cp=document.getElementById('changePinBtn');
