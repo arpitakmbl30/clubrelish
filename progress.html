@@ -487,23 +487,11 @@ function jumpToScan(){
   if(w)setTimeout(function(){try{w.focus({preventScroll:true});}catch(e){w.focus();}},smooth?450:50);
 }
 function waReport(c){
-  var ck=sorted(c),l=ck[ck.length-1],p=ck.length>1?ck[ck.length-2]:null;
-  var lines=['Namaste '+c.name+'! 🌿','Fit Treat with Arpita — '+t('title')+(l?' ('+l.date+')':'')];
-  if(l){
-    if(p&&num(p.weight)!=null&&num(l.weight)!=null){var d=+(num(l.weight)-num(p.weight)).toFixed(1);
-      lines.push('⚖️ '+t('weight')+': '+fmt(p.weight)+' → '+fmt(l.weight)+' kg ('+(d>0?'+':'')+d+' kg)');}
-    else if(num(l.weight)!=null)lines.push('⚖️ '+t('weight')+': '+fmt(l.weight)+' kg');
-    if(num(l.fat)!=null)lines.push('🔥 '+t('fat')+': '+fmt(l.fat)+'%');
-    if(num(l.muscle)!=null)lines.push('💪 '+t('muscle')+': '+fmt(l.muscle)+'%');
-    if(num(l.vf)!=null)lines.push('🎯 VF: '+fmt(l.vf));
-    if(num(l.mage)!=null)lines.push('✨ '+t('mage')+': '+fmt(l.mage));
-    var tp=tips(c);if(tp.length)lines.push('💡 '+tp[0]);
-  }
-  if(idealText(heightCmOf(c)))lines.push('🎯 '+idealText(heightCmOf(c)));
-  lines.push('📈 '+magicLink(c));
-  lines.push(t('byArpita'));
-  var mob=normMobile(c.mobile);
-  return 'https://wa.me/91'+mob+'?text='+encodeURIComponent(lines.join('\n'));
+  var name=c.name||'',link=magicLink(c),msg;
+  if(lang==='mr')msg=['नमस्कार '+name+'! ✨','*Fit Treat with Arpita* (सर्टिफाइड न्यूट्रिशनिस्ट व डायटिशियन · १३+ वर्षांचा अनुभव) कडील तुमचा आजचा *बॉडी चेकअप रिपोर्ट व प्रोग्रेस ग्राफ* तयार आहे!','','तुमचा Body Scan, ग्राफ्स आणि टिप्स पाहण्यासाठी खालील लिंकवर क्लिक करा 👇',link].join('\n');
+  else if(lang==='hi')msg=['नमस्ते '+name+'! ✨','*Fit Treat with Arpita* (सर्टिफाइड न्यूट्रिशनिस्ट व डायटीशियन · 13+ वर्षों का अनुभव) की तरफ़ से आपकी आज की *बॉडी चेकअप रिपोर्ट व प्रोग्रेस ग्राफ* तैयार है!','','अपना Body Scan, ग्राफ और टिप्स देखने के लिए नीचे दी गई लिंक पर क्लिक करें 👇',link].join('\n');
+  else msg=['Hi '+name+'! ✨','Your latest Body Checkup Report & Progress Graph from *Fit Treat with Arpita* (Certified Nutritionist & Dietitian · 13+ yrs exp.) is ready!','','Tap here to view your Body Scan, graphs & tips 👇',link].join('\n');
+  return 'https://wa.me/91'+normMobile(c.mobile)+'?text='+encodeURIComponent(msg);
 }
 
 function goalLabelOf(c){return c.goal==='muscleGain'?t('muscleGain'):c.goal==='weightGain'?t('weightGain'):c.goal==='maintenance'?t('maintenance'):t('weightLoss');}
