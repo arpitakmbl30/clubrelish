@@ -41,6 +41,14 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.05);border:1px sol
 select option{color:#111}textarea{min-height:74px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+.scanGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.scanGrid>div{min-width:0}
+.scanGrid label{font-size:11.5px;margin:8px 0 4px}
+.scanGrid input{padding:8px 10px;min-height:38px;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+.scanDate{max-width:170px}
+.scanNote{grid-column:1/-1}
+#pf_age,#pf_hcm{max-width:130px;padding:8px 10px;min-height:38px;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.scanGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .stat{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25);border-radius:16px;padding:14px}
 .stat .v{font-size:1.55rem;font-weight:800}.stat .l{color:#A8B0A5;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
@@ -414,7 +422,7 @@ function holoCard(c,l,fem){
 }
 function disposeHolo(){holoState=null;}
 function initHolo(){/* static Body Scan: no rotation, tilt or drag listeners */}
-function field(id,label,val,type,ph){var extra=type==='number'?(id==='pf_age'?' step="1" inputmode="numeric"':' step="any" inputmode="decimal"'):'';return '<div><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" type="'+(type||'text')+'"'+extra+' value="'+esc(val==null?'':val)+'" placeholder="'+esc(ph||'')+'"></div>';}
+function field(id,label,val,type,ph,cls){var extra=type==='number'?(id==='pf_age'?' step="1" inputmode="numeric"':' step="any" inputmode="decimal"'):'';return '<div'+(cls?' class="'+cls+'"':'')+'><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" type="'+(type||'text')+'"'+extra+' value="'+esc(val==null?'':val)+'" placeholder="'+esc(ph||'')+'"></div>';}
 
 function normOpt(v,opts){
   if(v==null||v==='')return '';
@@ -466,14 +474,15 @@ function profileForm(c){
   return h;
 }
 function checkupForm(){
-  return '<form id="addScanSection" class="card"><h2>'+esc(t('checkup'))+'</h2><div class="grid">'
-  +field('ck_date',t('date'),today(),'date')
+  return '<form id="addScanSection" class="card"><h2>'+esc(t('checkup'))+'</h2>'
+  +field('ck_date',t('date'),today(),'date','','scanDate')
+  +'<div class="scanGrid">'
   +field('ck_weight',t('weight')+' *','','number')
   +field('ck_vf',t('vf'),'','number')+field('ck_tsf',t('tsf'),'','number')
   +field('ck_fat',t('fat'),'','number')+field('ck_mage',t('mage'),'','number')
   +field('ck_bmi',t('bmi')+' (auto)','','number')+field('ck_bmr',t('bmr'),'','number')
   +field('ck_muscle',t('muscle'),'','number')
-  +'</div><label for="ck_note">'+esc(t('note'))+'</label><textarea id="ck_note"></textarea>'
+  +'<div class="scanNote"><label for="ck_note">'+esc(t('note'))+'</label><textarea id="ck_note"></textarea></div></div>'
   +'<p class="muted small" id="ckWater"></p>'
   +'<p><button class="btn gold" type="submit" style="width:100%">'+esc(t('addCheck'))+'</button></p></form>';
 }
