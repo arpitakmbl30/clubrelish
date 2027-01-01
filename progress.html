@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Progress — Fit Treat with Arpita</title>
+<meta name="description" content="Track your weight, body fat, muscle and visceral fat progress with Arpita — Certified Nutritionist & Dietitian, 13+ years experience, Tidke Nagar, Nashik.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+body{margin:0;background:#0B120E;color:#F4F1E8;font-family:"Plus Jakarta Sans","Noto Sans Devanagari",sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:"Playfair Display","Noto Sans Devanagari",serif;line-height:1.25;margin:.2em 0 .4em}
+a{color:#D4AF37}button,input,select,textarea{font:inherit}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(212,175,55,.18)}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 90px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,18,14,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.35)}
+.hbar{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#F4F1E8;font-weight:800;letter-spacing:.08em;font-size:.82rem;margin-right:auto}
+.fmark{width:34px;height:34px;border:1px solid #D4AF37;border-radius:9px;display:grid;place-items:center;color:#D4AF37;font-family:"Playfair Display",serif;font-size:1.25rem}
+.lang-toggle{display:inline-flex;gap:2px;padding:3px;border:1px solid rgba(212,175,55,.4);border-radius:999px;background:rgba(18,28,22,.8)}
+.lang-toggle button{border:0;background:transparent;color:#A8B0A5;font-size:.78rem;font-weight:700;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.lang-toggle button[aria-pressed="true"]{background:#D4AF37;color:#0B120E}
+.card{background:#121C16;border:1px solid rgba(212,175,55,.28);border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 12px 34px rgba(0,0,0,.35);animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.eyebrow{color:#D4AF37;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:800}
+.muted{color:#A8B0A5}.small{font-size:.88rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 18px;font-weight:800;cursor:pointer;text-decoration:none;border:1px solid rgba(212,175,55,.55);background:transparent;color:#F4F1E8;min-height:50px}
+.btn.gold{background:linear-gradient(135deg,#D4AF37,#b8912a);color:#0B120E;border:0}
+.btn.green{background:#176B4D;color:#fff;border:0}
+.btn:active{transform:scale(.985)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.seg{display:flex;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.3);border-radius:999px;padding:4px;margin:14px 0}
+.seg button{flex:1;border:0;background:transparent;color:#A8B0A5;font-weight:800;padding:11px 8px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#D4AF37;color:#0B120E}
+label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#D4AF37;margin:12px 0 5px}
+input,select,textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(244,241,232,.2);border-radius:12px;color:#F4F1E8;padding:12px 13px;min-height:50px}
+select option{color:#111}textarea{min-height:74px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25);border-radius:16px;padding:14px}
+.stat .v{font-size:1.55rem;font-weight:800}.stat .l{color:#A8B0A5;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.delta{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:800;margin:3px 4px 0 0}
+.delta.good{background:rgba(52,211,153,.16);color:#34D399;box-shadow:0 0 12px rgba(52,211,153,.35)}
+.delta.bad{background:rgba(248,113,113,.16);color:#F87171}
+.delta.flat{background:rgba(168,176,165,.16);color:#A8B0A5}
+.badge{display:inline-block;border:1px solid rgba(212,175,55,.6);color:#D4AF37;border-radius:999px;padding:6px 12px;font-weight:800;font-size:.85rem;margin:4px 6px 4px 0;background:rgba(212,175,55,.1);box-shadow:0 0 14px rgba(212,175,55,.25)}
+.chart{width:100%;height:auto;display:block}.chart circle{cursor:pointer}
+.gauge{margin:14px 0}.gtrack{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,#176B4D,#D4AF37,#F87171)}
+.gmark{position:absolute;top:-5px;width:4px;height:24px;background:#F4F1E8;border-radius:2px;box-shadow:0 0 8px #fff;transform:translateX(-2px)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 6px;border-bottom:1px solid rgba(244,241,232,.12);text-align:left;white-space:nowrap}
+.tscroll{overflow-x:auto}
+.clientitem{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25);color:#F4F1E8;border-radius:14px;padding:14px;margin:8px 0;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#D4AF37;color:#0B120E;font-weight:800;border-radius:999px;padding:11px 18px;z-index:50;display:none;max-width:92vw;text-align:center}
+.hidden{display:none!important}
+.tip{border-left:3px solid #D4AF37;padding:8px 12px;margin:10px 0;background:rgba(212,175,55,.07);border-radius:0 12px 12px 0}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+<a class="brand" href="index.html"><span class="fmark">F</span><span>FIT TREAT WITH ARPITA</span></a>
+<div class="lang-toggle" role="group" aria-label="Language">
+<button type="button" data-lang="en">EN</button><button type="button" data-lang="mr">मराठी</button><button type="button" data-lang="hi">हिंदी</button>
+</div></div></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+var T={
+en:{title:"My Progress",client:"My Progress (Client)",coach:"Coach Panel",clientHelp:"Open the personal progress link Arpita sent you on WhatsApp — your graphs open instantly, no login needed. Or, if your record is saved on this phone, look it up below.",mobile:"Mobile No",pin4:"4-digit Client PIN",lookup:"View My Progress",notFound:"No record found on this phone. Please open the WhatsApp link Arpita sent you.",coachPin:"Coach PIN",unlock:"Unlock Coach Panel",wrongPin:"Incorrect PIN.",pinNote:"Front-end PIN is casual privacy only — anyone with this phone/browser can view local data. Export a backup regularly.",clients:"Clients",addClient:"＋ New Client",noClients:"No clients yet. Add your first client below.",exportB:"Export Backup (.json)",importB:"Import Backup (.json)",changePin:"Change Coach PIN",newPin:"New PIN",save:"Save",saved:"Saved ✓",profile:"Client Profile",checkup:"Add Scan Checkup (30 seconds)",history:"Checkup History",sendWa:"Send Progress + Graph on WhatsApp",back:"← All Clients",edit:"Edit Profile",delClient:"Delete Client",delCheck:"Delete",confirmDel:"Delete this? This cannot be undone.",latest:"Latest",vsPrev:"vs previous",vsDay1:"vs Day 1",charts:"Your Progress Graphs",gauges:"Where You Stand (Normal Values)",milestones:"Milestones Earned",tips:"Coach Tips For You",water:"Recommended Water",cleanse:"6-Day Body Cleansing Programme — ask Arpita for your next cycle",goal:"Goal",age:"Age",height:"Height",gender:"Gender",female:"Female",male:"Male",weightLoss:"Weight Loss",maintenance:"Maintenance",muscleGain:"Muscle Gain",date:"Date",weight:"Weight (kg)",vf:"Visceral Fat (VF)",tsf:"TSF",fat:"Total Fat %",mage:"Metabolic Age",bmi:"BMI",bmr:"BMR",muscle:"Ske. Muscle %",note:"General Instructions / Coach Note",healthy:"Healthy",fit:"Fit",ideal:"Ideal",over:"Overweight",obese:"Obese",name:"Name",birth:"Birth Date",address:"Address (private)",email:"Email (private)",profession:"Profession",workHours:"Work Hours",discomforts:"Discomforts (private)",medication:"Medication (private)",habits:"Lifestyle Habits (qty / duration)",exercise:"Exercise",waterH:"Water",smoking:"Smoking",alcohol:"Alcohol",tea:"Tea / Coffee",soft:"Soft Drinks",milk:"Milk",meals:"Meal Recall (items & time)",breakfast:"Breakfast",lunch:"Lunch",snacks:"Snacks",dinner:"Dinner",heightCm:"Height (cm)",heightFt:"Height (ft)",heightIn:"Height (in)",addCheck:"Save Checkup",firstVisit:"First Visit Complete",lost2:"2+ kg Lost",lost5:"5+ kg Lost",vfHealthy:"VF in Healthy Range",muscleGained:"Muscle Gained",mageDropped:"Metabolic Age Dropped",tipMuscle:"Muscle is down — add protein at every meal (dal, eggs, paneer, sprouts, curd).",tipVf:"Visceral fat is high — start lunch with Plate 1 salad, cut evening sugar & tea-biscuits, and walk 30 minutes daily.",tipWeightUp:"Weight went up — check water intake, late dinner and weekend snacks this week.",tipGood:"Great progress! Stay consistent with your plan, water and daily walk.",tipWater:"Drink your recommended water through the day — keep a bottle with you.",shareNote:"Anyone with this progress link can view this page, so share it only with family you trust.",byArpita:"Arpita — Certified Nutritionist & Dietitian (13+ yrs exp.)",imported:"Backup imported ✓",badFile:"That file could not be read.",needNameMobile:"Name and 10-digit mobile are required.",needWeight:"Enter weight for the checkup.",tapPoint:"Tap a point for date & value"},
+mr:{title:"माझी प्रगती",client:"माझी प्रगती (क्लायंट)",coach:"कोच पॅनल",clientHelp:"अर्पिताने WhatsApp वर पाठवलेली तुमची वैयक्तिक प्रगती लिंक उघडा — लॉगिनशिवाय ग्राफ लगेच दिसतील. किंवा रेकॉर्ड या फोनवर असेल तर खाली शोधा.",mobile:"मोबाईल नंबर",pin4:"४-अंकी क्लायंट PIN",lookup:"माझी प्रगती पहा",notFound:"या फोनवर रेकॉर्ड सापडला नाही. अर्पिताने पाठवलेली WhatsApp लिंक उघडा.",coachPin:"कोच PIN",unlock:"कोच पॅनल उघडा",wrongPin:"चुकीचा PIN.",pinNote:"हा PIN फक्त साधी गोपनीयता आहे — हा फोन/ब्राउझर असलेला कोणीही स्थानिक डेटा पाहू शकतो. नियमित बॅकअप घ्या.",clients:"क्लायंट्स",addClient:"＋ नवीन क्लायंट",noClients:"अजून क्लायंट नाहीत. खाली पहिला क्लायंट जोडा.",exportB:"बॅकअप डाउनलोड (.json)",importB:"बॅकअप इम्पोर्ट (.json)",changePin:"कोच PIN बदला",newPin:"नवीन PIN",save:"जतन करा",saved:"जतन झाले ✓",profile:"क्लायंट माहिती",checkup:"स्कॅन चेकअप जोडा (३० सेकंद)",history:"चेकअप इतिहास",sendWa:"WhatsApp वर प्रगती + ग्राफ पाठवा",back:"← सर्व क्लायंट्स",edit:"माहिती बदला",delClient:"क्लायंट हटवा",delCheck:"हटवा",confirmDel:"हे हटवायचे का? परत मिळणार नाही.",latest:"नवीनतम",vsPrev:"मागीलपेक्षा",vsDay1:"पहिल्या दिवसापेक्षा",charts:"तुमचे प्रगती ग्राफ",gauges:"तुमची स्थिती (सामान्य मूल्ये)",milestones:"मिळालेले टप्पे",tips:"तुमच्यासाठी कोच टिप्स",water:"शिफारस केलेले पाणी",cleanse:"६-दिवस बॉडी क्लीन्सिंग कार्यक्रम — पुढील सायकलबद्दल अर्पिताला विचारा",goal:"ध्येय",age:"वय",height:"उंची",gender:"लिंग",female:"महिला",male:"पुरुष",weightLoss:"वजन कमी करणे",maintenance:"वजन टिकवणे",muscleGain:"स्नायू वाढवणे",date:"तारीख",weight:"वजन (kg)",vf:"व्हिसेरल फॅट (VF)",tsf:"TSF",fat:"एकूण फॅट %",mage:"मेटाबॉलिक वय",bmi:"BMI",bmr:"BMR",muscle:"स्नायू %",note:"सामान्य सूचना / कोच नोट",healthy:"निरोगी",fit:"फिट",ideal:"आदर्श",over:"जास्त वजन",obese:"स्थूलता",name:"नाव",birth:"जन्मतारीख",address:"पत्ता (खाजगी)",email:"ईमेल (खाजगी)",profession:"व्यवसाय",workHours:"कामाचे तास",discomforts:"त्रास (खाजगी)",medication:"औषधे (खाजगी)",habits:"जीवनशैली सवयी (प्रमाण / वेळ)",exercise:"व्यायाम",waterH:"पाणी",smoking:"धूम्रपान",alcohol:"मद्य",tea:"चहा / कॉफी",soft:"सॉफ्ट ड्रिंक्स",milk:"दूध",meals:"जेवण आठवण (पदार्थ व वेळ)",breakfast:"नाश्ता",lunch:"दुपारचे जेवण",snacks:"स्नॅक्स",dinner:"रात्रीचे जेवण",heightCm:"उंची (cm)",heightFt:"उंची (ft)",heightIn:"उंची (in)",addCheck:"चेकअप जतन करा",firstVisit:"पहिली भेट पूर्ण",lost2:"२+ kg कमी",lost5:"५+ kg कमी",vfHealthy:"VF निरोगी श्रेणीत",muscleGained:"स्नायू वाढले",mageDropped:"मेटाबॉलिक वय कमी",tipMuscle:"स्नायू कमी झाले — प्रत्येक जेवणात प्रथिने घ्या (डाळ, अंडी, पनीर, मोड आलेली कडधान्ये, दही).",tipVf:"व्हिसेरल फॅट जास्त आहे — दुपारचे जेवण प्लेट १ सॅलडने सुरू करा, संध्याकाळची साखर व चहा-बिस्किटे कमी करा, रोज ३० मिनिटे चाला.",tipWeightUp:"वजन वाढले — या आठवड्यात पाणी, उशिरा जेवण व वीकेंड स्नॅक्स तपासा.",tipGood:"छान प्रगती! प्लॅन, पाणी व रोजचे चालणे सातत्याने ठेवा.",tipWater:"शिफारस केलेले पाणी दिवसभर प्या — बाटली सोबत ठेवा.",shareNote:"ही लिंक असलेला कोणीही हे पेज पाहू शकतो, म्हणून फक्त विश्वासाच्या कुटुंबीयांसोबत शेअर करा.",byArpita:"अर्पिता — सर्टिफाइड न्यूट्रिशनिस्ट व डायटिशियन (१३+ वर्षांचा अनुभव)",imported:"बॅकअप इम्पोर्ट झाला ✓",badFile:"ती फाइल वाचता आली नाही.",needNameMobile:"नाव व १०-अंकी मोबाईल आवश्यक आहे.",needWeight:"चेकअपसाठी वजन टाका.",tapPoint:"तारीख व मूल्यासाठी बिंदूवर टॅप करा"},
+hi:{title:"मेरी प्रगति",client:"मेरी प्रगति (क्लाइंट)",coach:"कोच पैनल",clientHelp:"अर्पिता ने WhatsApp पर भेजा आपका पर्सनल प्रोग्रेस लिंक खोलें — बिना लॉगिन ग्राफ तुरंत दिखेंगे। या रिकॉर्ड इस फोन पर हो तो नीचे खोजें।",mobile:"मोबाइल नंबर",pin4:"4-अंकों का क्लाइंट PIN",lookup:"मेरी प्रगति देखें",notFound:"इस फोन पर रिकॉर्ड नहीं मिला। अर्पिता का भेजा WhatsApp लिंक खोलें।",coachPin:"कोच PIN",unlock:"कोच पैनल खोलें",wrongPin:"गलत PIN।",pinNote:"यह PIN केवल सामान्य गोपनीयता है — इस फोन/ब्राउज़र वाला कोई भी स्थानीय डेटा देख सकता है। नियमित बैकअप लें।",clients:"क्लाइंट्स",addClient:"＋ नया क्लाइंट",noClients:"अभी क्लाइंट नहीं हैं। नीचे पहला क्लाइंट जोड़ें।",exportB:"बैकअप डाउनलोड (.json)",importB:"बैकअप इम्पोर्ट (.json)",changePin:"कोच PIN बदलें",newPin:"नया PIN",save:"सहेजें",saved:"सहेजा गया ✓",profile:"क्लाइंट जानकारी",checkup:"स्कैन चेकअप जोड़ें (30 सेकंड)",history:"चेकअप इतिहास",sendWa:"WhatsApp पर प्रगति + ग्राफ भेजें",back:"← सभी क्लाइंट्स",edit:"जानकारी बदलें",delClient:"क्लाइंट हटाएं",delCheck:"हटाएं",confirmDel:"क्या यह हटाएं? वापस नहीं मिलेगा।",latest:"नवीनतम",vsPrev:"पिछले से",vsDay1:"पहले दिन से",charts:"आपके प्रगति ग्राफ",gauges:"आपकी स्थिति (सामान्य मान)",milestones:"मिले हुए पड़ाव",tips:"आपके लिए कोच टिप्स",water:"सुझाया गया पानी",cleanse:"6-दिन बॉडी क्लीन्सिंग कार्यक्रम — अगले साइकल के लिए अर्पिता से पूछें",goal:"लक्ष्य",age:"उम्र",height:"कद",gender:"लिंग",female:"महिला",male:"पुरुष",weightLoss:"वजन कम करना",maintenance:"वजन बनाए रखना",muscleGain:"मांसपेशी बढ़ाना",date:"तारीख",weight:"वजन (kg)",vf:"विसरल फैट (VF)",tsf:"TSF",fat:"कुल फैट %",mage:"मेटाबॉलिक उम्र",bmi:"BMI",bmr:"BMR",muscle:"मांसपेशी %",note:"सामान्य निर्देश / कोच नोट",healthy:"स्वस्थ",fit:"फिट",ideal:"आदर्श",over:"अधिक वजन",obese:"मोटापा",name:"नाम",birth:"जन्म तिथि",address:"पता (निजी)",email:"ईमेल (निजी)",profession:"पेशा",workHours:"काम के घंटे",discomforts:"तकलीफ (निजी)",medication:"दवाएं (निजी)",habits:"जीवनशैली आदतें (मात्रा / समय)",exercise:"व्यायाम",waterH:"पानी",smoking:"धूम्रपान",alcohol:"शराब",tea:"चाय / कॉफी",soft:"सॉफ्ट ड्रिंक्स",milk:"दूध",meals:"भोजन याद (चीज़ें व समय)",breakfast:"नाश्ता",lunch:"लंच",snacks:"स्नैक्स",dinner:"डिनर",heightCm:"कद (cm)",heightFt:"कद (ft)",heightIn:"कद (in)",addCheck:"चेकअप सहेजें",firstVisit:"पहली विज़िट पूरी",lost2:"2+ kg कम",lost5:"5+ kg कम",vfHealthy:"VF स्वस्थ रेंज में",muscleGained:"मांसपेशी बढ़ी",mageDropped:"मेटाबॉलिक उम्र घटी",tipMuscle:"मांसपेशी घटी है — हर भोजन में प्रोटीन लें (दाल, अंडे, पनीर, अंकुरित, दही)।",tipVf:"विसरल फैट अधिक है — लंच प्लेट 1 सलाद से शुरू करें, शाम की चीनी व चाय-बिस्कुट कम करें, रोज़ 30 मिनट चलें।",tipWeightUp:"वजन बढ़ा है — इस हफ्ते पानी, देर का डिनर व वीकेंड स्नैक्स जांचें।",tipGood:"बढ़िया प्रगति! प्लान, पानी व रोज़ की वॉक जारी रखें।",tipWater:"सुझाया गया पानी दिन भर पिएं — बोतल साथ रखें।",shareNote:"यह लिंक रखने वाला कोई भी यह पेज देख सकता है, इसलिए केवल भरोसे के परिवार के साथ शेयर करें।",byArpita:"अर्पिता — सर्टिफाइड न्यूट्रिशनिस्ट व डायटीशियन (13+ वर्षों का अनुभव)",imported:"बैकअप इम्पोर्ट हो गया ✓",badFile:"वह फाइल पढ़ी नहीं जा सकी।",needNameMobile:"नाम व 10-अंकों का मोबाइल आवश्यक है।",needWeight:"चेकअप के लिए वजन डालें।",tapPoint:"तारीख व मान के लिए बिंदु पर टैप करें"}
+};
+var lang='en';try{lang=localStorage.getItem('ftLang')||'en';}catch(e){}
+if(!T[lang])lang='en';
+function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function num(v){var n=parseFloat(v);return isNaN(n)?null:n;}
+function fmt(v,d){if(v==null||v==='')return'—';var n=num(v);return n==null?esc(v):n.toFixed(d==null?1:d).replace(/\.0$/,'');}
+function toast(m){var el=document.getElementById('toast');el.textContent=m;el.style.display='block';setTimeout(function(){el.style.display='none';},2600);}
+function today(){return new Date().toISOString().slice(0,10);}
+/* DB */
+function loadDB(){try{var d=JSON.parse(localStorage.getItem('ftProgressDB')||'null');if(d&&Array.isArray(d.clients))return d;}catch(e){}return{pin:'2027',clients:[]};}
+function saveDB(){try{localStorage.setItem('ftProgressDB',JSON.stringify(DB));}catch(e){}}
+var DB=loadDB();if(!DB.pin)DB.pin='2027';
+var coachUnlocked=false,currentId=null,mode='client';
+/* Magic link encode/decode — private fields excluded */
+function snapshot(c){return{v:1,n:c.name,g:c.gender,goal:c.goal,age:c.age,h:c.heightCm,ck:(c.checkups||[]).map(function(k){return{d:k.date,w:k.weight,vf:k.vf,tsf:k.tsf,f:k.fat,ma:k.mage,bmi:k.bmi,bmr:k.bmr,m:k.muscle,note:k.note};})};}
+function encodeView(c){var s=JSON.stringify(snapshot(c));var b=btoa(unescape(encodeURIComponent(s)));return b.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function decodeView(str){var b=str.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var o=JSON.parse(decodeURIComponent(escape(atob(b))));return{name:o.n,gender:o.g,goal:o.goal,age:o.age,heightCm:o.h,checkups:(o.ck||[]).map(function(k){return{date:k.d,weight:k.w,vf:k.vf,tsf:k.tsf,fat:k.f,mage:k.ma,bmi:k.bmi,bmr:k.bmr,muscle:k.m,note:k.note};})};}
+function magicLink(c){return 'https://arpitakmbl30.github.io/clubrelish/progress.html?view='+encodeView(c);}
+/* Metrics */
+var METRICS=[{k:'weight',label:'weight',unit:'kg',downGood:true},{k:'fat',label:'fat',unit:'%',downGood:true},{k:'vf',label:'vf',unit:'',downGood:true},{k:'tsf',label:'tsf',unit:'',downGood:true},{k:'mage',label:'mage',unit:'',downGood:true},{k:'bmi',label:'bmi',unit:'',downGood:true},{k:'muscle',label:'muscle',unit:'%',downGood:false},{k:'bmr',label:'bmr',unit:'',downGood:false}];
+function sorted(c){return (c.checkups||[]).slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date));});}
+function deltaBadge(c,metric,from,to,label){
+  if(!from||!to)return'';
+  var a=num(from[metric.k]),b=num(to[metric.k]);if(a==null||b==null)return'';
+  var d=+(b-a).toFixed(1);if(d===0)return '<span class="delta flat">'+label+' 0</span>';
+  var downGood=metric.downGood;
+  if(metric.k==='weight'&&c.goal==='muscleGain')downGood=false;
+  var good=downGood?d<0:d>0;
+  return '<span class="delta '+(good?'good':'bad')+'">'+label+' '+(d>0?'▲ +':'▼ ')+d+(metric.unit?' '+metric.unit:'')+'</span>';
+}
+function chart(c,metric){
+  var pts=sorted(c).filter(function(k){return num(k[metric.k])!=null;});
+  if(pts.length<1)return'';
+  var W=640,H=210,P=34,vals=pts.map(function(k){return num(k[metric.k]);});
+  var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);if(min===max){min-=1;max+=1;}
+  var pad=(max-min)*0.15;min-=pad;max+=pad;
+  function X(i){return pts.length===1?W/2:P+i*(W-2*P)/(pts.length-1);}
+  function Y(v){return H-P-(v-min)/(max-min)*(H-2*P);}
+  var line=pts.map(function(k,i){return X(i).toFixed(1)+','+Y(num(k[metric.k])).toFixed(1);}).join(' ');
+  var circles=pts.map(function(k,i){var d=i?+(num(k[metric.k])-num(pts[i-1][metric.k])).toFixed(1):0;
+    return '<circle cx="'+X(i)+'" cy="'+Y(num(k[metric.k]))+'" r="7" fill="#D4AF37" stroke="#0B120E" stroke-width="2"><title>'+esc(k.date)+' · '+fmt(k[metric.k])+(metric.unit?' '+metric.unit:'')+(i?' · Δ '+(d>0?'+':'')+d:'')+'</title></circle>'
+    +'<text x="'+X(i)+'" y="'+(Y(num(k[metric.k]))-14)+'" fill="#F4F1E8" font-size="13" font-weight="700" text-anchor="middle">'+fmt(k[metric.k])+'</text>'
+    +'<text x="'+X(i)+'" y="'+(H-8)+'" fill="#A8B0A5" font-size="11" text-anchor="middle">'+esc(String(k.date).slice(5))+'</text>';}).join('');
+  return '<div class="card"><h3>'+esc(t(metric.label))+'</h3><p class="muted small">'+esc(t('tapPoint'))+'</p>'
+    +'<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(t(metric.label))+'">'
+    +(pts.length>1?'<polyline points="'+line+'" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>':'')
+    +circles+'</svg></div>';
+}
+function gauge(label,val,min,max,note){
+  var v=num(val);if(v==null)return'';
+  var pct=Math.max(0,Math.min(100,(v-min)/(max-min)*100));
+  return '<div class="gauge"><div class="row" style="justify-content:space-between"><strong>'+esc(label)+': '+fmt(v)+'</strong><span class="muted small">'+esc(note)+'</span></div>'
+    +'<div class="gtrack"><span class="gmark" style="left:'+pct+'%"></span></div></div>';
+}
+function milestones(c){
+  var ck=sorted(c);if(!ck.length)return[];var f=ck[0],l=ck[ck.length-1],out=[t('firstVisit')];
+  var lost=(num(f.weight)!=null&&num(l.weight)!=null)?num(f.weight)-num(l.weight):0;
+  if(lost>=2)out.push(t('lost2'));if(lost>=5)out.push(t('lost5'));
+  var vf=num(l.vf);if(vf!=null&&vf>=(1)&&vf<=(c.gender==='male'?8:4))out.push(t('vfHealthy'));
+  if(num(f.muscle)!=null&&num(l.muscle)!=null&&num(l.muscle)>num(f.muscle))out.push(t('muscleGained'));
+  if(num(f.mage)!=null&&num(l.mage)!=null&&num(l.mage)<num(f.mage))out.push(t('mageDropped'));
+  return out;
+}
+function tips(c){
+  var ck=sorted(c);if(ck.length<1)return[];var l=ck[ck.length-1],p=ck.length>1?ck[ck.length-2]:null,out=[];
+  if(p&&num(l.muscle)!=null&&num(p.muscle)!=null&&num(l.muscle)<num(p.muscle))out.push(t('tipMuscle'));
+  var vf=num(l.vf);if(vf!=null&&vf>(c.gender==='male'?8:4))out.push(t('tipVf'));
+  if(p&&num(l.weight)!=null&&num(p.weight)!=null&&num(l.weight)>num(p.weight)&&c.goal!=='muscleGain')out.push(t('tipWeightUp'));
+  if(!out.length)out.push(t('tipGood'));
+  out.push(t('tipWater'));return out;
+}
+function dashboard(c,readOnly){
+  var ck=sorted(c),l=ck[ck.length-1],p=ck.length>1?ck[ck.length-2]:null,f=ck[0];
+  var goalLabel=c.goal==='muscleGain'?t('muscleGain'):c.goal==='maintenance'?t('maintenance'):t('weightLoss');
+  var html='<section class="card"><p class="eyebrow">'+esc(t('title'))+' · Fit Treat with Arpita</p>'
+    +'<h1>'+esc(c.name||'')+'</h1><p class="muted">'+esc(t('goal'))+': <strong style="color:#F4F1E8">'+esc(goalLabel)+'</strong>'
+    +(c.age?' · '+esc(t('age'))+' '+esc(c.age):'')+(c.heightCm?' · '+esc(t('height'))+' '+fmt(c.heightCm,0)+' cm':'')
+    +(l?' · '+esc(t('latest'))+': '+esc(l.date):'')+'</p>';
+  if(l&&num(l.weight)!=null){var water=(num(l.weight)/20).toFixed(1).replace(/\.0$/,'');
+    html+='<p><span class="badge">💧 '+esc(t('water'))+': '+water+' L/day</span><span class="badge">✨ '+esc(t('cleanse'))+'</span></p>';}
+  if(l){html+='<div class="stats">'+METRICS.map(function(m){
+      if(num(l[m.k])==null)return'';
+      return '<div class="stat"><div class="l">'+esc(t(m.label))+'</div><div class="v">'+fmt(l[m.k])+(m.unit?' <small>'+m.unit+'</small>':'')+'</div>'
+      +deltaBadge(c,m,p,l,t('vsPrev'))+deltaBadge(c,m,ck.length>1?f:null,l,t('vsDay1'))+'</div>';}).join('')+'</div>';}
+  if(l&&l.note)html+='<div class="tip">'+esc(l.note)+'</div>';
+  html+='</section>';
+  var ms=milestones(c);
+  if(ms.length)html+='<section class="card"><h2>🏆 '+esc(t('milestones'))+'</h2>'+ms.map(function(m){return '<span class="badge">'+esc(m)+'</span>';}).join('')+'</section>';
+  html+='<h2 style="margin:22px 4px 0">📈 '+esc(t('charts'))+'</h2>'
+    +['weight','fat','muscle','vf'].map(function(k){return chart(c,METRICS.filter(function(m){return m.k===k;})[0]);}).join('');
+  if(l){var fem=c.gender!=='male';
+    html+='<section class="card"><h2>'+esc(t('gauges'))+'</h2>'
+    +gauge(t('vf'),l.vf,0,20,t('healthy')+' '+(fem?'1–4':'1–8'))
+    +gauge(t('tsf'),l.tsf,0,30,(fem?'8–20':'8–15'))
+    +gauge(t('fat'),l.fat,0,50,t('fit')+' '+(fem?'25%':'15%'))
+    +gauge(t('bmi'),l.bmi,14,40,t('ideal')+' 23 · '+t('over')+' 23–30 · '+t('obese')+' 30+')
+    +gauge(t('muscle'),l.muscle,10,50,(fem?'27%':'35%'))
+    +'</section>';}
+  var tp=tips(c);
+  if(tp.length)html+='<section class="card"><h2>💡 '+esc(t('tips'))+'</h2>'+tp.map(function(x){return '<div class="tip">'+esc(x)+'</div>';}).join('')
+    +'<p class="muted small">'+esc(t('byArpita'))+'</p></section>';
+  if(ck.length){html+='<section class="card"><h2>'+esc(t('history'))+'</h2><div class="tscroll"><table><tr><th>'+esc(t('date'))+'</th><th>'+esc(t('weight'))+'</th><th>'+esc(t('fat'))+'</th><th>'+esc(t('muscle'))+'</th><th>VF</th><th>'+esc(t('mage'))+'</th><th>BMI</th>'+(readOnly?'':'<th></th>')+'</tr>'
+    +ck.slice().reverse().map(function(k){return '<tr><td>'+esc(k.date)+'</td><td>'+fmt(k.weight)+'</td><td>'+fmt(k.fat)+'</td><td>'+fmt(k.muscle)+'</td><td>'+fmt(k.vf)+'</td><td>'+fmt(k.mage,0)+'</td><td>'+fmt(k.bmi)+'</td>'
+      +(readOnly?'':'<td><button type="button" class="btn" style="min-height:38px;padding:6px 12px" data-delcheck="'+esc(k.date)+'|'+esc(k.weight)+'">'+esc(t('delCheck'))+'</button></td>')+'</tr>';}).join('')
+    +'</table></div></section>';}
+  if(readOnly)html+='<p class="muted small" style="text-align:center">'+esc(t('shareNote'))+'</p>';
+  return html;
+}
+function field(id,label,val,type,ph){return '<div><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val==null?'':val)+'" placeholder="'+esc(ph||'')+'"></div>';}
+function profileForm(c){
+  c=c||{};
+  var h='<form id="profileForm" class="card"><h2>'+esc(t('profile'))+'</h2><div class="grid">'
+  +field('pf_name',t('name')+' *',c.name)
+  +field('pf_mobile',t('mobile')+' *',c.mobile,'tel')
+  +'<div><label for="pf_gender">'+esc(t('gender'))+'</label><select id="pf_gender"><option value="female"'+(c.gender!=='male'?' selected':'')+'>'+esc(t('female'))+'</option><option value="male"'+(c.gender==='male'?' selected':'')+'>'+esc(t('male'))+'</option></select></div>'
+  +field('pf_age',t('age'),c.age,'number')
+  +field('pf_birth',t('birth'),c.birth,'date')
+  +field('pf_hcm',t('heightCm'),c.heightCm,'number')
+  +field('pf_hft',t('heightFt'),c.heightFt,'number')
+  +field('pf_hin',t('heightIn'),c.heightIn,'number')
+  +'<div><label for="pf_goal">'+esc(t('goal'))+'</label><select id="pf_goal">'
+  +['weightLoss','maintenance','muscleGain'].map(function(g){return '<option value="'+g+'"'+(c.goal===g?' selected':'')+'>'+esc(t(g))+'</option>';}).join('')+'</select></div>'
+  +field('pf_pin',t('pin4'),c.clientPin,'tel')
+  +field('pf_address',t('address'),c.address)
+  +field('pf_email',t('email'),c.email,'email')
+  +field('pf_prof',t('profession'),c.profession)
+  +field('pf_work',t('workHours'),c.workHours)
+  +field('pf_disc',t('discomforts'),c.discomforts)
+  +field('pf_med',t('medication'),c.medication)
+  +'</div><h3>'+esc(t('habits'))+'</h3><div class="grid">'
+  +['exercise','waterH','smoking','alcohol','tea','soft','milk'].map(function(k){return field('pf_h_'+k,t(k),(c.habits||{})[k]);}).join('')
+  +'</div><h3>'+esc(t('meals'))+'</h3><div class="grid">'
+  +['breakfast','lunch','snacks','dinner'].map(function(k){return field('pf_m_'+k,t(k),(c.meals||{})[k]);}).join('')
+  +'</div><p><button class="btn gold" type="submit" style="width:100%">'+esc(t('save'))+'</button></p></form>';
+  return h;
+}
+function checkupForm(){
+  return '<form id="checkForm" class="card"><h2>'+esc(t('checkup'))+'</h2><div class="grid">'
+  +field('ck_date',t('date'),today(),'date')
+  +field('ck_weight',t('weight')+' *','','number')
+  +field('ck_vf',t('vf'),'','number')+field('ck_tsf',t('tsf'),'','number')
+  +field('ck_fat',t('fat'),'','number')+field('ck_mage',t('mage'),'','number')
+  +field('ck_bmi',t('bmi')+' (auto)','','number')+field('ck_bmr',t('bmr'),'','number')
+  +field('ck_muscle',t('muscle'),'','number')
+  +'</div><label for="ck_note">'+esc(t('note'))+'</label><textarea id="ck_note"></textarea>'
+  +'<p class="muted small" id="ckWater"></p>'
+  +'<p><button class="btn gold" type="submit" style="width:100%">'+esc(t('addCheck'))+'</button></p></form>';
+}
+function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function waReport(c){
+  var ck=sorted(c),l=ck[ck.length-1],p=ck.length>1?ck[ck.length-2]:null;
+  var lines=['Namaste '+c.name+'! 🌿','Fit Treat with Arpita — '+t('title')+(l?' ('+l.date+')':'')];
+  if(l){
+    if(p&&num(p.weight)!=null&&num(l.weight)!=null){var d=+(num(l.weight)-num(p.weight)).toFixed(1);
+      lines.push('⚖️ '+t('weight')+': '+fmt(p.weight)+' → '+fmt(l.weight)+' kg ('+(d>0?'+':'')+d+' kg)');}
+    else if(num(l.weight)!=null)lines.push('⚖️ '+t('weight')+': '+fmt(l.weight)+' kg');
+    if(num(l.fat)!=null)lines.push('🔥 '+t('fat')+': '+fmt(l.fat)+'%');
+    if(num(l.muscle)!=null)lines.push('💪 '+t('muscle')+': '+fmt(l.muscle)+'%');
+    if(num(l.vf)!=null)lines.push('🎯 VF: '+fmt(l.vf));
+    if(num(l.mage)!=null)lines.push('✨ '+t('mage')+': '+fmt(l.mage,0));
+    var tp=tips(c);if(tp.length)lines.push('💡 '+tp[0]);
+  }
+  lines.push('📈 '+magicLink(c));
+  lines.push(t('byArpita'));
+  var mob=String(c.mobile||'').replace(/\D/g,'').slice(-10);
+  return 'https://wa.me/91'+mob+'?text='+encodeURIComponent(lines.join('\n'));
+}
+function render(){
+  document.documentElement.lang=lang;document.title=t('title')+' — Fit Treat with Arpita';
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});
+  var app=document.getElementById('app');
+  var view=new URLSearchParams(location.search).get('view');
+  if(view){try{app.innerHTML=dashboard(decodeView(view),true);return;}catch(e){app.innerHTML='<section class="card"><h1>'+esc(t('title'))+'</h1><p>'+esc(t('notFound'))+'</p></section>';return;}}
+  var seg='<div class="seg" role="group"><button type="button" data-mode="client" aria-pressed="'+(mode==='client')+'">'+esc(t('client'))+'</button>'
+    +'<button type="button" data-mode="coach" aria-pressed="'+(mode==='coach')+'">'+esc(t('coach'))+'</button></div>';
+  if(mode==='client'){
+    app.innerHTML='<section class="card"><p class="eyebrow">Fit Treat with Arpita</p><h1>'+esc(t('title'))+'</h1>'+seg
+    +'<p>'+esc(t('clientHelp'))+'</p><div class="grid">'
+    +field('cl_mobile',t('mobile'),'','tel')+field('cl_pin',t('pin4'),'','tel')
+    +'</div><p><button class="btn gold" id="clLookup" style="width:100%">'+esc(t('lookup'))+'</button></p>'
+    +'<p class="muted small">'+esc(t('shareNote'))+'</p></section><div id="clResult"></div>';
+  }else if(!coachUnlocked){
+    app.innerHTML='<section class="card"><p class="eyebrow">Fit Treat with Arpita</p><h1>'+esc(t('coach'))+'</h1>'+seg
+    +field('coachPinInput',t('coachPin'),'','password')
+    +'<p><button class="btn gold" id="coachUnlock" style="width:100%">'+esc(t('unlock'))+'</button></p>'
+    +'<p class="muted small">'+esc(t('pinNote'))+'</p></section>';
+  }else if(currentId){
+    var c=DB.clients.filter(function(x){return x.id===currentId;})[0];
+    if(!c){currentId=null;render();return;}
+    app.innerHTML='<p><button class="btn" id="backBtn">'+esc(t('back'))+'</button></p>'
+    +dashboard(c,false)
+    +'<section class="card"><div class="row"><a class="btn green" target="_blank" rel="noopener" href="'+esc(waReport(c))+'">💬 '+esc(t('sendWa'))+'</a></div>'
+    +'<p class="muted small">'+esc(t('shareNote'))+'</p></section>'
+    +checkupForm()
+    +'<details class="card"><summary style="cursor:pointer;font-weight:800">'+esc(t('edit'))+'</summary>'+profileForm(c)+'</details>'
+    +'<p><button class="btn" id="delClient" style="color:#F87171">'+esc(t('delClient'))+'</button></p>';
+  }else{
+    app.innerHTML='<section class="card"><p class="eyebrow">Fit Treat with Arpita</p><h1>'+esc(t('coach'))+'</h1>'+seg
+    +'<h2>'+esc(t('clients'))+' ('+DB.clients.length+')</h2>'
+    +(DB.clients.length?DB.clients.map(function(c){var ck=sorted(c),l=ck[ck.length-1];
+        return '<button type="button" class="clientitem" data-client="'+esc(c.id)+'"><span><strong>'+esc(c.name)+'</strong><br><span class="muted small">'+esc(c.mobile||'')+(l?' · '+fmt(l.weight)+' kg · '+esc(l.date):'')+'</span></span><span>›</span></button>';}).join('')
+      :'<p class="muted">'+esc(t('noClients'))+'</p>')
+    +'<div class="row" style="margin-top:14px"><button class="btn" id="exportBtn">⬇ '+esc(t('exportB'))+'</button>'
+    +'<label class="btn" style="margin:0;text-transform:none;letter-spacing:0;font-size:1rem">⬆ '+esc(t('importB'))+'<input type="file" id="importFile" accept=".json,application/json" class="hidden"></label></div>'
+    +'<div class="grid">'+field('newPinInput',t('newPin'),'','tel')+'</div>'
+    +'<p><button class="btn" id="changePinBtn">'+esc(t('changePin'))+'</button></p>'
+    +'<p class="muted small">'+esc(t('pinNote'))+'</p></section>'
+    +'<h2 style="margin:22px 4px 0">'+esc(t('addClient'))+'</h2>'+profileForm(null);
+  }
+  bind();
+}
+function bind(){
+  document.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){mode=b.dataset.mode;render();};});
+  var lk=document.getElementById('clLookup');
+  if(lk)lk.onclick=function(){
+    var mob=val('cl_mobile').replace(/\D/g,'').slice(-10),pin=val('cl_pin');
+    var c=DB.clients.filter(function(x){return String(x.mobile||'').replace(/\D/g,'').slice(-10)===mob&&String(x.clientPin||'')===pin&&pin;})[0];
+    document.getElementById('clResult').innerHTML=c?dashboard(c,true):'<section class="card"><p>'+esc(t('notFound'))+'</p></section>';
+  };
+  var un=document.getElementById('coachUnlock');
+  if(un)un.onclick=function(){if(val('coachPinInput')===String(DB.pin)){coachUnlocked=true;render();}else toast(t('wrongPin'));};
+  document.querySelectorAll('[data-client]').forEach(function(b){b.onclick=function(){currentId=b.dataset.client;render();window.scrollTo(0,0);};});
+  var bk=document.getElementById('backBtn');if(bk)bk.onclick=function(){currentId=null;render();};
+  var ex=document.getElementById('exportBtn');
+  if(ex)ex.onclick=function(){
+    var blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='fit-treat-progress-backup-'+today()+'.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  };
+  var im=document.getElementById('importFile');
+  if(im)im.onchange=function(){
+    var f=im.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){try{var d=JSON.parse(r.result);if(!d||!Array.isArray(d.clients))throw 0;
+      DB=d;if(!DB.pin)DB.pin='2027';saveDB();toast(t('imported'));render();}catch(e){toast(t('badFile'));}};
+    r.readAsText(f);
+  };
+  var cp=document.getElementById('changePinBtn');
+  if(cp)cp.onclick=function(){var v=val('newPinInput');if(v){DB.pin=v;saveDB();toast(t('saved'));render();}};
+  var pf=document.getElementById('profileForm');
+  if(pf)pf.onsubmit=function(e){e.preventDefault();
+    var name=val('pf_name'),mob=val('pf_mobile').replace(/\D/g,'').slice(-10);
+    if(!name||mob.length!==10){toast(t('needNameMobile'));return;}
+    var hcm=num(val('pf_hcm'));
+    if(hcm==null&&(val('pf_hft')||val('pf_hin')))hcm=Math.round(((num(val('pf_hft'))||0)*12+(num(val('pf_hin'))||0))*2.54);
+    var data={name:name,mobile:mob,gender:val('pf_gender'),age:val('pf_age'),birth:val('pf_birth'),
+      heightCm:hcm,heightFt:val('pf_hft'),heightIn:val('pf_hin'),goal:val('pf_goal'),clientPin:val('pf_pin'),
+      address:val('pf_address'),email:val('pf_email'),profession:val('pf_prof'),workHours:val('pf_work'),
+      discomforts:val('pf_disc'),medication:val('pf_med'),habits:{},meals:{}};
+    ['exercise','waterH','smoking','alcohol','tea','soft','milk'].forEach(function(k){data.habits[k]=val('pf_h_'+k);});
+    ['breakfast','lunch','snacks','dinner'].forEach(function(k){data.meals[k]=val('pf_m_'+k);});
+    if(currentId){var c=DB.clients.filter(function(x){return x.id===currentId;})[0];Object.assign(c,data);}
+    else{data.id='c'+Date.now();data.checkups=[];DB.clients.push(data);currentId=data.id;}
+    saveDB();toast(t('saved'));render();window.scrollTo(0,0);
+  };
+  var cf=document.getElementById('checkForm');
+  if(cf){var wIn=document.getElementById('ck_weight');
+    wIn.oninput=function(){var w=num(wIn.value);document.getElementById('ckWater').textContent=w?('💧 '+t('water')+': '+(w/20).toFixed(1).replace(/\.0$/,'')+' L/day · ✨ '+t('cleanse')):'';};
+    cf.onsubmit=function(e){e.preventDefault();
+      var c=DB.clients.filter(function(x){return x.id===currentId;})[0];if(!c)return;
+      var w=num(val('ck_weight'));if(w==null){toast(t('needWeight'));return;}
+      var bmi=num(val('ck_bmi'));
+      if(bmi==null&&c.heightCm)bmi=+(w/Math.pow(c.heightCm/100,2)).toFixed(1);
+      c.checkups=c.checkups||[];
+      c.checkups.push({date:val('ck_date')||today(),weight:w,vf:num(val('ck_vf')),tsf:num(val('ck_tsf')),
+        fat:num(val('ck_fat')),mage:num(val('ck_mage')),bmi:bmi,bmr:num(val('ck_bmr')),
+        muscle:num(val('ck_muscle')),note:val('ck_note')});
+      saveDB();toast(t('saved'));render();window.scrollTo(0,0);
+    };}
+  document.querySelectorAll('[data-delcheck]').forEach(function(b){b.onclick=function(){
+    if(!confirm(t('confirmDel')))return;
+    var c=DB.clients.filter(function(x){return x.id===currentId;})[0];if(!c)return;
+    var parts=b.dataset.delcheck.split('|');
+    var idx=(c.checkups||[]).findIndex(function(k){return k.date===parts[0]&&String(k.weight)===parts[1];});
+    if(idx>-1)c.checkups.splice(idx,1);saveDB();render();
+  };});
+  var dc=document.getElementById('delClient');
+  if(dc)dc.onclick=function(){if(!confirm(t('confirmDel')))return;
+    DB.clients=DB.clients.filter(function(x){return x.id!==currentId;});currentId=null;saveDB();render();};
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){
+  lang=b.dataset.lang;try{localStorage.setItem('ftLang',lang);localStorage.setItem('ftQuizLang',lang);}catch(e){}render();
+};});
+render();
+</script>
+</body>
+</html>
