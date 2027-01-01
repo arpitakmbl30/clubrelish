@@ -712,7 +712,7 @@ try {
   const db = getFirestore(app);
   const auth = getAuth(app);
   const clientsCol = collection(db, 'clients');
-  const ALLOW = ['arpitakmbl@gmail.com', 'arpitakmbl30@gmail.com'];
+  const ALLOW = ['arpitakmbl@gmail.com', 'arpitakmbl30@gmail.com', 'clubrelish@gmail.com'];
   let listening = false, unsub = null, wantSync = false, allowed = false;
   const stopListening = () => { if (unsub) { try { unsub(); } catch (e) {} unsub = null; } listening = false; };
   const startListening = () => {
