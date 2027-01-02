@@ -209,7 +209,8 @@ function idealNoteHtml(cm,weight,gender){var ideal=idealKg(cm,gender);if(ideal==
     else if(w>=icmrMin){status='<div style="margin-top:8px"><span style="display:inline-block;max-width:100%;box-sizing:border-box;color:#2EE58B;background:rgba(46,229,139,0.12);border:1px solid rgba(46,229,139,0.45);border-radius:999px;padding:7px 14px;font-weight:900;font-size:.95rem">'+esc(t('healthyBadge'))+'</span></div>';}
     else{status='<div style="margin-top:8px"><span style="display:inline-block;max-width:100%;box-sizing:border-box;color:#FFB020;background:rgba(255,176,32,0.12);border:1px solid rgba(255,176,32,0.45);border-radius:999px;padding:7px 14px;font-weight:900;font-size:.95rem">'+esc(t('belowBadge').replace('{x}',(+(icmrMin-w).toFixed(1)).toFixed(1)))+'</span></div>';}}
   return '<div style="margin:.5em 0;max-width:100%;box-sizing:border-box"><span class="badge">🎯 '+esc(idealText(cm,gender))+'</span>'
-    +'<div class="muted small" style="margin-top:2px">'+esc(t('icmrRange').replace('{a}',icmrMin).replace('{b}',icmrMax))+'</div>'+status+'</div>';}
+    +'<div class="muted small" style="margin-top:2px">'+esc(t('icmrRange').replace('{a}',icmrMin).replace('{b}',icmrMax))+'</div>'
+    +'<div class="muted" style="font-size:11px;opacity:.68;line-height:1.35;margin-top:1px;overflow-wrap:break-word">(ICMR: Indian Council of Medical Research · NIN: National Institute of Nutrition)</div>'+status+'</div>';}
 /* DB */
 function normMobile(v){var d=String(v==null?'':v).replace(/\D/g,'');return d.length>10?d.slice(-10):d;}
 function normClientMobile(c){if(c&&c.mobile!=null)c.mobile=normMobile(c.mobile);return c;}
