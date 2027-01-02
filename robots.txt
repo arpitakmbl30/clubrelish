@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /clubrelish/coach.html
-Sitemap: https://arpitakmbl30.github.io/clubrelish/sitemap.xml
+Disallow: /coach.html
+Sitemap: https://fittreatwitharpita.in/sitemap.xml
