@@ -135,9 +135,9 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 6px;
 .rx-callout::after{content:"";position:absolute;top:50%;width:30px;height:1px;background:linear-gradient(90deg,var(--call),rgba(243,241,234,.12));opacity:.85}
 .rx-callout::before{content:"";position:absolute;top:calc(50% - 3px);width:5px;height:5px;background:var(--call);transform:rotate(45deg);box-shadow:0 0 5px var(--call)}
 .rx-call-tsf::after{right:100%;transform:rotate(14deg);transform-origin:right center}
-.rx-call-tsf::before{right:calc(100% + 27px);top:calc(50% + 4px)}
+.rx-call-tsf::before{right:calc(100% + 27px);top:calc(50% + 7px)}
 .rx-call-vf::after{left:100%;background:linear-gradient(90deg,rgba(243,241,234,.12),var(--call));transform:rotate(14deg);transform-origin:left center}
-.rx-call-vf::before{left:calc(100% + 27px);top:calc(50% + 4px)}
+.rx-call-vf::before{left:calc(100% + 27px);top:calc(50% + 7px)}
 .rx-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .rx-metric{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:11px 13px;color:#F3F1EA;cursor:pointer;text-align:left;font-family:inherit;transition:all .65s cubic-bezier(.22,1,.36,1);min-width:0}
 .rx-metric.wide{grid-column:1/-1}
@@ -161,7 +161,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 6px;
 .scanLegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:11px;font-size:.8rem;color:rgba(243,241,234,.6);font-weight:600}
 .scanLegend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .rx-scan.rx-offscreen *{animation-play-state:paused!important}
-@media(max-width:760px){.dashTop{padding-bottom:76px}.rx-scan{padding:15px 12px 20px}.rx-body-box{width:min(52%,262px)}.rx-callout{min-width:78px;padding:6px 5px}.rx-callout::after{width:18px}.rx-call-tsf::before{right:calc(100% + 15px)}.rx-call-vf::before{left:calc(100% + 15px)}}
+@media(max-width:760px){.dashTop{padding-bottom:76px}.rx-scan{padding:15px 12px 20px}.rx-body-box{width:min(52%,262px)}.rx-callout{min-width:78px;padding:6px 5px}.rx-callout::after{width:18px}.rx-call-tsf::before{right:calc(100% + 15px);top:calc(50% + 4px)}.rx-call-vf::before{left:calc(100% + 15px);top:calc(50% + 4px)}}
 @media(max-width:380px){.rx-metrics{gap:8px}.rx-metric{padding:10px 11px}.rx-metric .m-val{font-size:18px}}
 .tip{border-left:3px solid #D4AF37;padding:8px 12px;margin:10px 0;background:rgba(212,175,55,.07);border-radius:0 12px 12px 0}
 </style>
