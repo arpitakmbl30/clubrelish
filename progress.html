@@ -96,34 +96,38 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 6px;
 .rx-eyebrow{font-size:10px;letter-spacing:.16em;color:rgba(212,175,55,.85);font-weight:800}
 .rx-title{margin:3px 0 0;font-size:19px;font-weight:700;letter-spacing:.01em;font-family:"Plus Jakarta Sans","Noto Sans Devanagari",sans-serif}
 .rx-pill-tag{font-size:11px;font-weight:700;letter-spacing:.03em;padding:6px 12px;border-radius:999px;background:rgba(212,175,55,.10);border:1px solid rgba(212,175,55,.38);color:#E7CE8B;white-space:normal;text-align:center}
-.rx-viewport{position:relative;border-radius:16px;background:radial-gradient(ellipse 62% 46% at 50% 42%,rgba(120,190,160,.13),rgba(9,16,12,0) 70%),#09100C;border:1px solid rgba(255,255,255,.06);overflow:hidden;padding:18px 10px 8px}
+.rx-viewport{position:relative;border-radius:16px;background:radial-gradient(ellipse 62% 46% at 50% 42%,rgba(120,190,160,.13),rgba(9,16,12,0) 70%),#09100C;border:1px solid rgba(255,255,255,.06);overflow:visible;padding:18px 16px 10px}
 .rx-hud{position:absolute;width:14px;height:14px;border-color:rgba(212,175,55,.22);border-style:solid;z-index:6;pointer-events:none}
 .rx-tl{top:10px;left:10px;border-width:1px 0 0 1px}.rx-tr{top:10px;right:10px;border-width:1px 1px 0 0}.rx-bl{bottom:10px;left:10px;border-width:0 0 1px 1px}.rx-br{bottom:10px;right:10px;border-width:0 1px 1px 0}
 .rx-gridbg{position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:linear-gradient(rgba(243,241,234,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(243,241,234,.9) 1px,transparent 1px),linear-gradient(rgba(212,175,55,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.9) 1px,transparent 1px);background-size:28px 28px,28px 28px,100% 100%,100% 100%;background-position:0 0,0 0,0 50%,50% 0;background-repeat:repeat,repeat,no-repeat,no-repeat}
-.rx-beam{position:absolute;left:6%;right:6%;top:0;height:1px;z-index:5;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),rgba(120,200,165,.55),transparent);opacity:.22;animation:rxScanMove 7.5s ease-in-out infinite}
+.rx-beam{position:absolute;left:6%;right:6%;top:4%;height:1px;z-index:5;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),rgba(120,200,165,.55),transparent);opacity:.22;animation:rxScanMove 7.5s ease-in-out infinite}
 .rx-beam::after{content:"";position:absolute;left:0;right:0;top:1px;height:48px;background:linear-gradient(180deg,rgba(140,210,175,.10),transparent)}
-@keyframes rxScanMove{0%{transform:translateY(0);opacity:0}14%{opacity:.22}86%{opacity:.22}100%{transform:translateY(640px);opacity:0}}
+@keyframes rxScanMove{0%{top:4%;opacity:0}14%{opacity:.22}86%{opacity:.22}100%{top:92%;opacity:0}}
 .rx-stage{position:relative}
-.rx-body-box{position:relative;width:min(74%,302px);aspect-ratio:9/16;margin:0 auto}
+.rx-body-box{position:relative;width:min(56%,262px);aspect-ratio:9/16;margin:0 auto}
 .rx-img{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;filter:contrast(1.04) brightness(1.02) saturate(.92);mix-blend-mode:screen;pointer-events:none;user-select:none;-webkit-user-drag:none;display:block}
-.rx-aura{position:absolute;inset:4% 10%;z-index:1;border-radius:46%;filter:blur(16px);opacity:.16;transition:all .65s cubic-bezier(.22,1,.36,1);pointer-events:none}
-.rx-orbit{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
-.rx-orbit ellipse,.rx-orbit path{fill:none;vector-effect:non-scaling-stroke}
-.rx-pedestal{transform-origin:50% 93%;animation:rxDash 18s linear infinite}
-@keyframes rxDash{to{stroke-dashoffset:-240}}
-.rx-gyro{transform-origin:50% 45%;animation:rxFloat 8s ease-in-out infinite}
-@keyframes rxFloat{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
-.rx-arcmeter{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:74px;height:22px;z-index:6;pointer-events:none;opacity:.85}
-.rx-arcmeter path{fill:none;stroke-width:1.5;stroke-linecap:round;transition:stroke .65s cubic-bezier(.22,1,.36,1)}
-.rx-zone{position:absolute;border:0;cursor:pointer;padding:0;z-index:3;transition:all .65s cubic-bezier(.22,1,.36,1);font-family:inherit}
-.rx-tsf{top:21%;left:33%;width:34%;height:27%;border-radius:46% 46% 42% 42%;filter:blur(7px)}
-.rx-vf{top:37%;left:41%;width:18%;height:12%;z-index:4;border-radius:50%;filter:blur(10px)}
-.rx-muscle{position:absolute;z-index:3;border:0;padding:0;border-radius:999px;cursor:pointer;filter:blur(6px);transition:all .65s cubic-bezier(.22,1,.36,1)}
-.rx-m-arm-l{top:25%;left:23%;width:7%;height:16%}.rx-m-arm-r{top:25%;right:23%;width:7%;height:16%}
-.rx-m-leg-l{top:53%;left:35%;width:11%;height:24%}.rx-m-leg-r{top:53%;right:35%;width:11%;height:24%}
-.rx-scan.is-focused .rx-zone:not(.active),.rx-scan.is-focused .rx-muscle:not(.active){opacity:.15}
-.rx-zone.active,.rx-muscle.active{animation:rxBreathe 4.5s ease-in-out infinite}
-@keyframes rxBreathe{0%,100%{opacity:.93}50%{opacity:1}}
+.rx-orbit{position:absolute;left:50%;top:0;height:100%;aspect-ratio:360/540;transform:translateX(-50%);z-index:4;pointer-events:none;overflow:visible}
+.rx-orbit ellipse{fill:none}
+.rx-comet{animation:rxOrbitDash 7s linear infinite;filter:drop-shadow(0 0 3px currentColor)}
+.rx-ped-comet{animation:rxOrbitDash 12s linear infinite}
+.rx-ped-comet.rev{animation-direction:reverse}
+@keyframes rxOrbitDash{to{stroke-dashoffset:-690}}
+.rx-zone{position:absolute;border:0;cursor:pointer;padding:0;z-index:3;opacity:.52;mix-blend-mode:screen;transition:opacity .65s cubic-bezier(.22,1,.36,1),background .65s cubic-bezier(.22,1,.36,1);font-family:inherit}
+.rx-tsf{top:22%;left:32%;width:36%;height:21%;border-radius:46%}
+.rx-vf{top:39%;left:38%;width:24%;height:12%;z-index:4;border-radius:50%}
+.rx-zone.pulse{animation:rxZoneBreathe 3.6s ease-in-out infinite}
+@keyframes rxZoneBreathe{0%,100%{opacity:.36}50%{opacity:.56}}
+.rx-scan.is-focused .rx-zone:not(.active){opacity:.25;animation:none}
+.rx-scan.is-focused .rx-zone.active{opacity:.60;animation:none}
+.rx-callout{position:absolute;top:22%;z-index:7;width:70px;padding:7px 8px;border-radius:12px;background:rgba(16,24,19,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);color:#F3F1EA;cursor:pointer;font-family:inherit;text-align:center;transition:all .65s cubic-bezier(.22,1,.36,1)}
+.rx-callout b{display:block;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rx-callout span{display:block;font-size:10px;font-weight:700;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rx-callout.active{border-color:rgba(212,175,55,.6)}
+.rx-call-tsf{right:0}
+.rx-call-vf{left:0;top:39%}
+.rx-callout::after{content:"";position:absolute;top:50%;width:26px;height:1px;background:linear-gradient(90deg,rgba(243,241,234,.55),rgba(243,241,234,.12))}
+.rx-call-tsf::after{right:100%}
+.rx-call-vf::after{left:100%;background:linear-gradient(90deg,rgba(243,241,234,.12),rgba(243,241,234,.55))}
 .rx-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .rx-metric{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:11px 13px;color:#F3F1EA;cursor:pointer;text-align:left;font-family:inherit;transition:all .65s cubic-bezier(.22,1,.36,1);min-width:0}
 .rx-metric.wide{grid-column:1/-1}
@@ -135,7 +139,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 6px;
 .rx-bar{position:relative;display:flex;height:3px;border-radius:99px;overflow:visible}
 .rx-bar span{height:3px}
 .rx-bar span:first-child{border-radius:99px 0 0 99px}.rx-bar span:last-child{border-radius:0 99px 99px 0}
-.rx-bar .seg-good{background:rgba(52,168,118,.75)}.rx-bar .seg-warn{background:rgba(217,155,56,.75)}.rx-bar .seg-bad{background:rgba(224,90,90,.75)}
+.rx-bar .seg-good{background:rgba(46,204,113,.75)}.rx-bar .seg-warn{background:rgba(245,166,35,.75)}.rx-bar .seg-bad{background:rgba(239,83,80,.75)}
 .rx-bar .m-mark{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:#F3F1EA;border:2px solid #0A110D;transform:translate(-50%,-50%);transition:left .65s cubic-bezier(.22,1,.36,1)}
 .rx-metric .m-range{display:block;margin-top:7px;font-size:10.5px;color:rgba(243,241,234,.5);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rx-readout{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 13px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);font-size:12.5px;line-height:1.4;overflow-wrap:anywhere;color:rgba(243,241,234,.88)}
@@ -146,7 +150,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px 6px;
 .scanLegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:11px;font-size:.8rem;color:rgba(243,241,234,.6);font-weight:600}
 .scanLegend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
 .rx-scan.rx-offscreen *{animation-play-state:paused!important}
-@media(max-width:760px){.dashTop{padding-bottom:76px}.rx-scan{padding:15px 13px 20px}.rx-body-box{width:min(80%,300px)}}
+@media(max-width:760px){.dashTop{padding-bottom:76px}.rx-scan{padding:15px 16px 20px}.rx-body-box{width:min(56%,262px)}.rx-callout{width:64px;padding:6px 5px}.rx-callout::after{width:18px}}
 @media(max-width:380px){.rx-metrics{gap:8px}.rx-metric{padding:10px 11px}.rx-metric .m-val{font-size:18px}}
 .tip{border-left:3px solid #D4AF37;padding:8px 12px;margin:10px 0;background:rgba(212,175,55,.07);border-radius:0 12px 12px 0}
 </style>
@@ -411,30 +415,27 @@ function holoCard(c,l,fem,ck){
     +'<div class="rx-top"><div><div class="rx-eyebrow">'+esc(t('rxEyebrow'))+'</div>'
     +'<h3 class="rx-title">'+esc(t('rxTitle'))+'</h3></div>'
     +'<span class="rx-pill-tag" id="rxAlertBadge"></span></div>'
-    +'<div class="rx-viewport"><div class="rx-gridbg"></div><div class="rx-hud rx-tl"></div><div class="rx-hud rx-tr"></div><div class="rx-hud rx-bl"></div><div class="rx-hud rx-br"></div>'
-    +'<svg class="rx-arcmeter" viewBox="0 0 74 22" aria-hidden="true"><path d="M4 20 A34 34 0 0 1 70 20" stroke="rgba(255,255,255,.14)"/><path id="rxArcMeter" d="M4 20 A34 34 0 0 1 70 20" stroke="#D4AF37" stroke-dasharray="58 120"/></svg>'
-    +'<div class="rx-beam"></div>'
-    +'<svg class="rx-orbit" viewBox="0 0 400 560" preserveAspectRatio="none" aria-hidden="true">'
-    +'<g class="rx-gyro"><ellipse cx="200" cy="252" rx="172" ry="40" transform="rotate(-8 200 252)" stroke="rgba(243,241,234,.20)" stroke-width="1"/>'
-    +'<path id="rxGyroArc" d="M42 226 A172 40 -8 0 1 190 213" stroke="#D4AF37" stroke-opacity=".6" stroke-width="1.25" stroke-linecap="round"/>'
-    +'<path id="rxGyroArc2" d="M358 278 A172 40 -8 0 1 252 291" stroke="#D4AF37" stroke-opacity=".45" stroke-width="1.25" stroke-linecap="round"/></g>'
-    +'<ellipse class="rx-pedestal" cx="200" cy="526" rx="152" ry="21" stroke="rgba(212,175,55,.25)" stroke-width="1" stroke-dasharray="3 7"/>'
-    +'<ellipse class="rx-pedestal" cx="200" cy="526" rx="118" ry="15" stroke="rgba(120,200,175,.18)" stroke-width=".75" stroke-dasharray="10 6"/>'
-    +'</svg>'
+    +'<div class="rx-viewport"><div class="rx-gridbg"></div><div class="rx-hud rx-tl"></div><div class="rx-hud rx-tr"></div><div class="rx-hud rx-bl"></div><div class="rx-hud rx-br"></div>'    +'<div class="rx-beam"></div>'
     +'<div class="rx-stage" id="rxStage">'
-    +'<div class="rx-body-box" id="rxBodyBox"><div class="rx-aura" id="rxAura"></div>'
+    +'<svg class="rx-orbit" viewBox="0 0 360 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
+    +'<ellipse cx="180" cy="243" rx="150" ry="36" transform="rotate(-8 180 243)" stroke="rgba(212,175,55,.28)" stroke-width="1.25"/>'
+    +'<ellipse class="rx-comet" id="rxGyroArc" cx="180" cy="243" rx="150" ry="36" transform="rotate(-8 180 243)" stroke="#D4AF37" stroke-opacity=".85" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="130 560"/>'
+    +'<ellipse cx="180" cy="505" rx="132" ry="18" stroke="rgba(212,175,55,.25)" stroke-width="1"/>'
+    +'<ellipse class="rx-ped-comet" cx="180" cy="505" rx="132" ry="18" stroke="rgba(212,175,55,.55)" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="90 600"/>'
+    +'<ellipse cx="180" cy="505" rx="102" ry="13" stroke="rgba(120,200,175,.18)" stroke-width=".75"/>'
+    +'<ellipse class="rx-ped-comet rev" cx="180" cy="505" rx="102" ry="13" stroke="rgba(120,200,175,.45)" stroke-width="1" stroke-linecap="round" stroke-dasharray="70 620"/>'
+    +'</svg>'
+    +'<div class="rx-body-box" id="rxBodyBox">'
     +'<img id="rxImg" class="rx-img" src="'+img+'" alt="">'
     +'<button type="button" class="rx-zone rx-tsf" id="rxZoneTsf" data-rxkey="tsf" aria-label="TSF"></button>'
     +'<button type="button" class="rx-zone rx-vf" id="rxZoneVf" data-rxkey="vf" aria-label="VF"></button>'
-    +'<button type="button" class="rx-muscle rx-m-arm-l" data-rxkey="muscle" aria-label="'+esc(t('muscle'))+'"></button>'
-    +'<button type="button" class="rx-muscle rx-m-arm-r" data-rxkey="muscle" aria-label="'+esc(t('muscle'))+'"></button>'
-    +'<button type="button" class="rx-muscle rx-m-leg-l" data-rxkey="muscle" aria-label="'+esc(t('muscle'))+'"></button>'
-    +'<button type="button" class="rx-muscle rx-m-leg-r" data-rxkey="muscle" aria-label="'+esc(t('muscle'))+'"></button>'
-    +'<div class="rx-bracket" id="rxBracket" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
-    +'</div></div></div>'
+    +'</div>'
+    +'<button type="button" class="rx-callout rx-call-vf" id="rxCallVf" data-rxkey="vf" aria-label="VF"></button>'
+    +'<button type="button" class="rx-callout rx-call-tsf" id="rxCallTsf" data-rxkey="tsf" aria-label="TSF"></button>'
+    +'</div></div>'
     +'<div class="rx-metrics" id="rxMetrics"></div>'
     +'<div class="rx-readout" id="rxReadout"><span class="rx-dot" id="rxReadoutDot"></span><span id="rxReadoutText">'+esc(t('rxTap'))+'</span></div>'
-    +'<div class="scanLegend"><span><i style="background:#34A876"></i>'+esc(t('scanHealthy'))+'</span><span><i style="background:#D99B38"></i>'+esc(t('scanImproving'))+'</span><span><i style="background:#E05A5A"></i>'+esc(t('scanFocus'))+'</span></div>'
+    +'<div class="scanLegend"><span><i style="background:#2ECC71"></i>'+esc(t('scanHealthy'))+'</span><span><i style="background:#F5A623"></i>'+esc(t('scanImproving'))+'</span><span><i style="background:#EF5350"></i>'+esc(t('scanFocus'))+'</span></div>'
     +'</section>'
     +'<p class="muted small" style="margin:.6em 0 0">'+esc(t('holoDisclaimer'))+'</p></section>';
 }
@@ -447,19 +448,17 @@ function initHolo(){
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){shell.classList.toggle('rx-offscreen',!es[0].isIntersecting);},{threshold:0.05}).observe(shell);
   }
-  var PAL={bad:{hex:'#E05A5A',rgba:'rgba(224,90,90,0.42)',soft:'rgba(224,90,90,0.16)'},warn:{hex:'#D99B38',rgba:'rgba(217,155,56,0.40)',soft:'rgba(217,155,56,0.15)'},good:{hex:'#34A876',rgba:'rgba(52,168,118,0.36)',soft:'rgba(52,168,118,0.14)'}};
+  var PAL={bad:{hex:'#EF5350',rgba:'rgba(239,83,80,0.88)',soft:'rgba(239,83,80,0.38)'},warn:{hex:'#F5A623',rgba:'rgba(245,166,35,0.85)',soft:'rgba(245,166,35,0.36)'},good:{hex:'#2ECC71',rgba:'rgba(46,204,113,0.82)',soft:'rgba(46,204,113,0.34)'}};
   function statusWord(cls){return cls==='good'?t('scanHealthy'):cls==='warn'?t('scanImproving'):t('scanFocus');}
   function zoneOf(k){return data.dates[idx].zones.filter(function(x){return x.k===k;})[0];}
   function show(k){
     sel=k;shell.classList.toggle('is-focused',!!k);
     shell.querySelectorAll('[data-rxkey]').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-rxkey')===k);});
     var z=k?zoneOf(k):null;
-    var br=document.getElementById('rxBracket');
-    if(br)br.setAttribute('data-zone',(z&&z.cls)?k:'');
     if(!z||!z.cls){readoutDot.style.background='#d4af37';readoutText.textContent=t('rxTap');return;}
     readoutDot.style.background=PAL[z.cls].hex;
     shell.style.setProperty('--arc',PAL[z.cls].hex);
-    ['rxGyroArc','rxGyroArc2'].forEach(function(id){var a=document.getElementById(id);if(a)a.setAttribute('stroke',PAL[z.cls].hex);});
+    var ga=document.getElementById('rxGyroArc');if(ga){ga.setAttribute('stroke',PAL[z.cls].hex);ga.style.color=PAL[z.cls].hex;}
     readoutText.textContent=z.label+' · '+fmt(z.val)+z.unit+' · '+t('scanNormal')+' '+z.range+' · '+z.note;
   }
   function barHtml(z){
@@ -479,16 +478,16 @@ function initHolo(){
         +'<span class="m-range">'+esc(t('scanNormal'))+' '+esc(z.range)+'</span></button>';}).join('');
     if(grid)grid.querySelectorAll('[data-rxkey]').forEach(function(el){
       el.addEventListener('click',function(){var k=el.getAttribute('data-rxkey');show(sel===k?null:k);});});
-    var tsf=zoneOf('tsf'),vf=zoneOf('vf'),fat=zoneOf('fat'),mus=zoneOf('muscle'),bmiZ=zoneOf('bmi');
+    var tsf=zoneOf('tsf'),vf=zoneOf('vf');
     function tint(cls){return cls?('radial-gradient(ellipse at center, '+PAL[cls].rgba+' 0%, '+PAL[cls].soft+' 55%, transparent 82%)'):'transparent';}
-    var tz=document.getElementById('rxZoneTsf'),vz=document.getElementById('rxZoneVf'),aura=document.getElementById('rxAura');
-    if(tz){tz.style.display=tsf.cls?'':'none';tz.style.background=tint(tsf.cls);}
-    if(vz){vz.style.display=vf.cls?'':'none';vz.style.background=tint(vf.cls);}
-    var rimCls=fat.cls;if(bmiZ.cls==='bad'||(bmiZ.cls==='warn'&&fat.cls==='good'))rimCls=bmiZ.cls;
-    if(aura)aura.style.background=rimCls?('radial-gradient(ellipse at center, transparent 52%, '+PAL[rimCls].rgba+' 82%, transparent 100%)'):'transparent';
-    shell.querySelectorAll('.rx-muscle').forEach(function(m){m.style.display=mus.cls?'':'none';m.style.background=tint(mus.cls);});
-    var am=document.getElementById('rxArcMeter');
-    if(am)am.setAttribute('stroke',rimCls?PAL[rimCls].hex:'#D4AF37');
+    function callWord(cls){return cls==='bad'?t('stHigh'):statusWord(cls);}
+    [['rxZoneTsf','rxCallTsf',tsf],['rxZoneVf','rxCallVf',vf]].forEach(function(cfg){
+      var zn=document.getElementById(cfg[0]),cb=document.getElementById(cfg[1]),z=cfg[2];
+      if(zn){zn.style.display=z.cls?'':'none';zn.style.background=tint(z.cls);
+        zn.classList.toggle('pulse',z.cls==='bad'||z.cls==='warn');}
+      if(cb){cb.style.display=z.cls?'':'none';
+        if(z.cls)cb.innerHTML='<b>'+esc(z.label)+' · '+fmt(z.val)+'</b><span style="color:'+PAL[z.cls].hex+'">'+esc(callWord(z.cls))+'</span>';}
+    });
     var bads=zones.filter(function(z){return z.cls==='bad';}),warns=zones.filter(function(z){return z.cls==='warn';});
     badge.textContent=bads.length?(t('rxActiveFocus')+': '+bads.map(function(z){return z.label;}).join(' · '))
       :(warns.length?t('rxProgressing'):t('rxBalanced'));
